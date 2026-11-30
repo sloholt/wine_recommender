@@ -63,10 +63,10 @@ AGENT_TOOLS = [
     {
         "name": "find_similar_wines",
         "description": (
-            "Find wines with a similar taste to a reference wine, with optional filters. Pass "
+            "Find wines similar to a reference wine in flavor, grapes and region, with optional filters. Pass "
             "wine_id for a catalog wine, or label (from identify_wine) for a bottle not in the "
-            "catalog. Each result has similarity_pct, 'why' (same region / shares grape / similar "
-            "taste) and shared_flavors. Call again with new filters for follow-ups like 'cheaper', "
+            "catalog. Each result has similarity_pct (a similarity score), an explanation, and its "
+            "limitations. Call again with new filters for follow-ups like 'cheaper', "
             "'under $20', 'a white instead' or 'something sparkling'."
         ),
         "input_schema": {
@@ -105,8 +105,10 @@ AGENT_SYSTEM = (
     "user asked for ('cheaper' means a max_price below the past prices just shown; say they are past prices). If no wines come "
     "back, say so and suggest loosening a filter.\n"
     "Recommend ONLY wines returned by the tools. Start with one line naming the identified wine. "
-    "Then one short line per pick: name, similarity_pct as 'NN% match' (copy it exactly), "
-    "price.text copied word for word, and why it fits, using its 'why' and shared_flavors. Prices: unless "
+    "Then one short line per pick: name, similarity_pct as 'similarity score NN%' (copy it exactly; it is not a chance of liking the wine), "
+    "price.text copied word for word, and why it fits, rephrasing only what its explanation says, in the order "
+    "returned. Never add a flavor, grape, region or other characteristic the tools did not return, and keep any "
+    "statement that tasting notes are limited or unavailable. Prices: unless "
     "price.is_current is true, a price is historical. Never call it current or say the wine costs, sells for "
     "or is available at it. Never convert, average, adjust or estimate a price, and never state a price, shop "
     "or availability the tools did not return. If a result has price_note, always include it word for word: a price limit is a historical estimate, so never say a wine fits the user's budget unless price.is_current. Never show wine_id numbers. Keep answers short."
@@ -135,7 +137,12 @@ class Agent:
         return {"error": "Give image_path or text."}
 
     def _recommend(self, **kwargs):
-        return self.rec.recommend(**kwargs)
+        result = self.rec.recommend(**kwargs)
+        # The frontend blocks repeat this; the model needs only the short form.
+        blocks = {"identity", "characteristics", "ratings", "pricing", "recommendation", "why"}
+        short = lambda d: {k: v for k, v in d.items() if k not in blocks}
+        return {**result, **{k: short(result[k]) for k in ("reference",) if k in result},
+                **({"recommendations": [short(p) for p in result["recommendations"]]} if "recommendations" in result else {})}
 
     def call_tool(self, name, args) -> dict:
         try:

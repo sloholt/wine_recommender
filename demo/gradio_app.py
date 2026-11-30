@@ -4,6 +4,7 @@ import argparse
 import copy
 import re
 import sys
+from typing import Optional
 
 import anthropic
 import gradio as gr
@@ -15,7 +16,8 @@ from wine_recommender.agent.agent import (
     live_mode_available,
 )
 from wine_recommender.recommend.recommender import COLORS, STYLES, WineRecommender
-from wine_recommender.recommend.scoring import words
+from wine_recommender.api.service import WineService
+from wine_recommender.recommend.cards import display_name
 
 TOP_N = 5
 PRICE_NOTICE = (
@@ -44,17 +46,9 @@ def format_picks(result: dict, header: str) -> str:
     lines.append("")
     for r in result["recommendations"]:
         price = r["price"]["text"]
-        # Some sources leave the producer out of the title.
-        name, maker = r["wine"], r["winery"]
-        if maker and not words(maker) & words(name):
-            name = f"{maker} {name}"
-        flavors = ", ".join(r["shared_flavors"][:3])
-        if not flavors and "no tasting notes" not in r["why"]:
-            flavors = "a similar overall profile"
-        flavors = f"; shares {flavors}" if flavors else ""
-        lines.append(
-            f"- **{name}** - {r['similarity_pct']}% match ({r['variety']}) - {price} - {r['why']}{flavors}."
-        )
+        name = display_name(r["wine"], r["winery"])
+        lines.append(f"- **{name}** - similarity score {r['similarity_pct']}% ({r['variety']}) - {price}. {r['explanation']}")
+    lines += ["", f"_{result['score_info']['description']}_"]
     if result.get("price_note"):
         limit = " and ".join(
             f"{word} ${result['price_filter'][key]:g}"
@@ -210,6 +204,24 @@ def build_app(rec: WineRecommender, live: bool) -> gr.Blocks:
         send.click(respond, [photo, box, chatbot, state], [box, chatbot, state])
         box.submit(respond, [photo, box, chatbot, state], [box, chatbot, state])
         reset.click(start_over, None, [photo, box, chatbot, state])
+
+        # JSON endpoints for the web frontend (@gradio/client): /search, /wine, /recommend
+        service = WineService(rec)
+
+        def search(text: str) -> dict:
+            return service.search(text)
+
+        def wine(wine_id: int) -> dict:
+            return service.wine(wine_id)
+
+        def recommend(
+            wine_id: int, k: int = 5, max_price: Optional[float] = None, min_price: Optional[float] = None,
+            color: Optional[str] = None, style: Optional[str] = None, country: Optional[str] = None,
+        ) -> dict:
+            return service.recommend(wine_id, k, max_price, min_price, color, style, country)
+
+        for endpoint in (search, wine, recommend):
+            gr.api(endpoint, api_name=endpoint.__name__)
     return app
 
 

@@ -118,7 +118,8 @@ class WineIdentifier:
             "price": price_info(m),
             "critic_score": _num(m["critic_score"]),
             "user_rating": _num(m["user_score"]),
-            "flavors": list(m["flavors"])[:6],
+            # A borrowed profile says nothing about this wine itself.
+            "flavors": list(m["flavors"])[:6] if m.get("profile_source") == "own" else [],
         }
 
     def from_label(self, label: dict) -> Identification:

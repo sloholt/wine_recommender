@@ -17,9 +17,10 @@ import uuid
 from pathlib import Path
 from typing import Optional
 
-from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, STILL, FlavorProfiles
+from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, STILL, FlavorProfiles, _norm_text
 from wine_recommender.catalog.identify import WineIdentifier, _num
 from wine_recommender.pricing.rules import price_info
+from wine_recommender.recommend import cards, explain, scoring
 from wine_recommender.recommend.grapes import variety_text
 
 COLORS = {"red": "Red", "white": "White", "rose": "Rosé", "rosé": "Rosé", "orange": "Orange"}
@@ -32,6 +33,7 @@ class WineRecommender:
     def __init__(self, profiles_dir: Path = PROFILE_DIR):
         self.fp = FlavorProfiles.load(profiles_dir)
         self.identifier = WineIdentifier(self.fp)
+        self._families = None
 
     # ---- identify
     def identify_photo(self, image_path: str, use_claude: bool = True) -> dict:
@@ -129,20 +131,68 @@ class WineRecommender:
         else:
             return {"error": "No reference wine: identify the wine first, or pass a candidate's wine_id."}
 
+        ids = [int(i) for i in recs.wine_id] + ([wine_id] if wine_id is not None else [])
+        details = cards.load_details(ids)
+        if wine_id is not None:
+            query = cards.facts(self.fp, row, details.get(wine_id))
+            reference.update(cards.card(self.fp, row, details.get(wine_id)))
+            q_row, region_key, country_key = row, self.fp._region[row], self.fp._country[row]
+        else:
+            q_row, region_key = None, _norm_text(label.get("region"))
+            country_key = self.fp._region_country.get(region_key, "") or _norm_text(label.get("country"))
+            query = explain.Facts(grapes=[self.fp._grape_name[i] for i in self.fp._grape_ids(label.get("variety"))],
+                                  region=label.get("region"), country=label.get("country"), color=label_color,
+                                  style=label_style, winery=label.get("producer"))
+        score_info = cards.score_info(scoring.active())
+
         if recs.empty:
-            return {"reference": reference, "recommendations": [],
+            return {"reference": reference, "recommendations": [], "score_info": score_info,
                     "note": "No wines match these filters. Loosen price, color, style or country."
                     + (" The price limit was applied to historical price estimates where there was no current price, "
                        "and leaves out wines without a reliable one."
                        if max_price is not None or min_price is not None else "")}
-        picks = [self._pick_row(r) for r in recs.itertuples()]
-        result = {"reference": reference, "recommendations": picks}
+        picks = [dict(self._pick_row(r), **self._evidence(r, query, q_row, region_key, country_key, details))
+                 for r in recs.itertuples()]
+        result = {"reference": reference, "recommendations": picks, "score_info": score_info}
         if max_price is not None or min_price is not None:
             result["price_filter"] = dict(price_filter_basis(picks), max_usd=max_price, min_usd=min_price)
             result["price_note"] = result["price_filter"]["note"]
         return result
 
+    def cards(self, wine_ids) -> dict:
+        """{wine_id: card} (see cards.py). KeyError for an unknown id."""
+        rows = {int(i): self.fp.row(int(i)) for i in wine_ids}
+        details = cards.load_details(rows)
+        return {i: cards.card(self.fp, row, details.get(i)) for i, row in rows.items()}
+
     # ---- helpers
+    def _evidence(self, r, query, q_row, region_key, country_key, details) -> dict:
+        """The frontend blocks of one pick, and why it was picked (explain.py)."""
+        if not getattr(self, "_families", None):
+            self._families = cards.load_families()
+        wine_id = int(r.wine_id)
+        row = self.fp.row(wine_id)
+        pick = cards.card(self.fp, row, details.get(wine_id))
+        facts = cards.facts(self.fp, row, details.get(wine_id))
+        match = cards.region_match(self.fp, region_key, country_key, row)
+        flavors = cards.supported_shared_flavors(self.fp, q_row, query, row, facts)
+        text = explain.explain(query, facts, match, flavors, self._families)
+        limits = explain.limitations(query, facts, pick["pricing"]["status"])
+        terms = explain.flavor_terms(flavors, self._families, limit=4)
+        pick["recommendation"] = {
+            "similarity_score": round(100 * max(0.0, float(r.similarity))),
+            "components": cards.components(r, scoring.active()),
+            "explanation": text,
+            "shared_grapes": explain.shared_grapes(query, facts),
+            "shared_region": {"match": match, "reference_region": query.region,
+                              "region": facts.region if match in ("same", "related") else None,
+                              "country": facts.country if match in ("same", "related", "country") else None},
+            "shared_flavors": terms,
+            "flavor_evidence": {"reference": query.evidence, "wine": facts.evidence},
+            "limitations": limits,
+        }
+        return dict(pick, explanation=text, shared_flavors=terms, limitations=[x["text"] for x in limits])
+
     def _pick_row(self, r) -> dict:
         info = price_info(r._asdict())
         return {

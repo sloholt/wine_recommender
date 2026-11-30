@@ -137,6 +137,10 @@ RESULT_COLS = [
     "user_score",
     *PRICE_COLS,
     "profile_source",
+    # The parts of the overall score, 0-1 (NaN: not part of this comparison).
+    "flavor_score",
+    "grape_score",
+    "region_score",
 ]
 
 
@@ -509,8 +513,9 @@ class FlavorProfiles:
             main = int(self._main_grape[qi]) if wine_id is not None and not grapes else (grape_ids[0] if len(grape_ids) == 1 else -1)
             if cfg is not None and main in grape_ids:
                 overlap = np.where(self._main_grape == main, np.maximum(overlap, cfg.main_grape), overlap)
+        score_parts = {}
         if cfg is not None:
-            sims = self._overall(sims, overlap, same_region, region_key, region_country, bool(grape_ids), cfg)
+            sims, score_parts = self._overall(sims, overlap, same_region, region_key, region_country, bool(grape_ids), cfg)
         sims = np.where(mask, sims, -np.inf)
         rank_score = sims - style_penalty * other_style  # ranking only
         local = same_region | shares_grape
@@ -543,6 +548,8 @@ class FlavorProfiles:
         rows = np.array(picked, dtype=np.int64)
         out = meta.iloc[rows].copy()
         out["similarity"] = sims[rows].round(3)
+        for part in ("flavor", "grape", "region"):
+            out[f"{part}_score"] = score_parts[part][rows] if part in score_parts else np.nan
         out["match"] = [
             self._match_label(r, same_region[r], shares_grape[r], grape_ids) for r in rows
         ]
@@ -555,7 +562,8 @@ class FlavorProfiles:
         if cfg is not None:  # a borrowed profile is not this wine's own taste
             borrowed = ~self._own[rows]
             out.loc[borrowed, "shared_flavors"] = ""
-            out.loc[borrowed, "match"] = out.loc[borrowed, "match"].replace("Similar taste", "Similar type") + " (no tasting notes)"
+            out.loc[borrowed, "match"] = out.loc[borrowed, "match"].replace("Similar taste", "Similar type") + np.where(
+                self._has_review[rows][borrowed], " (limited tasting notes)", " (no tasting notes)")
         return out[RESULT_COLS].reset_index(drop=True)
 
     # ---- overall score (recommend/scoring.py)
@@ -578,11 +586,13 @@ class FlavorProfiles:
         sq = q * scale
         return (self.vectors @ (sq * scale)) / (norms * max(float(np.linalg.norm(sq)), 1e-9))
 
-    def _overall(self, flavor, overlap, same_region, region_key, country, has_grapes, cfg) -> np.ndarray:
+    def _overall(self, flavor, overlap, same_region, region_key, country, has_grapes, cfg) -> tuple:
+        """(overall score, its parts by name) for every wine."""
         trust = np.where(self._own, self._n_aromas / np.maximum(self._n_aromas + cfg.evidence, 1e-9), cfg.borrowed)
-        parts = [(cfg.flavor, np.clip(flavor, 0, None) * trust)]
+        parts, names = [(cfg.flavor, np.clip(flavor, 0, None) * trust)], ["flavor"]
         if has_grapes:
             parts.append((cfg.grape, overlap))
+            names.append("grape")
         if region_key:
             place = np.zeros(len(flavor))
             if country:
@@ -590,7 +600,9 @@ class FlavorProfiles:
             place[same_region] = cfg.related_region
             place[same_region & (self._region == region_key)] = 1.0
             parts.append((cfg.region, place))
-        return sum(w * x for w, x in parts) / sum(w for w, _ in parts)
+            names.append("region")
+        total = sum(w * x for w, x in parts) / sum(w for w, _ in parts)
+        return total, {name: x for name, (_, x) in zip(names, parts)}
 
     def _identity(self, row) -> tuple:
         m = self.meta
