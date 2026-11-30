@@ -26,6 +26,7 @@ from typing import Iterable, Optional
 import pandas as pd
 
 from wine_recommender.pricing.store import wine_price_summary
+from wine_recommender.ratings.store import unique_ratings
 
 from .connection import DATABASE_PATH, get_connection
 
@@ -285,7 +286,7 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
     WITH {_GRAPES_CTE},
     critic AS (
         SELECT wine_id, AVG(score_pct) AS critic_score, COUNT(*) AS n_critic_reviews
-        FROM wine_ratings WHERE scale = 100 GROUP BY wine_id
+        FROM /*ratings*/ wine_ratings WHERE scale = 100 GROUP BY wine_id
     ),
     users AS (
         -- per-wine averages; weight each by how many ratings it summarises
@@ -293,7 +294,7 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
                SUM(score * COALESCE(rating_count, 1)) / SUM(COALESCE(rating_count, 1))
                    AS user_score,
                SUM(COALESCE(rating_count, 1)) AS n_user_ratings
-        FROM wine_ratings WHERE scale = 5 GROUP BY wine_id
+        FROM /*ratings*/ wine_ratings WHERE scale = 5 GROUP BY wine_id
     ),
     aroma_n AS (
         SELECT wine_id, COUNT(*) AS n_aromas FROM wine_aromas GROUP BY wine_id
@@ -321,6 +322,7 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
     sql += " ORDER BY w.wine_id"
 
     with _connect() as conn:
+        sql = sql.replace("/*ratings*/ wine_ratings", unique_ratings(conn))
         df = pd.read_sql_query(sql, conn, params=params)
         prices = wine_price_summary(conn)
     return _add_variety(df).join(prices, on="wine_id")
@@ -571,6 +573,11 @@ def delete_wine(wine_id: int) -> bool:
     with _connect() as conn:
         if conn.execute("SELECT 1 FROM wines WHERE wine_id = ?", (wine_id,)).fetchone() is None:
             return False
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'rating_history'").fetchone():
+            conn.execute(
+                "DELETE FROM rating_history WHERE rating_id IN (SELECT rating_id FROM wine_ratings WHERE wine_id = ?)",
+                (wine_id,),
+            )
         conn.execute(
             "DELETE FROM price_flags WHERE price_id IN (SELECT price_id FROM wine_prices WHERE wine_id = ?)",
             (wine_id,),

@@ -277,6 +277,9 @@ class WineRating(Base):
     # score as a percentage of its scale, so 4/5 and 80/100 compare equal
     score_pct = Column(REAL, Computed("score * 100.0 / scale", persisted=False))
 
+    external_id = Column(Text)
+    review_hash = Column(Text)
+
     wine = relationship("Wine", back_populates="ratings")
     vintage = relationship("WineVintage")
 

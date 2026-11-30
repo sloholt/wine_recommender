@@ -12,8 +12,8 @@ Design:
       share the name it is ambiguous, so a separate no-winery wine is created
       (a duplicate that can be merged later beats a wrong merge).
 * Re-running an import is safe: existing rows are matched, NULL fields are filled
-  in, and ratings are updated and identical prices reused; a different price
-  is added as a new row, so recorded prices are never overwritten.
+  in, and identical prices and ratings are reused; a different price or review
+  is added as a new row, so recorded ones are never overwritten.
 * If an insert fails, the current batch is rolled back and the caches reloaded,
   so the caches never point at rows that no longer exist.
 
@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from ...pricing import store as price_store
+from ...ratings import store as rating_store
 from . import matching
 from .colors import infer_colors
 from .food import food_category
@@ -128,6 +129,7 @@ class WineDB:
             raise ValueError(f"Database is missing tables: {sorted(missing)}")
         self._add_missing_columns()
         price_store.require_migrated(self.conn)
+        rating_store.require_migrated(self.conn)
 
         self.fuzzy_matches: List[dict] = []  # one entry per fuzzy merge, for review
         self._winery_created = False  # did the last get_winery() insert a row?
@@ -644,32 +646,17 @@ class WineDB:
                 (wine_id, self.get_food(food), source),
             )
 
-    def _write_rating(self, wine_id: int, vintage_id: Optional[int], r: Rating):
-        row = self.conn.execute(
-            """SELECT rating_id FROM wine_ratings
-               WHERE wine_id = ? AND vintage_id IS ? AND source IS ?
-                 AND reviewer IS ? AND source_url IS ?""",
-            (wine_id, vintage_id, r.source, r.reviewer, r.source_url),
-        ).fetchone()
-        if row:  # same rating slot re-imported: refresh the numbers
-            self.conn.execute(
-                "UPDATE wine_ratings SET score = ?, scale = ?, rating_count = ? WHERE rating_id = ?",
-                (r.score, r.scale, r.rating_count, row["rating_id"]),
-            )
-        else:
-            self._insert(
-                "wine_ratings",
-                {
-                    "wine_id": wine_id,
-                    "vintage_id": vintage_id,
-                    "score": r.score,
-                    "scale": r.scale,
-                    "rating_count": r.rating_count,
-                    "reviewer": r.reviewer,
-                    "source": r.source,
-                    "source_url": r.source_url,
-                },
-            )
+    def _write_rating(
+        self, wine_id: int, vintage_id: Optional[int], r: Rating, source: Optional[Source] = None
+    ):
+        """One row per review (ratings/store.py): a different review never replaces another."""
+        result = rating_store.add_rating(
+            self.conn, wine_id, vintage_id, r,
+            source.external_id if source else None, source.tasting_note if source else None,
+        )
+        if result in ("correction", "conflict"):
+            LOG.warning("Rating %s for wine %d: %s (see rating_history)",
+                        source.external_id if source else "?", wine_id, result)
 
     def _write_price(self, wine_id: int, vintage_id: Optional[int], p: Price):
         price_store.add_price(
@@ -755,7 +742,8 @@ class WineDB:
         self._write_aromas(wine_id, rec)
         self._write_pairings(wine_id, rec)
         for r in rec.ratings:
-            self._write_rating(wine_id, vid(r.vintage), r)
+            # Every adapter yields one source per record: the review this rating is from.
+            self._write_rating(wine_id, vid(r.vintage), r, rec.sources[0] if rec.sources else None)
         for p in rec.prices:
             self._write_price(wine_id, vid(p.vintage), p)
         for s in rec.sources:

@@ -135,9 +135,31 @@ CREATE TABLE wine_ratings (
     reviewer     TEXT,
     source       TEXT,
     source_url   TEXT,
-    score_pct    REAL GENERATED ALWAYS AS (score * 100.0 / scale) VIRTUAL
+    score_pct    REAL GENERATED ALWAYS AS (score * 100.0 / scale) VIRTUAL,
+    external_id  TEXT,                -- the review's id: same as wine_sources.external_id
+    review_hash  TEXT                 -- fingerprint of the review text (ratings/store.py)
 );
 CREATE INDEX ix_wine_ratings_wine ON wine_ratings(wine_id);
+-- One row per review. (A Vivino id covers several vintages, hence vintage_id.)
+CREATE UNIQUE INDEX ux_wine_ratings_review
+    ON wine_ratings(source, external_id, COALESCE(vintage_id, 0)) WHERE external_id IS NOT NULL;
+
+-- Values a correction or newer snapshot replaced, and conflicts awaiting a person.
+CREATE TABLE rating_history (
+    history_id   INTEGER PRIMARY KEY,
+    rating_id    INTEGER NOT NULL REFERENCES wine_ratings(rating_id),
+    reason       TEXT NOT NULL CHECK (reason IN ('correction', 'snapshot', 'conflict')),
+    score        REAL NOT NULL,
+    scale        REAL NOT NULL,
+    rating_count INTEGER,
+    reviewer     TEXT,
+    review_hash  TEXT,
+    vintage      INTEGER,
+    source_url   TEXT,
+    review_text  TEXT,                -- a conflict's text (it is stored nowhere else)
+    recorded_at  TEXT NOT NULL
+);
+CREATE INDEX ix_rating_history ON rating_history(rating_id);
 
 -- One row per individual user rating (e.g. X-Wines). These feed collaborative
 -- filtering; wine_ratings holds the per-wine average computed from them.
