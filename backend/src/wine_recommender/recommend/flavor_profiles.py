@@ -20,7 +20,9 @@ Chardonnay, not still Chardonnay:
 Group averages are pulled toward the next broader group when they rest on few
 wines (shrinkage), so a region with 4 wines does not get an extreme profile.
 
-similar() mixes two kinds of match so neither dominates (LOCAL_SHARE, default 40%):
+similar() ranks by one score of flavor, grapes and region (recommend/scoring.py).
+The original ranking is still there (scoring="original"). It mixes two kinds of
+match so neither dominates (LOCAL_SHARE, default 40%):
 wines from the same region area or sharing a grape, and taste matches from other
 regions and grapes. Each result's ``match`` column says which ("Same region:
 Provence", "Shares grape: Grenache", "Similar taste").
@@ -62,6 +64,7 @@ from scipy import sparse
 from sklearn.preprocessing import normalize
 
 from wine_recommender.config import ARTIFACT_DIR
+from wine_recommender.recommend import scoring as scoring_configs
 from wine_recommender.recommend.grapes import canonical_grape, grape_list
 from wine_recommender.pricing.rules import PRICE_COLS, filter_prices, price_info
 
@@ -287,6 +290,16 @@ class FlavorProfiles:
         )
         self._grapes_by_col = self._grapes.tocsc()
         self._n_grapes = np.diff(self._grapes.indptr)  # grapes per wine
+        # The grape each wine is labelled with, if its label is one grape.
+        ids = {v: self._grape_id.get(_norm_text(canonical_grape(v)), -1) for v in self.meta["variety"].dropna().unique()}
+        self._main_grape = self.meta["variety"].map(ids).fillna(-1).to_numpy(np.int64)
+        self._n_aromas = self.meta["n_aromas"].fillna(0).to_numpy(np.float32)
+        self._scaled_cache: dict = {}
+        # No tasting notes, but color, region, grapes and a grape-level profile known.
+        self._describable = (
+            ~self._own & (self._n_grapes > 0) & (self._region != "") & (self._color != "")
+            & self.meta["profile_source"].isin(["variety+region", "variety+country", "variety"]).to_numpy()
+        )
         pairs = pd.DataFrame(
             {"region": self.meta["region_key"], "country": self._country}
         )
@@ -362,9 +375,10 @@ class FlavorProfiles:
         style: Optional[str] = None,
         style_penalty: float = STYLE_PENALTY,
         same_style_only: bool = False,
-        own_profiles_only: bool = True,
+        own_profiles_only: Optional[bool] = None,
         review_weight: float = REVIEW_WEIGHT,
-        local_share: float = LOCAL_SHARE,
+        local_share: Optional[float] = None,
+        scoring: Optional[str] = None,
         region: Optional[str] = None,
         grapes: Optional[str] = None,
         country: Optional[str] = None,
@@ -375,7 +389,10 @@ class FlavorProfiles:
     ) -> pd.DataFrame:
         """Most similar wines to ``wine_id`` (or to a ``vector`` from profile_for()).
 
-        The list mixes two kinds of match, alternating from the top:
+        scoring     a name in recommend/scoring.py (default: scoring.active()). Passing
+                    local_share selects "original", described next.
+
+        The original list mixes two kinds of match, alternating from the top:
           * local: same region, or sharing a grape, as the query
             (``local_share`` of the slots, default 40%);
           * taste: the closest flavor/structure matches from other regions and grapes.
@@ -396,7 +413,8 @@ class FlavorProfiles:
                             as if ``style_penalty`` less similar; the
                             ``similarity`` column still shows the real value.
         same_style_only     drop other styles entirely instead
-        own_profiles_only   only wines with their own tasting data; borrowed
+        own_profiles_only   only wines with their own tasting data (default: always in
+                            the original scoring, else as the config says); borrowed
                             profiles are identical within a group, so they would
                             crowd the results
         country, max_price, min_price, min_user_ratings   optional filters. Prices use a
@@ -407,6 +425,9 @@ class FlavorProfiles:
         meta = self.meta
         if (wine_id is None) == (vector is None):
             raise ValueError("pass exactly one of wine_id or vector")
+        name = scoring or ("original" if local_share is not None else scoring_configs.active())
+        cfg = scoring_configs.CONFIGS[name]
+        local_share = LOCAL_SHARE if local_share is None else local_share
         if wine_id is not None:
             qi = self.row(wine_id)
             q = self.vectors[qi]
@@ -427,7 +448,12 @@ class FlavorProfiles:
             region_country = self._region_country.get(region_key, "") if region_key else ""
             grape_ids = self._grape_ids(grapes)
 
-        mask = self._own.copy() if own_profiles_only else np.ones(len(meta), bool)
+        if own_profiles_only is None:
+            mask = self._own.copy()
+            if cfg is not None and cfg.expand:
+                mask |= self._describable & (self._n_ratings >= cfg.expand_min_ratings)
+        else:
+            mask = self._own.copy() if own_profiles_only else np.ones(len(meta), bool)
         color_key = _norm_text(color)
         if color_key:
             mask &= self._color == color_key
@@ -456,14 +482,12 @@ class FlavorProfiles:
         if not mask.any():
             return pd.DataFrame(columns=RESULT_COLS)
         # Scoring every wine is one fast matrix-vector product; filter afterwards.
-        sims = self.vectors @ q
+        sims = self.vectors @ q if cfg is None else self._scaled_sims(q, cfg)
         if wine_id is not None and review_weight > 0 and self._has_review[qi]:
             # Both wines reviewed: average of flavor and review-word similarity.
             # A candidate without reviews counts 0 for the review part, so the
             # query's evidence is never matched against a wine that has none.
             sims = (1 - review_weight) * sims + review_weight * self._review_sims(qi)
-        sims = np.where(mask, sims, -np.inf)
-        rank_score = sims - style_penalty * other_style  # ranking only
 
         # Local = same region area (and country), or shares at least one grape.
         n = len(meta)
@@ -476,16 +500,27 @@ class FlavorProfiles:
         # (Jaccard >= GRAPE_OVERLAP), so one shared component of a 5-grape blend
         # does not make every Cabernet "local" to Tignanello.
         shares_grape = np.zeros(n, bool)
+        overlap = np.zeros(n, np.float32)
         if grape_ids:
             common = np.asarray(self._grapes_by_col[:, grape_ids].sum(axis=1)).ravel()
             union = self._n_grapes + len(grape_ids) - common
             shares_grape = (common > 0) & (common >= GRAPE_OVERLAP * union)
+            overlap = common / np.maximum(union, 1)
+            main = int(self._main_grape[qi]) if wine_id is not None and not grapes else (grape_ids[0] if len(grape_ids) == 1 else -1)
+            if cfg is not None and main in grape_ids:
+                overlap = np.where(self._main_grape == main, np.maximum(overlap, cfg.main_grape), overlap)
+        if cfg is not None:
+            sims = self._overall(sims, overlap, same_region, region_key, region_country, bool(grape_ids), cfg)
+        sims = np.where(mask, sims, -np.inf)
+        rank_score = sims - style_penalty * other_style  # ranking only
         local = same_region | shares_grape
 
         def pool(keep):
             return np.where(keep, rank_score, -np.inf)
 
-        if local_share <= 0 or not (mask & local).any():
+        if cfg is not None:
+            picked = self._best(rank_score, k, cfg.per_winery, None if wine_id is None else qi)
+        elif local_share <= 0 or not (mask & local).any():
             picked = self._ranked(rank_score, k)
         else:
             n_local = k if local_share >= 1 else min(k, max(1, round(k * local_share)))
@@ -517,7 +552,88 @@ class FlavorProfiles:
         out["shared_flavors"] = [
             ", ".join(self._aroma_names[np.argsort(-s)[: (s > 0).sum()][:3]]) for s in shared
         ]
+        if cfg is not None:  # a borrowed profile is not this wine's own taste
+            borrowed = ~self._own[rows]
+            out.loc[borrowed, "shared_flavors"] = ""
+            out.loc[borrowed, "match"] = out.loc[borrowed, "match"].replace("Similar taste", "Similar type") + " (no tasting notes)"
         return out[RESULT_COLS].reset_index(drop=True)
+
+    # ---- overall score (recommend/scoring.py)
+    def _scaled_sims(self, q, cfg) -> np.ndarray:
+        """Cosine similarity with acidity and very common aromas weighted down."""
+        key = (cfg.acidity, cfg.common_aroma)
+        if key not in self._scaled_cache:
+            scale = np.ones(self.vectors.shape[1], np.float32)
+            own = self.vectors[self._own] if self._own.any() else self.vectors
+            share = np.maximum((own[:, : self._n_aroma] > 0).mean(axis=0), 1e-9)
+            scale[: self._n_aroma] = np.minimum(1, np.sqrt(cfg.common_aroma / share))
+            for i, f in enumerate(self.feature_names):
+                if f == "sensory:acidity":
+                    scale[i] = cfg.acidity
+            # row by row in chunks: squaring the whole matrix would double its memory
+            norms = np.concatenate([np.linalg.norm(self.vectors[i : i + 20000] * scale, axis=1)
+                                    for i in range(0, len(self.vectors), 20000)])
+            self._scaled_cache[key] = scale, np.maximum(norms, 1e-9)
+        scale, norms = self._scaled_cache[key]
+        sq = q * scale
+        return (self.vectors @ (sq * scale)) / (norms * max(float(np.linalg.norm(sq)), 1e-9))
+
+    def _overall(self, flavor, overlap, same_region, region_key, country, has_grapes, cfg) -> np.ndarray:
+        trust = np.where(self._own, self._n_aromas / np.maximum(self._n_aromas + cfg.evidence, 1e-9), cfg.borrowed)
+        parts = [(cfg.flavor, np.clip(flavor, 0, None) * trust)]
+        if has_grapes:
+            parts.append((cfg.grape, overlap))
+        if region_key:
+            place = np.zeros(len(flavor))
+            if country:
+                place[self._country == country] = cfg.same_country
+            place[same_region] = cfg.related_region
+            place[same_region & (self._region == region_key)] = 1.0
+            parts.append((cfg.region, place))
+        return sum(w * x for w, x in parts) / sum(w for w, _ in parts)
+
+    def _identity(self, row) -> tuple:
+        m = self.meta
+        name = m["dedupe_key"].iat[row].split("|", 1)[1]
+        grapes = grape_list(m["grapes"].iat[row])
+        return (*scoring_configs.name_identity(m["winery"].iat[row], name, m["region"].iat[row], grapes), frozenset(grapes))
+
+    @staticmethod
+    def _same_wine(a, b) -> bool:
+        """Same producer and name, and not documented as different grapes."""
+        return a[0] == b[0] and a[1] == b[1] and (a[2] == b[2] or not a[2] or not b[2])
+
+    def _best(self, scores, k, per_winery, query_row=None) -> list:
+        """The k best rows: no duplicates or the query itself, at most ``per_winery``
+        of one producer unless the list would otherwise come back short. Looks further
+        down the ranking until it has k."""
+        valid = int(np.isfinite(scores).sum())
+        # Wines without notes tie within a group: the more rated one first.
+        scores = scores + 1e-6 * np.log1p(self._n_ratings)
+        query = None if query_row is None else self._identity(query_row)
+        take = min(valid, max(200, k * 10))
+        while valid and k > 0:
+            top = np.argpartition(-scores, take - 1)[:take]
+            top = top[np.argsort(-scores[top], kind="stable")]
+            kept, extra, seen, by_producer = [], [], set(), {}
+            for t in map(int, top):
+                if self._key[t] in seen:
+                    continue
+                me = self._identity(t)
+                if not self._own[t] and not me[1]:
+                    continue  # no notes and a name like 'Red Blend': nothing identifies it
+                group = by_producer.setdefault(me[0], [])
+                if any(self._same_wine(me, o) for o in group) or (query and self._same_wine(me, query)):
+                    continue
+                seen.add(self._key[t])
+                group.append(me)
+                (kept if len(group) <= per_winery else extra).append(t)
+                if len(kept) == k:
+                    return kept
+            if take == valid:
+                return sorted(kept + extra[: k - len(kept)], key=lambda t: -scores[t])
+            take = min(valid, take * 4)
+        return []
 
     # ---- similarity helpers
     def _review_sims(self, row: int) -> np.ndarray:

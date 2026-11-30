@@ -15,6 +15,7 @@ from wine_recommender.agent.agent import (
     live_mode_available,
 )
 from wine_recommender.recommend.recommender import COLORS, STYLES, WineRecommender
+from wine_recommender.recommend.scoring import words
 
 TOP_N = 5
 PRICE_NOTICE = (
@@ -43,9 +44,16 @@ def format_picks(result: dict, header: str) -> str:
     lines.append("")
     for r in result["recommendations"]:
         price = r["price"]["text"]
-        flavors = ", ".join(r["shared_flavors"][:3]) or "a similar overall profile"
+        # Some sources leave the producer out of the title.
+        name, maker = r["wine"], r["winery"]
+        if maker and not words(maker) & words(name):
+            name = f"{maker} {name}"
+        flavors = ", ".join(r["shared_flavors"][:3])
+        if not flavors and "no tasting notes" not in r["why"]:
+            flavors = "a similar overall profile"
+        flavors = f"; shares {flavors}" if flavors else ""
         lines.append(
-            f"- **{r['wine']}** - {r['similarity_pct']}% match ({r['variety']}) - {price} - {r['why']}; shares {flavors}."
+            f"- **{name}** - {r['similarity_pct']}% match ({r['variety']}) - {price} - {r['why']}{flavors}."
         )
     if result.get("price_note"):
         limit = " and ".join(

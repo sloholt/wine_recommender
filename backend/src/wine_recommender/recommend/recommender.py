@@ -155,7 +155,7 @@ class WineRecommender:
             "price": info,
             "critic_score": _num(r.critic_score),
             "user_rating": _num(r.user_score),
-            # Cosine similarity as a whole percent: comparable within one list only.
+            # Overall score (recommend/scoring.py) as a whole percent: comparable within one list only.
             "similarity_pct": round(100 * max(0.0, float(r.similarity))),
             "why": r.match,
             "shared_flavors": [f for f in (r.shared_flavors or "").split(", ") if f],
