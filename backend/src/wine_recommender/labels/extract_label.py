@@ -26,7 +26,7 @@ import unicodedata
 from pathlib import Path
 from typing import Literal, Optional
 import argparse
-from app.matching import match_key
+from wine_recommender.labels.match_key import match_key
 from ingestion.core.normalize import is_sparkling_text
 
 
@@ -277,7 +277,9 @@ def enforce_printed_text(record: WineLabel, raw_text: str) -> list[str]:
 
     # 3. Sparkling words printed on the label decide the style, whatever Claude said.
     if record.style != "Sparkling" and is_sparkling_text(printed):
-        changes.append(f"style '{record.style}' -> 'Sparkling' (sparkling term printed on the label)")
+        changes.append(
+            f"style '{record.style}' -> 'Sparkling' (sparkling term printed on the label)"
+        )
         record.style = "Sparkling"
 
     # 2. Rebuild inferred_fields from the evidence, not from Claude's claim
@@ -348,14 +350,19 @@ def extract(label_text: str, image_block: Optional[dict]) -> WineLabel:
 
     response = client.messages.create(
         model=MODEL,
-        max_tokens=1024,
+        # Room for the model's thinking (on by default on current models) plus the record.
+        max_tokens=8000,
         system=INSTRUCTIONS,
         tools=[SAVE_TOOL],
         tool_choice={"type": "tool", "name": "save_wine_label"},
         messages=[{"role": "user", "content": content}],
     )
 
-    tool_call = next(block for block in response.content if block.type == "tool_use")
+    tool_call = next((b for b in response.content if b.type == "tool_use"), None)
+    if tool_call is None:
+        raise RuntimeError(
+            f"Claude returned no label record (stop_reason={response.stop_reason}); try another photo."
+        )
     return WineLabel.model_validate(tool_call.input)
 
 
@@ -381,13 +388,18 @@ DEMO_LABEL = {
 HANDOFF_FIELDS = ("producer", "wine_name", "vintage", "region", "variety", "abv")
 
 
-def extract_label_from_photo(photo_path):
-    """Photo -> validated label dict. Used here and by the app in Step 8."""
+def extract_label_from_photo(photo_path, ocr_text=None):
+    """Photo -> validated label dict. Used here and by the app in Step 8.
+
+    ``ocr_text``: Cloud Vision text already read from this photo (the app reads it
+    first and calls Claude only when that text can't identify the wine), so the
+    photo isn't sent to Vision twice. None = run OCR here.
+    """
     if DEMO_MODE:
         return dict(
             DEMO_LABEL, code_corrections=[], warnings=[], raw_text="(demo mode)"
         )
-    text = run_ocr(photo_path)
+    text = run_ocr(photo_path) if ocr_text is None else ocr_text
     record = extract(text, encode_image(Path(photo_path)))
     corrections = enforce_printed_text(record, text)
     out = record.model_dump()

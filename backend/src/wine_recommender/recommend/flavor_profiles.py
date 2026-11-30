@@ -363,6 +363,7 @@ class FlavorProfiles:
         grapes: Optional[str] = None,
         country: Optional[str] = None,
         max_price: Optional[float] = None,
+        min_price: Optional[float] = None,
         min_user_ratings: int = 0,
         exclude_wine_ids: Iterable[int] = (),
     ) -> pd.DataFrame:
@@ -392,7 +393,7 @@ class FlavorProfiles:
         own_profiles_only   only wines with their own tasting data; borrowed
                             profiles are identical within a group, so they would
                             crowd the results
-        country, max_price, min_user_ratings   optional filters
+        country, max_price, min_price, min_user_ratings   optional filters
         Duplicate listings of the same wine (same winery + name) are collapsed.
         """
         meta = self.meta
@@ -430,6 +431,8 @@ class FlavorProfiles:
             mask &= ~other_style
         if max_price is not None:
             mask &= self._price <= max_price  # unknown price (NaN) is excluded
+        if min_price is not None:
+            mask &= self._price >= min_price
         if min_user_ratings:
             mask &= self._n_ratings >= min_user_ratings
         if query_key is not None:
