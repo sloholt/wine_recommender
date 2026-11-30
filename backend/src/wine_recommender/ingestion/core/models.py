@@ -68,7 +68,10 @@ class Price:
     vintage: Optional[int] = None
     retailer: Optional[str] = None
     source_url: Optional[str] = None
-    observed_at: Optional[str] = None  # ISO 8601 text
+    observed_at: Optional[str] = None  # ISO 8601 text; None = the source gives no date
+    price_type: str = "unknown"  # pricing.rules.PRICE_TYPES; only "retail" can be current
+    source_name: Optional[str] = None
+    bottle_ml: Optional[int] = None  # None = the source does not say
 
 
 @dataclass

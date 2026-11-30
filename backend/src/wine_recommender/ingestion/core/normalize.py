@@ -452,6 +452,9 @@ def _clean_price(p: Price, default_vintage: Optional[int]) -> Optional[Price]:
         retailer=clean_text(p.retailer),
         source_url=clean_text(p.source_url),
         observed_at=clean_text(p.observed_at),
+        price_type=p.price_type,
+        source_name=clean_text(p.source_name),
+        bottle_ml=to_int(p.bottle_ml, 1),
     )
 
 

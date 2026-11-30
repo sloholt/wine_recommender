@@ -123,6 +123,8 @@ def read_records(path, overrides_path=None) -> Iterator[WineRecord]:
                     currency=currency,
                     vintage=vintage,
                     source_url=source_url,
+                    price_type="critic_average",  # "Avg. Price": date and shops not given
+                    source_name=source_name,
                 )
             )
 

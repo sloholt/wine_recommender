@@ -25,6 +25,8 @@ from typing import Iterable, Optional
 
 import pandas as pd
 
+from wine_recommender.pricing.store import wine_price_summary
+
 from .connection import DATABASE_PATH, get_connection
 
 
@@ -194,7 +196,8 @@ def get_wine(wine_id: int) -> Optional[dict]:
                WHERE r.wine_id = ? ORDER BY v.vintage DESC, r.source"""
         )
         wine["prices"] = rows(
-            """SELECT v.vintage, p.price, p.currency, p.retailer, p.observed_at
+            """SELECT v.vintage, p.price, p.currency, p.price_type, p.source_name,
+                      p.retailer, p.observed_at, p.bottle_ml, p.source_url
                FROM wine_prices p
                LEFT JOIN wine_vintages v ON v.vintage_id = p.vintage_id
                WHERE p.wine_id = ? ORDER BY v.vintage DESC"""
@@ -275,7 +278,8 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
       body, acidity, tannin, sweetness, finish        (NULL = unknown, not zero)
       critic_score (mean points /100), n_critic_reviews,
       user_score   (mean stars /5),    n_user_ratings,
-      price_usd    (mean observed USD price), n_aromas
+      n_aromas, and pricing.rules.PRICE_COLS: historical prices (hist_*, date unknown,
+      never current) and the latest complete retail observation (retail_*)
     """
     sql = f"""
     WITH {_GRAPES_CTE},
@@ -291,10 +295,6 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
                SUM(COALESCE(rating_count, 1)) AS n_user_ratings
         FROM wine_ratings WHERE scale = 5 GROUP BY wine_id
     ),
-    price AS (
-        SELECT wine_id, AVG(price) AS price_usd
-        FROM wine_prices WHERE currency = 'USD' GROUP BY wine_id
-    ),
     aroma_n AS (
         SELECT wine_id, COUNT(*) AS n_aromas FROM wine_aromas GROUP BY wine_id
     )
@@ -305,7 +305,6 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
            COALESCE(cr.n_critic_reviews, 0) AS n_critic_reviews,
            ROUND(u.user_score, 2)     AS user_score,
            COALESCE(u.n_user_ratings, 0) AS n_user_ratings,
-           ROUND(p.price_usd, 2)      AS price_usd,
            COALESCE(a.n_aromas, 0)    AS n_aromas
     FROM wines w
     {_WINE_JOINS}
@@ -313,7 +312,6 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
     LEFT JOIN wine_sensory s     ON s.wine_id = w.wine_id
     LEFT JOIN critic cr          ON cr.wine_id = w.wine_id
     LEFT JOIN users u            ON u.wine_id = w.wine_id
-    LEFT JOIN price p            ON p.wine_id = w.wine_id
     LEFT JOIN aroma_n a          ON a.wine_id = w.wine_id
     """
     params: list = []
@@ -324,7 +322,8 @@ def get_wine_features(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
 
     with _connect() as conn:
         df = pd.read_sql_query(sql, conn, params=params)
-    return _add_variety(df)
+        prices = wine_price_summary(conn)
+    return _add_variety(df).join(prices, on="wine_id")
 
 
 def get_aromas(wine_ids: Optional[Iterable[int]] = None) -> pd.DataFrame:
@@ -572,6 +571,10 @@ def delete_wine(wine_id: int) -> bool:
     with _connect() as conn:
         if conn.execute("SELECT 1 FROM wines WHERE wine_id = ?", (wine_id,)).fetchone() is None:
             return False
+        conn.execute(
+            "DELETE FROM price_flags WHERE price_id IN (SELECT price_id FROM wine_prices WHERE wine_id = ?)",
+            (wine_id,),
+        )
         for table in _WINE_CHILD_TABLES:
             conn.execute(f"DELETE FROM {table} WHERE wine_id = ?", (wine_id,))
         conn.execute("DELETE FROM wines WHERE wine_id = ?", (wine_id,))

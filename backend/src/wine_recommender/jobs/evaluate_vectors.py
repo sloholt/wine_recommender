@@ -119,7 +119,7 @@ def main(argv=None):
     X_rev_noplace = TfidfVectorizer(**TFIDF_PARAMS).fit_transform(hide_words(pool["review"], hide_all))
 
     # Metadata without the grape: country, region, price, critic score.
-    num = pd.DataFrame({"price": np.log1p(pool["price_usd"]), "score": pool["critic_score"]})
+    num = pd.DataFrame({"price": np.log1p(pool["hist_price_usd"].where(pool["hist_status"] == "reliable")), "score": pool["critic_score"]})
     num = num.fillna(num.median())
     X_meta = _hstack_normalized(
         OneHotEncoder(handle_unknown="ignore", min_frequency=5).fit_transform(

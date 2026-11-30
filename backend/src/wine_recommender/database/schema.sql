@@ -165,9 +165,29 @@ CREATE TABLE wine_prices (
     currency    TEXT NOT NULL,
     retailer    TEXT,
     source_url  TEXT,
-    observed_at TEXT
+    observed_at TEXT,
+    -- review / critic_average / catalog / unknown are HISTORICAL; only 'retail' (one
+    -- shop, one date) can ever be shown as current. See pricing/rules.py.
+    price_type  TEXT NOT NULL DEFAULT 'unknown'
+                CHECK (price_type IN ('review', 'critic_average', 'catalog', 'unknown', 'retail')),
+    source_name TEXT,      -- who published the price, e.g. 'Wine Enthusiast'
+    bottle_ml   INTEGER    -- NULL = the source did not say
 );
 CREATE INDEX ix_wine_prices_wine ON wine_prices(wine_id);
+
+-- Suspicious prices for review. Flags never change or remove a price.
+CREATE TABLE price_flags (
+    price_id   INTEGER NOT NULL REFERENCES wine_prices(price_id),
+    rule       TEXT NOT NULL,
+    severity   TEXT NOT NULL,
+    detail     TEXT,
+    status     TEXT NOT NULL DEFAULT 'open'
+               CHECK (status IN ('open', 'dismissed', 'confirmed', 'cleared')),
+    note       TEXT,
+    first_seen TEXT NOT NULL,
+    last_seen  TEXT NOT NULL,
+    PRIMARY KEY (price_id, rule)
+);
 
 CREATE TABLE wine_sources (
     source_id            INTEGER PRIMARY KEY,

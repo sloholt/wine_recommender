@@ -62,9 +62,10 @@ from scipy import sparse
 from sklearn.preprocessing import normalize
 
 from wine_recommender.config import ARTIFACT_DIR
+from wine_recommender.pricing.rules import PRICE_COLS, filter_prices, price_info
 
 PROFILE_DIR = ARTIFACT_DIR / "flavor_profiles"
-FORMAT_VERSION = 4
+FORMAT_VERSION = 6
 
 SENSORY_COLS = ["body", "acidity", "tannin", "sweetness", "finish"]
 # Relative weight of each block in the final vector (each block has length ~1).
@@ -114,7 +115,7 @@ META_COLS = [
     "n_critic_reviews",
     "user_score",
     "n_user_ratings",
-    "price_usd",
+    *PRICE_COLS,
 ]
 RESULT_COLS = [
     "wine_id",
@@ -130,7 +131,7 @@ RESULT_COLS = [
     "shared_flavors",
     "critic_score",
     "user_score",
-    "price_usd",
+    *PRICE_COLS,
     "profile_source",
 ]
 
@@ -259,7 +260,6 @@ class FlavorProfiles:
         self._country = self.meta["country_key"].to_numpy()
         self._style = self.meta["style_group"].map(_norm_text).to_numpy()
         self._own = (self.meta["profile_source"] == "own").to_numpy()
-        self._price = self.meta["price_usd"].to_numpy(np.float64)
         self._n_ratings = self.meta["n_user_ratings"].to_numpy()
         self._key = self.meta["dedupe_key"].to_numpy()
         self._region = self.meta["region_key"].to_numpy()
@@ -395,7 +395,9 @@ class FlavorProfiles:
         own_profiles_only   only wines with their own tasting data; borrowed
                             profiles are identical within a group, so they would
                             crowd the results
-        country, max_price, min_price, min_user_ratings   optional filters
+        country, max_price, min_price, min_user_ratings   optional filters. Prices use a
+                            verified current price, else a reliable HISTORICAL one;
+                            wines with neither are left out when a price is given
         Duplicate listings of the same wine (same winery + name) are collapsed.
         """
         meta = self.meta
@@ -431,10 +433,13 @@ class FlavorProfiles:
         other_style = (self._style != style_key) if style_key else np.zeros(len(meta), bool)
         if same_style_only:
             mask &= ~other_style
+        if max_price is not None or min_price is not None:
+            # For filters only: no price takes part in the vectors or the ranking.
+            prices = filter_prices(self.meta)
         if max_price is not None:
-            mask &= self._price <= max_price  # unknown price (NaN) is excluded
+            mask &= prices <= max_price  # unknown or unreliable (NaN) is excluded
         if min_price is not None:
-            mask &= self._price >= min_price
+            mask &= prices >= min_price
         if min_user_ratings:
             mask &= self._n_ratings >= min_user_ratings
         if query_key is not None:
@@ -819,7 +824,8 @@ def main(argv=None):
         "--local-share", type=float, default=LOCAL_SHARE,
         help=f"share of results from the same region / grape (default {LOCAL_SHARE})",
     )
-    parser.add_argument("--max-price", type=float)
+    parser.add_argument("--max-price", type=float, help="USD; applies to a verified current price if there is "
+                        "one, else to a HISTORICAL estimate (not a current budget limit)")
     parser.add_argument("--profiles", type=Path, default=PROFILE_DIR)
     args = parser.parse_args(argv)
 
@@ -845,7 +851,10 @@ def main(argv=None):
     else:
         parser.error("give a wine_id, or --variety/--color (with optional --country/--region)")
 
-    cols = ["title", "variety", "region", "similarity", "match", "shared_flavors", "price_usd"]
+    if args.max_price is not None:
+        print("Price limit applied to historical estimates unless a price is marked current.\n")
+    result["price"] = [price_info(m)["text"] for _, m in result.iterrows()]
+    cols = ["title", "variety", "region", "similarity", "match", "shared_flavors", "price"]
     print(result[cols].to_string(index=False))
     return 0
 

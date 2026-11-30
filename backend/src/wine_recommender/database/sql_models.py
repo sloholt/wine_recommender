@@ -358,6 +358,9 @@ class WinePrice(Base):
     retailer = Column(Text)
     source_url = Column(Text)
     observed_at = Column(Text)
+    price_type = Column(Text, nullable=False, server_default="unknown")
+    source_name = Column(Text)
+    bottle_ml = Column(Integer)
 
     wine = relationship("Wine", back_populates="prices")
     vintage = relationship("WineVintage")

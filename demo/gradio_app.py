@@ -17,6 +17,12 @@ from wine_recommender.agent.agent import (
 from wine_recommender.recommend.recommender import COLORS, STYLES, WineRecommender
 
 TOP_N = 5
+PRICE_NOTICE = (
+    "**About prices:** amounts marked *past price* come from old reviews and lists of unknown date. "
+    "They are not what a wine costs today and say nothing about availability. Only amounts marked "
+    "*current price*, with a shop and a date, were checked recently. A limit such as *under $20* is applied to these past "
+    "prices unless a current one exists, so it is an estimate, not a budget guarantee."
+)
 
 # ---------------------------------------------------------------- demo mode (no LLM)
 FOLLOWUP_RE = re.compile(
@@ -36,12 +42,27 @@ def format_picks(result: dict, header: str) -> str:
         return "\n".join(lines + [result.get("note") or "No similar wines found."])
     lines.append("")
     for r in result["recommendations"]:
-        price = f"${r['price_usd']:.0f}" if r.get("price_usd") else "price n/a"
+        price = r["price"]["text"]
         flavors = ", ".join(r["shared_flavors"][:3]) or "a similar overall profile"
         lines.append(
-            f"- **{r['wine']}** - {r['similarity_pct']}% match ({r['variety']}, {price}) - {r['why']}; shares {flavors}."
+            f"- **{r['wine']}** - {r['similarity_pct']}% match ({r['variety']}) - {price} - {r['why']}; shares {flavors}."
         )
+    if result.get("price_note"):
+        limit = " and ".join(
+            f"{word} ${result['price_filter'][key]:g}"
+            for word, key in (("under", "max_usd"), ("over", "min_usd"))
+            if result["price_filter"][key] is not None
+        )
+        lines += ["", f"_Limit: {limit}. {result['price_note']}_"]
     return "\n".join(lines)
+
+
+def comparable_price(price: dict):
+    """The amount price filters use for a wine (see pricing.rules.filter_prices)."""
+    now, past = price["current"], price["historical"]
+    if now and now["currency"] == "USD":
+        return now["amount"]
+    return past["typical_usd"] if past and past["reliable"] else None
 
 
 def run_demo(rec: WineRecommender, text: str, image_path, state: dict) -> str:
@@ -91,7 +112,9 @@ def run_demo(rec: WineRecommender, text: str, image_path, state: dict) -> str:
 
     result = rec.recommend(**state["reference"], k=TOP_N, **filters)
     prices = [
-        r["price_usd"] for r in result.get("recommendations", []) if r.get("price_usd")
+        amount
+        for r in result.get("recommendations", [])
+        if (amount := comparable_price(r["price"])) is not None
     ]
     if prices:
         state["last_median_price"] = sorted(prices)[len(prices) // 2]
@@ -149,7 +172,7 @@ def build_app(rec: WineRecommender, live: bool) -> gr.Blocks:
         gr.Markdown(
             "## Wine Recommender\nUpload or snap a label, or type a wine name. Then ask "
             "follow-ups like *under $20*, *a white instead* or *something sparkling*.\n\n"
-            f"*Mode: {mode} - {len(rec.fp.meta):,} wines*"
+            f"*Mode: {mode} - {len(rec.fp.meta):,} wines*\n\n{PRICE_NOTICE}"
         )
         with gr.Row():
             photo = gr.Image(
@@ -159,12 +182,13 @@ def build_app(rec: WineRecommender, live: bool) -> gr.Blocks:
                 height=380,
             )
             with gr.Column(scale=2):
+                # latex_delimiters=[]: otherwise text between two "$" prices renders as math
                 try:  # Gradio 4/5 need type="messages"; newer versions use messages by default
                     chatbot = gr.Chatbot(
-                        type="messages", height=380, label="Recommendations"
+                        type="messages", height=380, label="Recommendations", latex_delimiters=[]
                     )
                 except TypeError:
-                    chatbot = gr.Chatbot(height=380, label="Recommendations")
+                    chatbot = gr.Chatbot(height=380, label="Recommendations", latex_delimiters=[])
                 box = gr.Textbox(
                     show_label=False,
                     placeholder=(

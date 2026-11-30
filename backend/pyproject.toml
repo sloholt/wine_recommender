@@ -40,11 +40,15 @@ ingestion = [                # ingestion/: downloading and scraping new data
     "requests",
     "selenium",
 ]
-all = ["wine-recommender[demo,jobs,ingestion]"]
+dev = ["pytest"]             # backend/tests
+all = ["wine-recommender[demo,jobs,ingestion,dev]"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["wine_recommender*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 "wine_recommender.database" = ["schema.sql"]

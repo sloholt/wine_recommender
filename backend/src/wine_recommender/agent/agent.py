@@ -78,8 +78,12 @@ AGENT_TOOLS = [
                     "description": "The label object from identify_wine",
                 },
                 "k": {"type": "integer", "minimum": 1, "maximum": MAX_K},
-                "max_price": {"type": "number"},
-                "min_price": {"type": "number"},
+                "max_price": {
+                    "type": "number",
+                    "description": "USD. Compared with a verified current price when there is one, otherwise with a "
+                    "historical estimate, so it is not a current budget limit.",
+                },
+                "min_price": {"type": "number", "description": "USD, same basis as max_price."},
                 "color": {"type": "string", "enum": ["red", "white", "rose", "orange"]},
                 "style": {"type": "string", "enum": sorted(STYLES)},
                 "country": {"type": "string"},
@@ -98,11 +102,14 @@ AGENT_SYSTEM = (
     "- If a typed name was not matched, don't guess: list the candidate names and ask which one "
     "they mean. When they pick one, use that candidate's wine_id.\n"
     "For follow-ups, reuse the same reference, keep earlier filters, and change only what the "
-    "user asked for ('cheaper' means a max_price below the prices just shown). If no wines come "
+    "user asked for ('cheaper' means a max_price below the past prices just shown; say they are past prices). If no wines come "
     "back, say so and suggest loosening a filter.\n"
     "Recommend ONLY wines returned by the tools. Start with one line naming the identified wine. "
-    "Then one short line per pick: name, similarity_pct as 'NN% match' (copy it exactly), price "
-    "(or 'price n/a'), and why it fits, using its 'why' and shared_flavors. Never show wine_id numbers. Keep answers short."
+    "Then one short line per pick: name, similarity_pct as 'NN% match' (copy it exactly), "
+    "price.text copied word for word, and why it fits, using its 'why' and shared_flavors. Prices: unless "
+    "price.is_current is true, a price is historical. Never call it current or say the wine costs, sells for "
+    "or is available at it. Never convert, average, adjust or estimate a price, and never state a price, shop "
+    "or availability the tools did not return. If a result has price_note, always include it word for word: a price limit is a historical estimate, so never say a wine fits the user's budget unless price.is_current. Never show wine_id numbers. Keep answers short."
 )
 
 

@@ -12,7 +12,8 @@ Design:
       share the name it is ambiguous, so a separate no-winery wine is created
       (a duplicate that can be merged later beats a wrong merge).
 * Re-running an import is safe: existing rows are matched, NULL fields are filled
-  in, and ratings / prices are updated instead of duplicated.
+  in, and ratings are updated and identical prices reused; a different price
+  is added as a new row, so recorded prices are never overwritten.
 * If an insert fails, the current batch is rolled back and the caches reloaded,
   so the caches never point at rows that no longer exist.
 
@@ -35,6 +36,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
+from ...pricing import store as price_store
 from . import matching
 from .colors import infer_colors
 from .food import food_category
@@ -125,6 +127,7 @@ class WineDB:
         if missing:
             raise ValueError(f"Database is missing tables: {sorted(missing)}")
         self._add_missing_columns()
+        price_store.require_migrated(self.conn)
 
         self.fuzzy_matches: List[dict] = []  # one entry per fuzzy merge, for review
         self._winery_created = False  # did the last get_winery() insert a row?
@@ -669,30 +672,10 @@ class WineDB:
             )
 
     def _write_price(self, wine_id: int, vintage_id: Optional[int], p: Price):
-        row = self.conn.execute(
-            """SELECT price_id FROM wine_prices
-               WHERE wine_id = ? AND vintage_id IS ? AND retailer IS ? AND currency = ?
-                 AND source_url IS ? AND observed_at IS ?""",
-            (wine_id, vintage_id, p.retailer, p.currency, p.source_url, p.observed_at),
-        ).fetchone()
-        if row:
-            self.conn.execute(
-                "UPDATE wine_prices SET price = ? WHERE price_id = ?",
-                (p.price, row["price_id"]),
-            )
-        else:
-            self._insert(
-                "wine_prices",
-                {
-                    "wine_id": wine_id,
-                    "vintage_id": vintage_id,
-                    "price": p.price,
-                    "currency": p.currency,
-                    "retailer": p.retailer,
-                    "source_url": p.source_url,
-                    "observed_at": p.observed_at,
-                },
-            )
+        price_store.add_price(
+            self.conn, wine_id, vintage_id, p.price, p.currency, p.price_type, p.source_name,
+            p.retailer, p.source_url, p.observed_at, p.bottle_ml,
+        )
 
     def _write_source(self, wine_id: int, vintage_id: Optional[int], s: Source):
         if s.external_id:

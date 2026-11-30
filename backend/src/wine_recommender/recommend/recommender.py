@@ -19,6 +19,7 @@ from typing import Optional
 
 from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, STILL, FlavorProfiles
 from wine_recommender.catalog.identify import WineIdentifier, _num
+from wine_recommender.pricing.rules import price_info
 
 COLORS = {"red": "Red", "white": "White", "rose": "Rosé", "rosé": "Rosé", "orange": "Orange"}
 STYLES = {"still": "Still", "sparkling": "Sparkling", "dessert": "Dessert", "fortified": "Fortified"}
@@ -129,11 +130,20 @@ class WineRecommender:
 
         if recs.empty:
             return {"reference": reference, "recommendations": [],
-                    "note": "No wines match these filters. Loosen price, color, style or country."}
-        return {"reference": reference, "recommendations": [self._pick_row(r) for r in recs.itertuples()]}
+                    "note": "No wines match these filters. Loosen price, color, style or country."
+                    + (" The price limit was applied to historical price estimates where there was no current price, "
+                       "and leaves out wines without a reliable one."
+                       if max_price is not None or min_price is not None else "")}
+        picks = [self._pick_row(r) for r in recs.itertuples()]
+        result = {"reference": reference, "recommendations": picks}
+        if max_price is not None or min_price is not None:
+            result["price_filter"] = dict(price_filter_basis(picks), max_usd=max_price, min_usd=min_price)
+            result["price_note"] = result["price_filter"]["note"]
+        return result
 
     # ---- helpers
     def _pick_row(self, r) -> dict:
+        info = price_info(r._asdict())
         return {
             "wine": r.title,
             "winery": r.winery,
@@ -141,7 +151,7 @@ class WineRecommender:
             "style": r.style_group,
             "region": r.region,
             "country": r.country,
-            "price_usd": _num(r.price_usd),
+            "price": info,
             "critic_score": _num(r.critic_score),
             "user_rating": _num(r.user_score),
             # Cosine similarity as a whole percent: comparable within one list only.
@@ -157,6 +167,19 @@ class WineRecommender:
 
         UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
         return preprocess_image(image_path, UPLOAD_DIR / f"label_{uuid.uuid4().hex[:10]}.jpg")
+
+
+def price_filter_basis(picks: list) -> dict:
+    """What a price limit was actually compared with, for these picks."""
+    current = sum(p["price"]["is_current"] for p in picks)
+    if current == len(picks):
+        return {"basis": "current", "note": "Price limit applied to current prices, each with its shop and date."}
+    which = "historical price estimates" if not current else (
+        f"historical price estimates for {len(picks) - current} of these {len(picks)} wines, and current prices for {current}")
+    return {"basis": "mixed" if current else "historical_estimate",
+            "note": f"Price limit applied to {which}. Historical estimates come from old reviews and lists "
+                    "(750 ml assumed where no size was recorded) and are not a current budget limit: "
+                    "today's price may be higher or lower."}
 
 
 def _pick(choices: dict, value, what: str, strict: bool = True) -> Optional[str]:

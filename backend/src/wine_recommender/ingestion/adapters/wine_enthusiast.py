@@ -193,7 +193,8 @@ def read_records(path=DEFAULT_PATH) -> Iterator[WineRecord]:
             prices = []
             price = to_float(row.get("price"), 0)
             if price:
-                prices.append(Price(price=price, currency="USD", vintage=vintage))
+                prices.append(Price(price=price, currency="USD", vintage=vintage,
+                                    price_type="review", source_name=SOURCE_NAME))
 
             yield WineRecord(
                 name=name,

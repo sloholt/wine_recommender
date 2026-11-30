@@ -83,3 +83,38 @@ python -m demo.gradio_app --demo
 
 Note: You only need steps 3-6 to rebuild or change the data.  
 
+## Prices
+
+Two kinds of price are kept apart (`backend/src/wine_recommender/pricing/`):
+
+- **Historical:** from reviews, critic lists and catalogs, with no date. Always shown as "Past price ... not current".
+- **Current:** one shop's price on one date. Shown as current only with a retailer, date, currency, bottle size and link, no open problem flag, and an age of at most 60 days. A verified current price takes precedence over history for display and filters.
+
+A price limit such as "under $20" is compared with a current price when there is one, otherwise with a historical estimate. It is not a current budget limit, and the app says so. Prices never affect similarity or ranking.
+
+**Bottle size** is never filled in. Where a source gave none, estimates assume 750 ml and say "750 ml assumed". Wines whose title states another size, and dessert wines with no size, are shown but not used for price limits.
+
+Upgrade a database created before this feature (once; adds columns only, backs up prices first):
+```bash
+python -m wine_recommender.pricing.store migrate
+```
+Recover prices the old importer overwrote (backs up the database first, safe to re-run):
+```bash
+python -m wine_recommender.jobs.recover_prices --dry-run
+python -m wine_recommender.jobs.recover_prices
+```
+Flag suspicious prices (never changes or deletes one), and record decisions about them:
+```bash
+python -m wine_recommender.jobs.validate_prices --save
+python -m wine_recommender.jobs.validate_prices --dismiss PRICE_ID RULE --note "why"
+```
+Load retail prices you observed. CSV columns: `wine_id, price, currency, retailer, observed_at, bottle_ml, source_url`, optional `vintage, source_name`:
+```bash
+python -m wine_recommender.jobs.import_prices prices.csv --dry-run
+```
+After any of these, rebuild the profiles: `python -m wine_recommender.jobs.review_analytics`
+
+Run the tests:
+```bash
+python -m pytest backend/tests
+```

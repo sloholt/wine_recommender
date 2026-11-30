@@ -18,6 +18,7 @@ import numpy as np
 from rapidfuzz import fuzz, process
 
 from wine_recommender.recommend.flavor_profiles import FlavorProfiles, _norm_text
+from wine_recommender.pricing.rules import price_info
 from wine_recommender.recommend.review_text import name_words
 
 # Thresholds (0-100 RapidFuzz scores).
@@ -112,7 +113,7 @@ class WineIdentifier:
             "style": m["style_group"],
             "region": m["region"],
             "country": m["country"],
-            "price_usd": _num(m["price_usd"]),
+            "price": price_info(m),
             "critic_score": _num(m["critic_score"]),
             "user_rating": _num(m["user_score"]),
             "flavors": list(m["flavors"])[:6],

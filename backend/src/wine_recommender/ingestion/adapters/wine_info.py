@@ -180,7 +180,8 @@ def read_records(path) -> Iterator[WineRecord]:
             price = to_float(row.get("price"), 0)
             ml = to_int(row.get("ml"), 1)
             if price and (ml is None or ml == PRICE_BOTTLE_ML):
-                prices.append(Price(price=price, currency="KRW", vintage=vintage))
+                prices.append(Price(price=price, currency="KRW", vintage=vintage, price_type="catalog",
+                                    source_name=SOURCE_NAME, bottle_ml=ml))
 
             yield WineRecord(
                 name=_split_name(title, producer),
