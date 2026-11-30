@@ -2,8 +2,8 @@
 
 Run this after changing ``_AROMA_LEXICON`` instead of re-importing every source:
 
-    python -m ingestion.reparse_aromas --dry-run   # report what would change, write nothing
-    python -m ingestion.reparse_aromas             # apply it (one transaction)
+    python -m wine_recommender.ingestion.reparse_aromas --dry-run   # report what would change, write nothing
+    python -m wine_recommender.ingestion.reparse_aromas             # apply it (one transaction)
 
 It does four things:
   1. re-reads every stored tasting note and adds aromas the vocabulary now finds;
@@ -21,7 +21,7 @@ It does four things:
      (read as 1.0 by the flavor profiles).
 
 Re-run it after importing new sources so their aromas get intensities too.
-Afterwards rebuild the flavor profiles: python -m app.review_analytics
+Afterwards rebuild the flavor profiles: python -m wine_recommender.jobs.review_analytics
 """
 
 from __future__ import annotations
@@ -34,11 +34,11 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..config import DATA_DIR
 from .core.tasting import _aromas, _prep
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "data" / "wines.db"
-BACKUP_DIR = ROOT / "data" / "processed"
+DEFAULT_DB = DATA_DIR / "wines.db"
+BACKUP_DIR = DATA_DIR / "processed"
 AROMA_COLUMNS = ["aroma_id", "wine_id", "aroma_category", "aroma_name", "intensity"]
 # Sources whose aromas come from a flavor list rather than a tasting note
 # (ingestion/adapters/famous_wines.py). Their wines' aromas are never pruned.
@@ -227,7 +227,7 @@ def main(argv=None):
             backup = backup_aromas(conn)
             print(f"\nBacked up wine_aromas to {backup} (restore with --restore {backup.name})")
             apply_changes(conn, plan)
-            print("\nApplied. Rebuild the profiles: python -m app.review_analytics")
+            print("\nApplied. Rebuild the profiles: python -m wine_recommender.jobs.review_analytics")
         else:
             print("\nNothing to change.")
     finally:

@@ -7,7 +7,7 @@ A Korean wine-retail catalog, one row per wine + vintage. Two files:
   price / year were filled with 0
 
 Both work; the raw file is preferred because its blanks are honest. Get it with
-``python -m ingestion.adapters.wine_info`` (downloads into data/raw/wine_info/).
+``python -m wine_recommender.ingestion.adapters.wine_info`` (downloads into data/raw/wine_info/).
 
 Columns:
     id, name, producer, nation, local1..local4 (region, broad -> specific),
@@ -42,6 +42,7 @@ import re
 from pathlib import Path
 from typing import Iterator, List, Optional
 
+from ...config import DATA_DIR
 from ..core.models import Grape, Price, Sensory, Source, WineRecord
 from ..core.naming import derive_color, is_non_vintage
 from ..core.normalize import (
@@ -213,7 +214,7 @@ def download(dest=None) -> Path:
 
     import kagglehub
 
-    dest = Path(dest or Path(__file__).resolve().parents[2] / "data" / "raw" / "wine_info")
+    dest = Path(dest or DATA_DIR / "raw" / "wine_info")
     dest.mkdir(parents=True, exist_ok=True)
     for csv_file in Path(kagglehub.dataset_download(KAGGLE_DATASET)).glob("*.csv"):
         shutil.copy2(csv_file, dest / csv_file.name)

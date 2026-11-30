@@ -18,5 +18,5 @@ def read_label(path):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("Usage: python read_label.py <image_path>")
+        sys.exit("Usage: python -m wine_recommender.labels.ocr <image_path>")
     print(read_label(sys.argv[1]))

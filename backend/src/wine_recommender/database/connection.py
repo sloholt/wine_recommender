@@ -3,13 +3,9 @@ SQLite database connection management.
 """
 
 import sqlite3
-from pathlib import Path
 
-# Project root
-BASE_DIR = Path(__file__).resolve().parents[1]
+from wine_recommender.config import DATA_DIR
 
-# Database location
-DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_PATH = DATA_DIR / "wines.db"

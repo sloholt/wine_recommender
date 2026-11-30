@@ -3,7 +3,7 @@ Read and write helpers for the wine database (schema.sql).
 
 Scripts and the app call these functions instead of writing SQL themselves:
 
-    from database import repository as repo
+    from wine_recommender.database import repository as repo
 
     repo.search_wines(grape="Syrah", country="France", limit=10)
     repo.get_wine(1234)                  # one wine with grapes, aromas, ratings ...
@@ -11,7 +11,7 @@ Scripts and the app call these functions instead of writing SQL themselves:
     repo.get_reviews(source="Wine Enthusiast")
 
 Read functions return pandas DataFrames (many rows) or plain dicts (one wine).
-Run scripts from the project folder with ``python -m ...`` so ``database`` imports.
+Run scripts from the project folder with ``python -m ...`` with ``backend/src`` on PYTHONPATH.
 
 Adding wines goes through the ingestion pipeline (``ingestion/core/db.py``), which
 owns the duplicate-matching rules; ``add_wine`` here is a thin wrapper around it.
@@ -42,7 +42,7 @@ def _connect():
     if not DATABASE_PATH.exists():
         # sqlite3 would otherwise create an empty database file silently.
         raise FileNotFoundError(
-            f"Database not found: {DATABASE_PATH} (build it with `python -m ingestion.run`)"
+            f"Database not found: {DATABASE_PATH} (build it with `python -m wine_recommender.ingestion.run`)"
         )
     conn = get_connection()
     try:
@@ -463,11 +463,11 @@ def add_wine(record) -> int:
     Uses the ingestion pipeline so the same duplicate-matching rules apply: if the
     wine already exists it is matched and missing fields are filled in. Opening
     the pipeline loads lookup caches (a few seconds), so for many wines use
-    ``python -m ingestion.run`` or ``WineDB.ingest_many`` instead.
+    ``python -m wine_recommender.ingestion.run`` or ``WineDB.ingest_many`` instead.
 
     Returns the wine_id.
     """
-    from ingestion.core.db import WineDB  # imported here: only needed for writes
+    from wine_recommender.ingestion.core.db import WineDB  # imported here: only needed for writes
 
     with WineDB(DATABASE_PATH) as db:
         wine_id, _created = db.ingest(record)

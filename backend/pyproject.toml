@@ -1,0 +1,50 @@
+# Install from the project root, in editable mode:
+#   pip install -e "./backend[all]"   everything (development)
+#   pip install -e ./backend          recommender + label reading only
+# Keep the "./": a bare "backend" can mean an unrelated PyPI package.
+#
+# Editable (-e) matters: config.py finds data/ and artifacts/ relative to this
+# source tree. For a regular install (e.g. a container), set WINE_RECOMMENDER_ROOT.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wine-recommender"
+version = "0.1.0"
+description = "Identify a wine from its label and recommend similar bottles"
+requires-python = ">=3.10"
+dependencies = [
+    # data and flavor profiles
+    "numpy",
+    "pandas>=2.3,<3",        # 3.x untested
+    "pyarrow",
+    "scipy",
+    "scikit-learn",
+    "sqlalchemy",
+    # label reading and matching
+    "anthropic>=1.0,<2",     # 2.x untested
+    "google-cloud-vision",
+    "pillow",
+    "pydantic>=2",
+    "rapidfuzz",
+]
+
+[project.optional-dependencies]
+demo = ["gradio"]            # demo/gradio_app.py
+jobs = ["matplotlib"]        # jobs/: charts
+ingestion = [                # ingestion/: downloading and scraping new data
+    "beautifulsoup4",
+    "kagglehub",
+    "requests",
+    "selenium",
+]
+all = ["wine-recommender[demo,jobs,ingestion]"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["wine_recommender*"]
+
+[tool.setuptools.package-data]
+"wine_recommender.database" = ["schema.sql"]

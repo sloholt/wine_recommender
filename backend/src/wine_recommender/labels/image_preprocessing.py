@@ -1,9 +1,9 @@
 """Step 1: clean a label photo so OCR and Claude get the same upright image.
 
 Usage:
-    python preprocess_label.py label.jpg
-    python preprocess_label.py label.jpg --out-dir artifacts --rotation 90
-    python preprocess_label.py label.jpg --crop 100 50 1900 2400 --preview
+    python -m wine_recommender.labels.image_preprocessing label.jpg
+    python -m wine_recommender.labels.image_preprocessing label.jpg --out-dir artifacts --rotation 90
+    python -m wine_recommender.labels.image_preprocessing label.jpg --crop 100 50 1900 2400 --preview
 
 Requires Pillow:  pip install pillow
 """
@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
+
+from wine_recommender.config import ARTIFACT_DIR
 
 MAX_SIZE = (2400, 2400)  # keeps small print (ABV, "750 ML") sharp for OCR
 IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp"}
@@ -47,7 +49,7 @@ def parse_args(argv=None):
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path("artifacts"),
+        default=ARTIFACT_DIR,
         help="Directory for the cleaned image (default: artifacts)",
     )
     parser.add_argument(

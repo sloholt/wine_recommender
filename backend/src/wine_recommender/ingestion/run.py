@@ -1,14 +1,14 @@
 """Load source files into the wine database.
 
-    python -m ingestion.run --source top100 --input data/raw/top100json/2023_top100_topworld.json
-    python -m ingestion.run --source top100 --input data/raw/top100json --schema database/schema.sql
-    python -m ingestion.run --source xwines --input data/raw/XWines_Full_100K_wines.csv
-    python -m ingestion.run --source xwines --ratings data/raw/XWines_Slim_150K_ratings.csv
-    python -m ingestion.run --source wineinfo --input data/raw/wine_info/wine_info.csv
-    python -m ingestion.run --source wineenthusiast --input data/wines.csv
-    python -m ingestion.run --source vivino --input data/raw/vivino
-    python -m ingestion.run --source famouswines --input data/raw/famous_wines
-    python -m ingestion.run --source xwines --input FILE --match-report data/processed/matches.csv
+    python -m wine_recommender.ingestion.run --source top100 --input data/raw/top100json/2023_top100_topworld.json
+    python -m wine_recommender.ingestion.run --source top100 --input data/raw/top100json --schema backend/src/wine_recommender/database/schema.sql
+    python -m wine_recommender.ingestion.run --source xwines --input data/raw/XWines_Full_100K_wines.csv
+    python -m wine_recommender.ingestion.run --source xwines --ratings data/raw/XWines_Slim_150K_ratings.csv
+    python -m wine_recommender.ingestion.run --source wineinfo --input data/raw/wine_info/wine_info.csv
+    python -m wine_recommender.ingestion.run --source wineenthusiast --input data/wines.csv
+    python -m wine_recommender.ingestion.run --source vivino --input data/raw/vivino
+    python -m wine_recommender.ingestion.run --source famouswines --input data/raw/famous_wines
+    python -m wine_recommender.ingestion.run --source xwines --input FILE --match-report data/processed/matches.csv
 
 If the database file does not exist yet (or has no tables), pass --schema to create it.
 ``--input`` may be a folder: every file in it matching the adapter's FILE_GLOB
@@ -29,17 +29,16 @@ import importlib
 import logging
 from pathlib import Path
 
+from ..config import DATA_DIR
 from .core.db import WineDB
 
-ROOT = Path(__file__).resolve().parents[1]
-
 ADAPTERS = {
-    "top100": "ingestion.adapters.top100_json",
-    "xwines": "ingestion.adapters.xwines",
-    "wineinfo": "ingestion.adapters.wine_info",
-    "wineenthusiast": "ingestion.adapters.wine_enthusiast",
-    "vivino": "ingestion.adapters.vivino",
-    "famouswines": "ingestion.adapters.famous_wines",
+    "top100": "wine_recommender.ingestion.adapters.top100_json",
+    "xwines": "wine_recommender.ingestion.adapters.xwines",
+    "wineinfo": "wine_recommender.ingestion.adapters.wine_info",
+    "wineenthusiast": "wine_recommender.ingestion.adapters.wine_enthusiast",
+    "vivino": "wine_recommender.ingestion.adapters.vivino",
+    "famouswines": "wine_recommender.ingestion.adapters.famous_wines",
 }
 
 
@@ -50,7 +49,7 @@ def main(argv=None):
     parser.add_argument("--source", required=True, choices=sorted(ADAPTERS))
     parser.add_argument("--input", type=Path, help="wine file to load")
     parser.add_argument("--ratings", type=Path, help="user-ratings file to load")
-    parser.add_argument("--db", type=Path, default=ROOT / "data" / "wines.db")
+    parser.add_argument("--db", type=Path, default=DATA_DIR / "wines.db")
     parser.add_argument(
         "--schema", type=Path, default=None, help="schema.sql, to create a new database"
     )

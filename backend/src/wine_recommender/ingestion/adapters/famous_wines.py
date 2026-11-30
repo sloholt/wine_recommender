@@ -2,7 +2,7 @@
 (mrbridge/vivino-famous-wines-taste-profiles-2026).
 
 File: data.csv (~45 famous wines). Get it with
-``python -m ingestion.adapters.famous_wines`` (downloads into data/raw/famous_wines/).
+``python -m wine_recommender.ingestion.adapters.famous_wines`` (downloads into data/raw/famous_wines/).
 
 Columns:
     name, winery, wine_type, region, country, appellation, average_rating,
@@ -45,6 +45,7 @@ import re
 from pathlib import Path
 from typing import Iterator, List, Optional
 
+from ...config import DATA_DIR
 from ..core.models import Aroma, Grape, Rating, Sensory, Source, WineRecord
 from ..core.naming import derive_color
 from ..core.normalize import (
@@ -208,7 +209,7 @@ def download(dest=None) -> Path:
     import kagglehub
 
     dest = Path(
-        dest or Path(__file__).resolve().parents[2] / "data" / "raw" / "famous_wines"
+        dest or DATA_DIR / "raw" / "famous_wines"
     )
     dest.mkdir(parents=True, exist_ok=True)
     for csv_file in Path(kagglehub.dataset_download(KAGGLE_DATASET)).glob("*.csv"):

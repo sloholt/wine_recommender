@@ -15,8 +15,8 @@ Fair comparison: every method searches the same pool - wines with review text an
 their own tasting profile (borrowed profiles come from the grape group, so they
 would leak the answer).
 
-Run from the project folder (after python -m app.review_analytics):
-    python -m app.evaluate_vectors
+Run from the project folder (after python -m wine_recommender.jobs.review_analytics):
+    python -m wine_recommender.jobs.evaluate_vectors
 """
 
 from __future__ import annotations
@@ -35,11 +35,11 @@ from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler, normalize
 
-from app.flavor_profiles import PROFILE_DIR, FlavorProfiles
-from app.review_text import TFIDF_PARAMS, ascii_lower, hide_words, words_to_hide
-from database import repository as repo
+from wine_recommender.config import ARTIFACT_DIR
+from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, FlavorProfiles
+from wine_recommender.recommend.review_text import TFIDF_PARAMS, ascii_lower, hide_words, words_to_hide
+from wine_recommender.database import repository as repo
 
-ARTIFACT_DIR = Path("artifacts")
 EVAL_N, K_EVAL, MIN_VARIETY, SEED = 2000, 10, 50, 42
 
 # Chart colors (reference palette): method bars vs. baselines, ink, surface.
@@ -55,7 +55,7 @@ def _hstack_normalized(*blocks) -> sparse.csr_matrix:
 
 def _vectors_without_grape_fill(wine_ids: pd.Series) -> np.ndarray:
     """Flavor vectors whose only fallback level is color + style (no grape, no region)."""
-    import app.flavor_profiles as fpm
+    import wine_recommender.recommend.flavor_profiles as fpm
 
     saved = fpm.LEVELS
     fpm.LEVELS = saved[:1]  # [("color", ["color", "style_group"])]

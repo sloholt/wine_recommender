@@ -1,7 +1,7 @@
 """Merge duplicate wineries and wines that differ only in spelling.
 
-    python -m ingestion.dedupe --dry-run     # report the plan, write nothing
-    python -m ingestion.dedupe               # back up the database, then apply
+    python -m wine_recommender.ingestion.dedupe --dry-run     # report the plan, write nothing
+    python -m wine_recommender.ingestion.dedupe               # back up the database, then apply
 
 Wineries
   Rows whose names match once accents, case and punctuation are removed
@@ -24,7 +24,7 @@ Wines
   prices, vintages, grapes, aromas, sensory values and pairings move to it.
 
 Afterwards: user-rating averages and aroma intensities are refreshed. Rebuild
-the flavor profiles with: python -m app.review_analytics
+the flavor profiles with: python -m wine_recommender.jobs.review_analytics
 """
 
 from __future__ import annotations
@@ -40,11 +40,11 @@ from typing import Dict, List, Optional
 
 import pandas as pd
 
+from ..config import DATA_DIR
 from .core.normalize import fold
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "data" / "wines.db"
-REPORT_DIR = ROOT / "data" / "processed"
+DEFAULT_DB = DATA_DIR / "wines.db"
+REPORT_DIR = DATA_DIR / "processed"
 
 # Trailing words that only repeat the wine's color: dropped before comparing names.
 COLOR_WORDS = {
@@ -439,8 +439,8 @@ def main(argv=None):
         print("Restore the backup if this is unexpected.")
     else:
         print("Checked: no rows point at a removed wine, vintage or winery.")
-    print("Applied. Next: python -m ingestion.reparse_aromas   (aroma intensities)")
-    print("      then: python -m app.review_analytics        (flavor profiles)")
+    print("Applied. Next: python -m wine_recommender.ingestion.reparse_aromas   (aroma intensities)")
+    print("      then: python -m wine_recommender.jobs.review_analytics        (flavor profiles)")
     return 0
 
 

@@ -39,6 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, Optional
 
+from ...config import DATA_DIR
 from .normalize import fold
 
 LOG = logging.getLogger(__name__)
@@ -47,7 +48,7 @@ MIN_WINES = 5
 PURITY = 0.95
 MAX_ROSE_SHARE = 0.20
 DEFAULT_OVERRIDES = (
-    Path(__file__).resolve().parents[2] / "data" / "reference" / "grape_colors.csv"
+    DATA_DIR / "reference" / "grape_colors.csv"
 )
 
 _NOT_PLAIN = re.compile(

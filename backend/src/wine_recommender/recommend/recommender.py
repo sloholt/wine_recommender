@@ -17,8 +17,8 @@ import uuid
 from pathlib import Path
 from typing import Optional
 
-from app.flavor_profiles import PROFILE_DIR, STILL, FlavorProfiles
-from app.identify import WineIdentifier, _num
+from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, STILL, FlavorProfiles
+from wine_recommender.catalog.identify import WineIdentifier, _num
 
 COLORS = {"red": "Red", "white": "White", "rose": "Rosé", "rosé": "Rosé", "orange": "Orange"}
 STYLES = {"still": "Still", "sparkling": "Sparkling", "dessert": "Dessert", "fortified": "Fortified"}
@@ -46,7 +46,7 @@ class WineRecommender:
         Without Claude (demo mode) only step 1 runs.
         ``identified_by`` in the result says which step decided.
         """
-        from app.extract_label import run_ocr
+        from wine_recommender.labels.extract_label import run_ocr
 
         clean = self._clean_photo(image_path)
         ocr_text = run_ocr(clean)  # "" if Vision is unavailable or finds nothing
@@ -63,7 +63,7 @@ class WineRecommender:
                         "label (OCR unavailable or no text found). Type the wine name instead."}
             return dict(ocr.to_dict(), identified_by=None, ocr_text=ocr_text[:300])
 
-        from app.extract_label import extract_label_from_photo, to_label_record
+        from wine_recommender.labels.extract_label import extract_label_from_photo, to_label_record
 
         extraction = extract_label_from_photo(clean, ocr_text=ocr_text)
         label = to_label_record(extraction)
@@ -151,7 +151,7 @@ class WineRecommender:
     @staticmethod
     def _clean_photo(image_path: str) -> Path:
         """Upright, shrink and re-save the photo under a unique name (no overwrites)."""
-        from app.image_preprocessing import preprocess_image
+        from wine_recommender.labels.image_preprocessing import preprocess_image
 
         UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
         return preprocess_image(image_path, UPLOAD_DIR / f"label_{uuid.uuid4().hex[:10]}.jpg")

@@ -1,6 +1,6 @@
 """Adapter for the Kaggle "Vivino wine ratings 2026" dataset (mrbridge/vivino-wine-ratings-2026).
 
-File: vivino_wines_2026.csv. Get it with ``python -m ingestion.adapters.vivino``
+File: vivino_wines_2026.csv. Get it with ``python -m wine_recommender.ingestion.adapters.vivino``
 (downloads with kagglehub into data/raw/vivino/).
 
 Columns:
@@ -27,7 +27,7 @@ What it does that is specific to this source:
 * external_id = wine_id for wine rows, "wine_id:vintage_id" for vintage rows, so
   re-imports are safe; the Vivino URL is kept on the source.
 
-  Load into DB with: python -m ingestion.run --source vivino --input data/raw/vivino
+  Load into DB with: python -m wine_recommender.ingestion.run --source vivino --input data/raw/vivino
 """
 
 from __future__ import annotations
@@ -37,6 +37,7 @@ import logging
 from pathlib import Path
 from typing import Iterator
 
+from ...config import DATA_DIR
 from ..core.models import Rating, Source, WineRecord
 from ..core.naming import derive_color, is_non_vintage
 from ..core.normalize import (
@@ -128,7 +129,7 @@ def download(dest=None) -> Path:
 
     import kagglehub
 
-    dest = Path(dest or Path(__file__).resolve().parents[2] / "data" / "raw" / "vivino")
+    dest = Path(dest or DATA_DIR / "raw" / "vivino")
     dest.mkdir(parents=True, exist_ok=True)
     for csv_file in Path(kagglehub.dataset_download(KAGGLE_DATASET)).glob("*.csv"):
         shutil.copy2(csv_file, dest / csv_file.name)

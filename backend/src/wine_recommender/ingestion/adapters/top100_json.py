@@ -31,6 +31,7 @@ import logging
 from pathlib import Path
 from typing import Iterator
 
+from ...config import DATA_DIR
 from ..core.models import Price, Rating, Source, WineRecord
 from ..core.naming import derive_color, is_non_vintage, load_overrides, split_wine_title
 from ..core.normalize import (
@@ -55,7 +56,7 @@ def _strip_vintage(title: str, vintage) -> str:
 
 
 DEFAULT_OVERRIDES = (
-    Path(__file__).resolve().parents[2] / "data" / "reference" / "title_overrides.csv"
+    DATA_DIR / "reference" / "title_overrides.csv"
 )
 
 

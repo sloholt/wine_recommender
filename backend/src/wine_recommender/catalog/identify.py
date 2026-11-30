@@ -17,8 +17,8 @@ from typing import Optional
 import numpy as np
 from rapidfuzz import fuzz, process
 
-from app.flavor_profiles import FlavorProfiles, _norm_text
-from app.review_text import name_words
+from wine_recommender.recommend.flavor_profiles import FlavorProfiles, _norm_text
+from wine_recommender.recommend.review_text import name_words
 
 # Thresholds (0-100 RapidFuzz scores).
 LABEL_ACCEPT = 82  # combined producer + wine-name score for a label match

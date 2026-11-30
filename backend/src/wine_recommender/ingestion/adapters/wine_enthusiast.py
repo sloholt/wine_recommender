@@ -32,6 +32,7 @@ import re
 from pathlib import Path
 from typing import Iterator, List, Optional, Tuple
 
+from ...config import DATA_DIR
 from ..core.models import Grape, Price, Rating, Source, WineRecord
 from ..core.naming import derive_color, is_non_vintage
 from ..core.normalize import (
@@ -48,7 +49,7 @@ LOG = logging.getLogger(__name__)
 
 SOURCE_NAME = "Wine Enthusiast"
 FILE_GLOB = "wines.csv"
-DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "wines.csv"
+DEFAULT_PATH = DATA_DIR / "wines.csv"
 
 # fold(label) -> (style, color, blend_type)
 VARIETY_LABELS = {

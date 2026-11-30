@@ -5,7 +5,7 @@ Builds everything from the wine database (Step 4, data/wines.db):
   5a. Flavor profiles: one vector per wine from its aromas (wine_aromas) and
       sensory scores (wine_sensory); wines without a tasting note borrow their
       grape + region group's profile. Saved to artifacts/flavor_profiles/ and
-      used by the app through app.flavor_profiles.FlavorProfiles.
+      used by the app through wine_recommender.recommend.flavor_profiles.FlavorProfiles.
   5b. Lift: which aromas are characteristic of each grape (table + heatmap, slides 4-5).
   5c. Topics (optional, --topics): LDA themes over the review text, for the slides.
 
@@ -13,9 +13,9 @@ The aromas and sensory scores are extracted from tasting notes during ingestion
 (ingestion/core/tasting.py), so the text is parsed once, with one vocabulary.
 
 Run from the project folder:
-    python -m app.review_analytics
-    python -m app.review_analytics --topics                  # also the LDA topics
-    python -m app.review_analytics --topics --source "Wine Enthusiast"
+    python -m wine_recommender.jobs.review_analytics
+    python -m wine_recommender.jobs.review_analytics --topics                  # also the LDA topics
+    python -m wine_recommender.jobs.review_analytics --topics --source "Wine Enthusiast"
 """
 
 import argparse
@@ -31,12 +31,12 @@ import pandas as pd
 from sklearn.decomposition import LatentDirichletAllocation
 from sklearn.feature_extraction.text import CountVectorizer
 
-from app.flavor_profiles import PROFILE_DIR, build_profiles
-from app.review_text import STOP_WORDS
-from database import repository as repo
-from database.connection import DATABASE_PATH
+from wine_recommender.config import ARTIFACT_DIR
+from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, build_profiles
+from wine_recommender.recommend.review_text import STOP_WORDS
+from wine_recommender.database import repository as repo
+from wine_recommender.database.connection import DATABASE_PATH
 
-ARTIFACT_DIR = Path("artifacts")
 SEED = 42
 
 
@@ -169,7 +169,7 @@ def main(argv=None):
 
     if not DATABASE_PATH.exists():
         parser.error(
-            f"database not found: {DATABASE_PATH} (build it with `python -m ingestion.run`)"
+            f"database not found: {DATABASE_PATH} (build it with `python -m wine_recommender.ingestion.run`)"
         )
     args.out_dir.mkdir(parents=True, exist_ok=True)
 

@@ -29,9 +29,9 @@ Nothing in the flavors says "bubbles", so similar() ranks wines of another style
 than the query below same-style wines that are nearly as similar (STYLE_PENALTY):
 a sparkling rosé can still appear for a still rosé, after the close still matches.
 
-Build (done by ``python -m app.review_analytics``), then use from the app:
+Build (done by ``python -m wine_recommender.jobs.review_analytics``), then use from the app:
 
-    from app.flavor_profiles import FlavorProfiles
+    from wine_recommender.recommend.flavor_profiles import FlavorProfiles
     fp = FlavorProfiles.load()
     fp.similar(12099, k=10)                                   # wines like this one
     vec, level = fp.profile_for(color="White", style="Still", variety="Sauvignon Blanc",
@@ -40,8 +40,8 @@ Build (done by ``python -m app.review_analytics``), then use from the app:
                region="Sancerre", grapes="Sauvignon Blanc")
 
 Try it from the terminal:
-    python -m app.flavor_profiles 12099
-    python -m app.flavor_profiles --color White --variety "Sauvignon Blanc" --region Sancerre
+    python -m wine_recommender.recommend.flavor_profiles 12099
+    python -m wine_recommender.recommend.flavor_profiles --color White --variety "Sauvignon Blanc" --region Sancerre
 """
 
 from __future__ import annotations
@@ -61,7 +61,9 @@ import pandas as pd
 from scipy import sparse
 from sklearn.preprocessing import normalize
 
-PROFILE_DIR = Path("artifacts") / "flavor_profiles"
+from wine_recommender.config import ARTIFACT_DIR
+
+PROFILE_DIR = ARTIFACT_DIR / "flavor_profiles"
 FORMAT_VERSION = 4
 
 SENSORY_COLS = ["body", "acidity", "tannin", "sweetness", "finish"]
@@ -77,7 +79,7 @@ STYLE_PENALTY = 0.15
 # grape with the query; the rest are taste matches from other regions and grapes.
 LOCAL_SHARE = 0.4
 # Share of similarity from review words when both wines have reviews (the rest is
-# the flavor profile). Equal weights scored best in app/evaluate_vectors.py.
+# the flavor profile). Equal weights are an untuned default (see jobs/evaluate_vectors.py).
 REVIEW_WEIGHT = 0.5
 GRAPE_OVERLAP = 0.5  # min share of the two wines' combined grapes they must have in common
 STILL = "Still"  # the database stores still table wine as style NULL
@@ -631,7 +633,7 @@ class FlavorProfiles:
         in_dir = Path(in_dir)
         if not (in_dir / "info.json").exists():
             raise FileNotFoundError(
-                f"No flavor profiles in {in_dir}; build them with `python -m app.review_analytics`"
+                f"No flavor profiles in {in_dir}; build them with `python -m wine_recommender.jobs.review_analytics`"
             )
         info = json.loads((in_dir / "info.json").read_text(encoding="utf-8"))
         if info.get("format_version") != FORMAT_VERSION:
@@ -659,7 +661,7 @@ def build_profiles(
     """Build profiles for every wine from repository.get_wine_features() /
     get_aromas() / get_reviews(). with_reviews=False skips the review-word block."""
     if features is None or aromas is None or (with_reviews and reviews is None):
-        from database import repository as repo
+        from wine_recommender.database import repository as repo
 
         features = repo.get_wine_features() if features is None else features
         aromas = repo.get_aromas() if aromas is None else aromas
@@ -773,7 +775,7 @@ def build_profiles(
     # Review-word block: TF-IDF of each wine's reviews, grape and place names hidden.
     review_vectors = None
     if with_reviews:
-        from app.review_text import review_matrix
+        from wine_recommender.recommend.review_text import review_matrix
 
         review_vectors, _ = review_matrix(out_meta, reviews, aroma_names)
 

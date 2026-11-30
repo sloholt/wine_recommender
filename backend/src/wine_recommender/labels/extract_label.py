@@ -5,8 +5,8 @@ For photos, Claude gets BOTH the image and the Cloud Vision OCR text. It reads t
 directly (catching curved seals and sideways text that OCR misses) and uses the OCR text
 as a cross-check for spelling.
 
-python extract_label.py label.jpg        # photo: OCR + image sent to Claude (needs read_label.py)
-python extract_label.py label_text.txt   # text only, if you already have OCR output
+python -m wine_recommender.labels.extract_label label.jpg        # photo: OCR + image sent to Claude
+python -m wine_recommender.labels.extract_label label_text.txt   # text only, if you already have OCR output
 
 Output: a JSON file next to the input, e.g. label.json
 
@@ -26,8 +26,9 @@ import unicodedata
 from pathlib import Path
 from typing import Literal, Optional
 import argparse
+from wine_recommender.config import ARTIFACT_DIR
 from wine_recommender.labels.match_key import match_key
-from ingestion.core.normalize import is_sparkling_text
+from wine_recommender.ingestion.core.normalize import is_sparkling_text
 
 
 import anthropic
@@ -39,7 +40,6 @@ MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5")
 IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp"}
 MAX_IMAGE_SIDE = 1568  # longest edge in pixels; larger photos are shrunk before sending
 DEMO_MODE = os.environ.get("DEMO_MODE", "").lower() in {"1", "true", "yes"}
-ARTIFACT_DIR = Path(os.environ.get("ARTIFACT_DIR", "artifacts"))
 
 
 # ---- The Label Record Shape (JSON format) --------------------------------
@@ -123,7 +123,7 @@ SAVE_TOOL = {
 # ---- Helpers ---------------------------------------------------------------------
 def run_ocr(path):
     try:
-        from app.ocr import (
+        from wine_recommender.labels.ocr import (
             read_label,
         )  # imported here so demo mode doesn't need google-cloud-vision
 
@@ -452,7 +452,7 @@ def main(argv=None):
     if DEMO_MODE:
         extraction_output = extract_label_from_photo(None)
     else:
-        from app.image_preprocessing import preprocess_image
+        from wine_recommender.labels.image_preprocessing import preprocess_image
 
         clean_path = preprocess_image(
             args.image_path, args.out_dir / f"{args.image_path.stem}_clean.jpg"

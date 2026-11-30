@@ -14,7 +14,7 @@ Extracts:
     - Source URL
 
 Run:
-    python -m ingestion.scraper \
+    python -m wine_recommender.ingestion.scraper \
         --url "https://example.com/report" \
         --country chile \
         --year 2026 \
@@ -46,9 +46,9 @@ from selenium.common.exceptions import (
     StaleElementReferenceException,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+from wine_recommender.config import DATA_DIR
 
-OUTPUT_DIR = PROJECT_ROOT / "data" / "raw" / "top100json"
+OUTPUT_DIR = DATA_DIR / "raw" / "top100json"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 USER_AGENT = "WineResearchBot/1.0"

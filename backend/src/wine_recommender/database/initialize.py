@@ -2,7 +2,7 @@
 Initialize SQLite database using schema.sql.
 
 Run:
-    python -m database.initialize
+    python -m wine_recommender.database.initialize
 """
 
 import sqlite3
