@@ -20,6 +20,7 @@ from typing import Optional
 from wine_recommender.recommend.flavor_profiles import PROFILE_DIR, STILL, FlavorProfiles
 from wine_recommender.catalog.identify import WineIdentifier, _num
 from wine_recommender.pricing.rules import price_info
+from wine_recommender.recommend.grapes import variety_text
 
 COLORS = {"red": "Red", "white": "White", "rose": "Rosé", "rosé": "Rosé", "orange": "Orange"}
 STYLES = {"still": "Still", "sparkling": "Sparkling", "dessert": "Dessert", "fortified": "Fortified"}
@@ -147,7 +148,7 @@ class WineRecommender:
         return {
             "wine": r.title,
             "winery": r.winery,
-            "variety": r.variety,
+            "variety": variety_text(r.variety, self.fp.meta["grapes"].iat[self.fp.row(r.wine_id)]),
             "style": r.style_group,
             "region": r.region,
             "country": r.country,

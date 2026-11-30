@@ -19,6 +19,7 @@ from rapidfuzz import fuzz, process
 
 from wine_recommender.recommend.flavor_profiles import FlavorProfiles, _norm_text
 from wine_recommender.pricing.rules import price_info
+from wine_recommender.recommend.grapes import grape_list, variety_text
 from wine_recommender.recommend.review_text import name_words
 
 # Thresholds (0-100 RapidFuzz scores).
@@ -108,7 +109,8 @@ class WineIdentifier:
             "wine_id": int(m["wine_id"]),
             "wine": m["title"],
             "winery": m["winery"],
-            "variety": m["variety"],
+            "variety": variety_text(m["variety"], m["grapes"]),
+            "grapes": grape_list(m["grapes"]),
             "color": m["color"],
             "style": m["style_group"],
             "region": m["region"],

@@ -62,6 +62,7 @@ from scipy import sparse
 from sklearn.preprocessing import normalize
 
 from wine_recommender.config import ARTIFACT_DIR
+from wine_recommender.recommend.grapes import canonical_grape, grape_list
 from wine_recommender.pricing.rules import PRICE_COLS, filter_prices, price_info
 
 PROFILE_DIR = ARTIFACT_DIR / "flavor_profiles"
@@ -266,7 +267,8 @@ class FlavorProfiles:
         self._region_keys = sorted(set(self._region) - {""})
         self._region_cache: dict = {}
         # Wine x grape incidence matrix, for "shares a grape" in similar().
-        grape_lists = self.meta["grapes"].fillna("").str.split("|")
+        # Synonyms are one grape (recommend/grapes.py), counted once per wine.
+        grape_lists = [grape_list(g) for g in self.meta["grapes"]]
         self._grape_id, self._grape_name = {}, []
         g_rows, g_cols = [], []
         for i, names in enumerate(grape_lists):
@@ -332,10 +334,12 @@ class FlavorProfiles:
         # and grapes too rare in that region.
         order = ["variety+region", "region", "variety+country", "variety", "country", "color"]
         for name in order:
-            key = _group_key(given[c] for c in cols_of[name])
-            i = self._group_row.get((name, key)) if key else None
-            if i is not None and self.groups.n_wines.iat[i] >= MIN_GROUP:
-                return self.group_vectors[i], name
+            # As named on the label first, then under the grape's standard name.
+            for g in (given, {**given, "variety": canonical_grape(variety)} if variety else given):
+                key = _group_key(g[c] for c in cols_of[name])
+                i = self._group_row.get((name, key)) if key else None
+                if i is not None and self.groups.n_wines.iat[i] >= MIN_GROUP:
+                    return self.group_vectors[i], name
         return self.group_vectors[self._group_row[("global", "")]], "global"
 
     def explain(self, wine_id: int, top: int = 10) -> pd.DataFrame:
@@ -524,7 +528,7 @@ class FlavorProfiles:
 
     def _grape_ids(self, grapes: Optional[str]) -> list:
         """Known grape ids in a label's variety text ('Grenache-Cinsault')."""
-        ids = [self._grape_id.get(g) for g in _split_grapes(grapes)]
+        ids = [self._grape_id.get(_norm_text(canonical_grape(g))) for g in _split_grapes(grapes)]
         return sorted({i for i in ids if i is not None})
 
     def _related_regions(self, region_key: str) -> list:
