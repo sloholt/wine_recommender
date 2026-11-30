@@ -39,7 +39,7 @@ def format_picks(result: dict, header: str) -> str:
         price = f"${r['price_usd']:.0f}" if r.get("price_usd") else "price n/a"
         flavors = ", ".join(r["shared_flavors"][:3]) or "a similar overall profile"
         lines.append(
-            f"- **{r['wine']}** ({r['variety']}, {price}) - {r['why']}; shares {flavors}."
+            f"- **{r['wine']}** - {r['similarity_pct']}% match ({r['variety']}, {price}) - {r['why']}; shares {flavors}."
         )
     return "\n".join(lines)
 

@@ -65,8 +65,8 @@ AGENT_TOOLS = [
         "description": (
             "Find wines with a similar taste to a reference wine, with optional filters. Pass "
             "wine_id for a catalog wine, or label (from identify_wine) for a bottle not in the "
-            "catalog. Each result has 'why' (same region / shares grape / similar taste) and "
-            "shared_flavors. Call again with new filters for follow-ups like 'cheaper', "
+            "catalog. Each result has similarity_pct, 'why' (same region / shares grape / similar "
+            "taste) and shared_flavors. Call again with new filters for follow-ups like 'cheaper', "
             "'under $20', 'a white instead' or 'something sparkling'."
         ),
         "input_schema": {
@@ -101,8 +101,8 @@ AGENT_SYSTEM = (
     "user asked for ('cheaper' means a max_price below the prices just shown). If no wines come "
     "back, say so and suggest loosening a filter.\n"
     "Recommend ONLY wines returned by the tools. Start with one line naming the identified wine. "
-    "Then one short line per pick: name, price (or 'price n/a'), and why it fits, using its "
-    "'why' and shared_flavors. Never show wine_id numbers. Keep answers short."
+    "Then one short line per pick: name, similarity_pct as 'NN% match' (copy it exactly), price "
+    "(or 'price n/a'), and why it fits, using its 'why' and shared_flavors. Never show wine_id numbers. Keep answers short."
 )
 
 
