@@ -1,0 +1,23 @@
+{
+  "query": {
+    "label": "Château d'Esclans Whispering Angel",
+    "producers": ["esclans"],
+    "name_all": ["whispering", "angel"],
+    "name_none": ["palm", "beach"],
+    "color": "Rosé"
+  },
+  "expected": [
+    {"label": "Château Miraval Rosé", "producers": ["miraval"], "producers_none": ["fleur"],
+     "also": [{"producers": ["famille perrin"], "name_all": ["miraval"]}], "name_any": ["miraval", "rose"],
+     "name_none": ["pink", "studio", "muse", "fleur", "rouge", "blanc"], "color": "Rosé"},
+    {"label": "M de Minuty Rosé", "producers": ["minuty"], "name_all": ["m"],
+     "name_none": ["limited"], "color": "Rosé"},
+    {"label": "The Beach by Whispering Angel", "producers": ["esclans"], "name_all": ["beach"],
+     "related_any": ["palm"], "color": "Rosé"},
+    {"label": "Château Roubine R de Roubine Rosé", "producers": ["roubine"], "name_all": ["r"], "color": "Rosé"},
+    {"label": "AIX Rosé", "producers": ["saint aix", "st aix"], "name_any": ["aix", "rose"], "color": "Rosé"},
+    {"label": "Peyrassol La Croix Rosé", "producers": ["peyrassol"], "name_all": ["croix"],
+     "related_any": ["rose", "commandeurs", "lou", "templiers"], "color": "Rosé"},
+    {"label": "Domaines Ott BY.OTT Rosé", "producers": ["domaines ott", "ott"], "name_all": ["by", "ott"], "color": "Rosé"}
+  ]
+}
