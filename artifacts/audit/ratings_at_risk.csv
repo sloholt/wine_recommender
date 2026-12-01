@@ -1,0 +1,51 @@
+﻿winery,wine,vintage,label,rating_id,wine_id,vintage_id,reviewer,stored_score,reimport_would_set,stored_count,reimport_count,proposed_score,proposed_review_id
+Henry Fessy,Nouveau,2012,Wine Enthusiast,1880,22965,21866,Roger Voss,86.0,87.0,,,86.0,9b707ab3e5c20c09
+Louis Bernard,Red,2009,Wine Enthusiast,2323,61366,136278,Joe Czerwinski,87.0,86.0,,,87.0,553e7fcc376455bb
+Georges Duboeuf,Flower Label,2013,Wine Enthusiast,2673,23714,22653,Roger Voss,86.0,88.0,,,86.0,f857523ff85086db
+Georges Duboeuf,Nouveau,2012,Wine Enthusiast,4260,35623,35909,Roger Voss,85.0,86.0,,,85.0,a9804ecd4a4573e3
+Jean-Luc and Paul Aegerter,Vieilles Vignes,2015,Wine Enthusiast,6220,41063,42506,Roger Voss,88.0,85.0,,,88.0,6e84ef370bfb6b37
+La Chablisienne,Dame Nature,2013,Wine Enthusiast,8005,28629,27959,Roger Voss,85.0,86.0,,,85.0,5bf8262405f9ef96
+Monte del Frá,Tenuta Lena di Mezzo,2010,Wine Enthusiast,9022,26176,76027,Wine Enthusiast,87.0,88.0,,,87.0,59bdc41bde34e5e3
+Antonini Ceresa,Extra Dry,,Wine Enthusiast,11256,31520,,Wine Enthusiast,87.0,85.0,,,87.0,e866ecdc42366344
+Colutta,Brut Ribolla Gialla,,Wine Enthusiast,11261,31525,,Wine Enthusiast,87.0,86.0,,,87.0,284575d6b5906a5d
+Maccari Spumanti,Extra Dry,,Wine Enthusiast,15407,35119,,Wine Enthusiast,86.0,85.0,,,86.0,2149d4634659a30e
+Prà,Morandina,2010,Wine Enthusiast,16694,95288,127870,Wine Enthusiast,88.0,90.0,,,88.0,33768c747822b79e
+Mionetto,Il Prosecco,,Wine Enthusiast,18550,37725,,Wine Enthusiast,85.0,87.0,,,85.0,be179f46c4de2c4f
+Ferraud et Fils,Domaine Rolland,2010,Wine Enthusiast,20135,39042,40039,Roger Voss,86.0,88.0,,,86.0,96d4a31bbfa24322
+Black Ridge,San Andreas Red Red,2008,Wine Enthusiast,20984,39722,40886,Wine Enthusiast,88.0,87.0,,,88.0,2f47788ac4fe1a03
+MacMurray Ranch,Pinot Noir,2006,Wine Enthusiast,22508,29870,42406,Wine Enthusiast,87.0,85.0,,,87.0,ded9a5f47d35777a
+Canella,Brut,,Wine Enthusiast,25761,51585,,Wine Enthusiast,85.0,83.0,,,85.0,6610e4bcd0c1fbf9
+J.Garcia Carrion,Opera Prima Sparkling Moscato,,Wine Enthusiast,27147,44621,,Michael Schachner,84.0,81.0,,,84.0,b63a335c278ce131
+Rocca di Montemassi,Astraio Viognier,2011,Wine Enthusiast,27522,44924,47399,Wine Enthusiast,87.0,88.0,,,87.0,abf9fe305b92e685
+Château Roc de Minvielle,Cuvée Les Tourelles,2015,Wine Enthusiast,32365,48664,52222,Roger Voss,85.0,84.0,,,85.0,504004d4f8d3fc23
+Henry Fessy,Nouveau,2014,Wine Enthusiast,35324,22965,130157,Roger Voss,86.0,85.0,,,86.0,8eb740d58806cd75
+Georges Duboeuf,Flower Label,2015,Wine Enthusiast,35437,23714,55278,Roger Voss,84.0,85.0,,,84.0,87a38659ca7def4b
+La Jara,Extra Dry,,Wine Enthusiast,36274,51590,,Wine Enthusiast,82.0,86.0,,,82.0,3350e7de97f8d4f9
+Canella,Extra Dry,,Wine Enthusiast,41468,52655,,Wine Enthusiast,85.0,86.0,,,85.0,abe48cbfc4714e9c
+Cave de Tain,Grand Classique Marsanne,2015,Wine Enthusiast,41527,79264,98814,Joe Czerwinski,90.0,89.0,,,90.0,e60429c89920ea48
+Domaine Houchart,Rosé,2014,Wine Enthusiast,43065,56405,62869,Roger Voss,88.0,91.0,,,88.0,02a7ecaf517be6d3
+Valdivieso,Brut Sparkling,,Wine Enthusiast,45560,58155,,Michael Schachner,85.0,81.0,,,85.0,2ade4db79ed6e81d
+Dopff & Irion,Brut Sparkling,,Wine Enthusiast,56995,65786,,Roger Voss,88.0,86.0,,,88.0,90aea9b398f0c0f8
+J. Portugal Ramos,Marquês de Borba Branco White,2007,Wine Enthusiast,57814,26730,111215,Roger Voss,86.0,84.0,,,86.0,2439f9184200a28d
+Domaine Houchart,Rosé,2016,Wine Enthusiast,58825,56405,89667,Roger Voss,91.0,90.0,,,91.0,ba05437b4a56202d
+Scharffenberger,Brut Rosé Excellence Sparkling,,Wine Enthusiast,58890,66982,,Jim Gordon,90.0,91.0,,,90.0,d44ea7ab41923aaf
+La Chablisienne,Dame Nature,2014,Wine Enthusiast,67578,28629,87285,Roger Voss,86.0,89.0,,,86.0,7e23f3ebbb7ae461
+Domaine Régis Champier,Vieilles Vignes,2013,Wine Enthusiast,68455,72936,88161,Roger Voss,89.0,88.0,,,89.0,8b1e56903ac8d5f4
+Domaine Houchart,Rosé,2013,Wine Enthusiast,69985,56405,112369,Roger Voss,90.0,86.0,,,90.0,034277b7144a1254
+Barton & Guestier,Passeport,2013,Wine Enthusiast,70421,74100,90121,Roger Voss,87.0,85.0,,,87.0,bda750f691997222
+J. Portugal Ramos,Loios Tinto Red,2007,Wine Enthusiast,72803,36478,112437,Roger Voss,85.0,84.0,,,85.0,dfac0cb9710d785d
+Wines & Winemakers,Lua Cheia em Vinhas Velhas White,2014,Wine Enthusiast,84297,55761,107149,Roger Voss,88.0,85.0,,,88.0,a2282d9a111c30b8
+Domaine Houchart,Rosé,2011,Wine Enthusiast,84605,56405,104247,Roger Voss,86.0,90.0,,,86.0,9fe8722f8ea79f0d
+Il Follo,Cuvée Rustot Brut,,Wine Enthusiast,91638,86253,,Wine Enthusiast,86.0,87.0,,,86.0,88e42fee0400d322
+Tenuta Cà Bolani,Brut Prosecco,,Wine Enthusiast,92282,86668,,Wine Enthusiast,85.0,86.0,,,85.0,e012e782dc54fc98
+Martin Ray,Red,2009,Wine Enthusiast,99464,40802,126106,Wine Enthusiast,87.0,88.0,,,87.0,04519517fb4e179a
+La Jara,Brut,,Wine Enthusiast,114241,98176,,Wine Enthusiast,86.0,81.0,,,86.0,1874366909ba43c6
+Bodegas Penafiel,Miros,,Vivino,129401,69085,,Vivino users,4.2,3.5,1857,322,4.2,3958413
+Banfi,Centine White,,Vivino,130407,87212,,Vivino users,3.7,3.7,3101,586,3.7,22924
+Krug,Grande Cuvee,,Vivino famous wines,1798,8410,,Vivino users,4.6,4.6,37980,38583,4.6,7122486
+Antinori,Tignanello,,Vivino famous wines,1800,22902,,Vivino users,4.5,4.5,175814,177551,4.5,1652
+Château Haut-Brion,Le Clarence de Haut Brion Pessac-Léognan (Château Bahans Haut-Brion),,Vivino famous wines,1802,22903,,Vivino users,4.3,4.3,10880,11044,4.3,1148844
+Château Cheval Blanc,Le Petit Cheval Bordeaux Blanc,,Vivino famous wines,1804,22905,,Vivino users,4.4,4.4,1676,1764,4.4,5313010
+Masseto,Massetino,,Vivino famous wines,1809,22909,,Vivino users,4.6,4.6,825,870,4.6,7650016
+Bollinger,R.D Extra Brut Champagne (Récemment Dégorgé),,Vivino famous wines,1814,22914,,Vivino users,4.6,4.6,10241,10400,4.6,1164702
+Antinori,Tenuta Tignanello 'Solaia',,Vivino famous wines,1823,22919,,Vivino users,4.6,4.6,40589,40979,4.6,1651

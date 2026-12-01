@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import argparse
 import copy
+import html
+import json
 import re
 import sys
+from pathlib import Path
 from typing import Optional
 
 import anthropic
@@ -18,6 +21,11 @@ from wine_recommender.agent.agent import (
 from wine_recommender.recommend.recommender import COLORS, STYLES, WineRecommender
 from wine_recommender.api.service import WineService
 from wine_recommender.recommend.cards import display_name
+
+if not __package__:  # run as a script: make the demo package importable
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from demo.ui import components as ui  # noqa: E402
+from demo.ui import theme  # noqa: E402
 
 TOP_N = 5
 PRICE_NOTICE = (
@@ -91,6 +99,7 @@ def run_demo(rec: WineRecommender, text: str, image_path, state: dict) -> str:
                 msg += "\n\nType the full name to pick one."
             return msg
         state["reference"] = {"wine_id": found["wine_id"]}
+        state["found"] = found["wine"]  # for the UI
         filters.clear()
         header = f"Found: **{found['wine']['wine']}** ({found['wine']['variety']}, {found['wine']['region']})"
         name_words = set((found["wine"]["wine"] or "").lower().split())
@@ -120,10 +129,48 @@ def run_demo(rec: WineRecommender, text: str, image_path, state: dict) -> str:
     ]
     if prices:
         state["last_median_price"] = sorted(prices)[len(prices) // 2]
+    state["result"] = result  # for the UI
     return format_picks(result, header)
 
 
 # ---------------------------------------------------------------- UI
+EXAMPLES = ("Tignanello", "Cloudy Bay Sauvignon Blanc", "Whispering Angel", "Beaux Freres Pinot Noir")
+
+
+def example_picks(rec) -> list:
+    """Real top picks for the home page: [(reference wine, pick)]. Anything unavailable is left out."""
+    out = []
+    for text in EXAMPLES:
+        try:
+            found = rec.identify_text(text)
+            picks = rec.recommend(wine_id=found["wine_id"], k=1)["recommendations"] if found.get("matched") else []
+            if picks:
+                out.append((found["wine"], picks[0]))
+        except Exception as e:  # the home page must never stop the app from starting
+            print(f"Home example skipped ({text}): {type(e).__name__}: {e}")
+    return out
+
+
+def live_results(messages: list) -> tuple:
+    """(wine found, last recommendation) from this visitor's own tool calls; None where there was none.
+
+    The single Agent is shared by every visitor, so results are read from the
+    conversation saved in gr.State instead of from the agent."""
+    names, found, result = {}, None, None
+    for message in messages:
+        for block in message["content"] if isinstance(message["content"], list) else []:
+            if block.get("type") == "tool_use":
+                names[block["id"]] = block["name"]
+            elif block.get("type") == "tool_result":
+                data = json.loads(block["content"])
+                tool = names.get(block["tool_use_id"])
+                if tool == "identify_wine" and data.get("matched"):
+                    found = data["wine"]
+                elif tool == "find_similar_wines" and "recommendations" in data:
+                    result = data
+    return found, result
+
+
 def build_app(rec: WineRecommender, live: bool) -> gr.Blocks:
     agent = Agent(rec)
 
@@ -167,43 +214,159 @@ def build_app(rec: WineRecommender, live: bool) -> gr.Blocks:
     def start_over():
         return None, "", [], {}
 
+    # ---- what the screens show. respond() and start_over() above stay the only logic;
+    # state["turns"] mirrors the chat for display, and start_over() clears it with the rest.
+    SCREENS = ("home", "scan", "chat", "details")
+
+    def go(step):
+        return [step, *(gr.update(visible=step == s) for s in SCREENS)]
+
+    def view(state, pending=None):
+        out = []
+        for i, t in enumerate(state.get("turns", [])):
+            out.append({"role": "user", "content": ui.user_bubble(t["text"], t["thumb"])})
+            if t["result"] is not None:
+                reply = ui.answer(t["result"], t["found"], i, t["answer"] if live else "")
+            else:
+                reply = html.escape(t["answer"], quote=False)  # Markdown formatting only, never HTML
+            out.append({"role": "assistant", "content": reply})
+        if pending:
+            out += [{"role": "user", "content": ui.user_bubble(*pending)},
+                    {"role": "assistant", "content": "Looking for similar wines…"}]
+        return out
+
+    def panels(state):
+        wine = state.get("wine")
+        title = "Ask about this wine" if wine else "Ask about a wine"
+        return (ui.page_header("Step 2 of 2  ·  Ask anything", title), ui.sidebar(wine, state.get("wine_thumb", "")),
+                gr.update(visible=bool(wine)))
+
+    def submit(image_path, text, chat, state):
+        """Show the message at once, run respond(), then show its answer."""
+        new_image = is_new(image_path, state)
+        if not new_image and not (text or "").strip():
+            yield (text, chat, state, view(state), *panels(state))
+            return
+        thumb = ui.thumbnail(image_path) if new_image else ""
+        shown = (text or "").strip() or ("" if thumb else "(label photo)")
+        yield "", chat, state, view(state, (shown, thumb)), *panels(state)
+        state.pop("found", None)
+        state.pop("result", None)
+        before = len(state.get("messages", []))
+        cleared, chat, state = respond(image_path, text, chat, state)
+        found, result = state.get("found"), state.get("result")
+        if live:
+            new = state.get("messages", [])[max(0, before - 1):]
+            found, result = live_results(new)
+        if result is not None and result.get("error"):
+            result = None
+        if found:
+            state["wine"], state["wine_thumb"] = found, thumb
+        state.setdefault("turns", []).append({"text": shown, "thumb": thumb, "answer": chat[-1]["content"], "found": found,
+                                              "result": result, "wine": state.get("wine")})
+        yield cleared, chat, state, view(state), *panels(state)
+
+    def is_new(path, state):
+        return bool(path and path != state.get("last_image"))
+
+    def submit_photo(path, text, chat, state):
+        if is_new(path, state):
+            yield from submit(path, text, chat, state)
+        else:
+            yield (gr.skip(),) * 7
+
+    def restart():
+        image, text, chat, state = start_over()
+        return (image, text, chat, state, view(state), *panels(state), *go("scan"))
+
+    def rescan(state):
+        state.pop("last_image", None)  # so the same label can be scanned again
+        return (None, state, *go("scan"))
+
+    def open_pick(ref, state):
+        try:
+            turn, index = (int(n) for n in ref.split("-"))
+            t = state["turns"][turn]
+            wine = t["wine"] or {}
+            page = ui.details(t["result"], ui.name(wine) or "your wine", turn, index)
+        except (AttributeError, KeyError, IndexError, TypeError, ValueError):
+            return (gr.skip(),) * (2 + len(SCREENS))
+        return (page, *go("details"))
+
     mode = (
         f"live (Claude agent, {MODEL})" if live else "demo (no LLM: OCR + fuzzy match)"
     )
-    with gr.Blocks(title="Wine Recommender") as app:
-        gr.Markdown(
-            "## Wine Recommender\nUpload or snap a label, or type a wine name. Then ask "
-            "follow-ups like *under $20*, *a white instead* or *something sparkling*.\n\n"
-            f"*Mode: {mode} - {len(rec.fp.meta):,} wines*\n\n{PRICE_NOTICE}"
-        )
-        with gr.Row():
-            photo = gr.Image(
-                type="filepath",
-                sources=["upload", "webcam"],
-                label="Label photo",
-                height=380,
-            )
-            with gr.Column(scale=2):
-                # latex_delimiters=[]: otherwise text between two "$" prices renders as math
-                try:  # Gradio 4/5 need type="messages"; newer versions use messages by default
-                    chatbot = gr.Chatbot(
-                        type="messages", height=380, label="Recommendations", latex_delimiters=[]
-                    )
-                except TypeError:
-                    chatbot = gr.Chatbot(height=380, label="Recommendations", latex_delimiters=[])
-                box = gr.Textbox(
-                    show_label=False,
-                    placeholder=(
-                        "e.g. Whispering Angel, or: something similar under $25"
-                    ),
-                )
-                with gr.Row():
-                    send = gr.Button("Send", variant="primary")
-                    reset = gr.Button("Start over")
-        state = gr.State({})
-        send.click(respond, [photo, box, chatbot, state], [box, chatbot, state])
-        box.submit(respond, [photo, box, chatbot, state], [box, chatbot, state])
-        reset.click(start_over, None, [photo, box, chatbot, state])
+    examples = example_picks(rec)
+    to_top = "() => window.scrollTo(0, 0)"
+    to_latest = "() => { const m = document.querySelectorAll('#chat .w-user'); m[m.length - 1]?.scrollIntoView({block: 'start'}); }"
+    quiet = {"show_progress": "hidden", "api_visibility": "private"}
+    with gr.Blocks(title="Wine Recommender", fill_width=True) as app:
+        step, state, chat = gr.State("home"), gr.State({}), gr.State([])
+        gr.HTML(ui.nav(), apply_default_css=False)
+        with gr.Row(elem_id="events"):  # pressed by the page's own HTML buttons (see ui/theme.py)
+            to_home, to_scan, to_chat, to_pick = (gr.Button(n, elem_id=f"go-{n}") for n in ("home", "scan", "chat", "pick"))
+            pick_ref = gr.Textbox(show_label=False, container=False)
+        with gr.Column(elem_classes="screen") as home:
+            gr.HTML(ui.home(examples), apply_default_css=False)
+        with gr.Column(elem_classes="screen", visible=False) as scan:
+            gr.HTML(ui.page_header("Step 1 of 2  ·  Show us the bottle", "Scan a wine",
+                                   "Take a photo of the label, or upload one from your device."), apply_default_css=False)
+            with gr.Row(elem_id="capture"):
+                with gr.Column(elem_id="camera-panel", min_width=0):
+                    photo = gr.Image(type="filepath", sources=["webcam"], show_label=False, elem_id="photo",
+                                     buttons=[], height=592)
+                    gr.HTML(ui.SCAN_FRAME, elem_id="scan-frame", apply_default_css=False)
+                with gr.Column(elem_id="capture-side", min_width=0):
+                    with gr.Column(elem_id="dropzone"):
+                        gr.HTML(ui.DROP_TOP, apply_default_css=False)
+                        choose = gr.UploadButton("Choose a photo", file_types=["image"], elem_id="choose", scale=0)
+                    gr.HTML(ui.TIPS, apply_default_css=False)
+                    gr.HTML(ui.NEXT, apply_default_css=False)
+        with gr.Column(elem_classes="screen", visible=False) as talk:
+            chat_header = gr.HTML(ui.page_header("Step 2 of 2  ·  Ask anything", "Ask about a wine"), apply_default_css=False)
+            with gr.Row(elem_id="chat-layout"):
+                with gr.Column(elem_id="conversation", min_width=0):
+                    # latex_delimiters=[]: otherwise text between two "$" prices renders as math
+                    options = dict(show_label=False, latex_delimiters=[], elem_id="chat", autoscroll=False, layout="bubble",
+                                   group_consecutive_messages=False, avatar_images=(None, str(ui.ASSETS / "avatar.svg")),
+                                   placeholder="Type a wine name to find similar bottles, for example Whispering Angel.")
+                    try:  # Gradio 4/5 need type="messages"; newer versions use messages by default
+                        chatbot = gr.Chatbot(type="messages", **options)
+                    except TypeError:
+                        chatbot = gr.Chatbot(**options)
+                    with gr.Row(elem_id="chips", visible=False) as chips:
+                        chip_buttons = [gr.Button(c, size="sm") for c in ui.CHIPS]
+                    with gr.Row(elem_id="composer"):
+                        add_photo = gr.Button("Scan a label", icon=ui.ASSETS / "camera.svg", elem_id="add-photo")
+                        box = gr.Textbox(show_label=False, container=False, elem_id="box", lines=1, max_lines=1,
+                                         placeholder="e.g. something similar under $25, or a white instead")
+                        send = gr.Button("Send", icon=ui.ASSETS / "send.svg", variant="primary", elem_id="send")
+                    gr.Markdown(f"{PRICE_NOTICE}\n\n*Mode: {mode} - {len(rec.fp.meta):,} wines*", elem_id="price-notice")
+                with gr.Column(elem_id="sidebar", min_width=0):
+                    side = gr.HTML(ui.sidebar(None, ""), elem_id="side-html", apply_default_css=False)
+                    reset = gr.Button("Start over", elem_id="reset")
+        with gr.Column(elem_classes="screen", visible=False) as detail:
+            detail_html = gr.HTML(apply_default_css=False)
+        gr.HTML(ui.footer(bool(examples)), apply_default_css=False)
+
+        screens = [step, home, scan, talk, detail]
+        shown = [box, chat, state, chatbot, chat_header, side, chips]
+        to_home.click(lambda: go("home"), None, screens, **quiet)
+        to_chat.click(lambda: go("chat"), None, screens, **quiet).then(None, None, None, js=to_latest)
+        for button in (to_scan, add_photo):
+            button.click(rescan, [state], [photo, state, *screens], **quiet).then(None, None, None, js=to_top)
+        to_pick.click(open_pick, [pick_ref, state], [detail_html, *screens], js="(ref, state) => [window.winePick, state]", **quiet
+                      ).then(None, None, None, js=to_top)
+        choose.upload(lambda path: path, [choose], [photo], **quiet)
+        # A new photo opens the chat and is sent straight away; clearing the photo does nothing.
+        photo.change(lambda p, s: go("chat") if is_new(p, s) else [gr.skip()] * 5, [photo, state], screens, **quiet).then(
+            submit_photo, [photo, box, chat, state], shown, **quiet).then(None, None, None, js=to_latest)
+        for trigger in (send.click, box.submit):
+            trigger(submit, [photo, box, chat, state], shown, **quiet).then(None, None, None, js=to_latest)
+        for button, text in zip(chip_buttons, ui.CHIPS):
+            button.click(lambda p, c, s, text=text: (yield from submit(p, text, c, s)), [photo, chat, state], shown, **quiet
+                         ).then(None, None, None, js=to_latest)
+        reset.click(restart, None, [photo, *shown, *screens], **quiet).then(None, None, None, js=to_top)
 
         # JSON endpoints for the web frontend (@gradio/client): /search, /wine, /recommend
         service = WineService(rec)
@@ -243,7 +406,9 @@ def main(argv=None):
         f"App mode: {'LIVE (' + MODEL + ')' if live else 'DEMO'}. Loading profiles..."
     )
     rec = WineRecommender()
-    build_app(rec, live).launch(share=args.share, server_port=args.port)
+    build_app(rec, live).launch(
+        share=args.share, server_port=args.port, theme=theme.theme(), head=theme.head(), footer_links=[]
+    )
     return 0
 
 

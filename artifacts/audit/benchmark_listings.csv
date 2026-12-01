@@ -1,0 +1,23 @@
+﻿benchmark,role,wine_id,winery,name,region,sources,notes,aromas,body,acidity,abv,avg_usd,user_ratings,profile,rank_now,rank_flavor_only,rank_if_all_wines_considered,slot_pool
+Château Miraval Rosé,match,51850,Château Miraval,Rosé,Cotes de Provence,Wine Enthusiast,1,2,,3.0,,26.0,0,own,2301.0,2524.0,9457,"('region', 334)"
+Château Miraval Rosé,match,66376,Château Miraval,Miraval Rosé,Cotes de Provence,Wine Enthusiast,1,2,,3.0,,26.0,0,own,637.0,685.0,6413,"('region', 150)"
+Château Miraval Rosé,match,120236,Miraval,Côtes de Provence Rosé,Cotes de Provence,X-Wines,0,0,4.0,3.0,13.0,,5876,variety+country,,,7476,
+Château Miraval Rosé,match,12014,Famille Perrin,MIRAVAL,Provence,Wine Information (Kaggle),0,0,2.0,2.0,,,0,variety+country,,,179,
+M de Minuty Rosé,match,45620,Château Minuty,M de Minuty Rosé,Cotes de Provence,Wine Enthusiast,1,2,,2.0,,20.0,0,own,527.0,469.0,5454,"('region', 134)"
+M de Minuty Rosé,match,50698,Château Minuty,Cuvée M de Minuty Rosé,Cotes de Provence,Wine Enthusiast,1,3,,3.0,,20.0,0,own,1128.0,1248.0,8028,"('region', 207)"
+M de Minuty Rosé,match,99572,Château Minuty,Cuvée M Minuty Rosé,Cotes de Provence,Wine Enthusiast,1,0,,3.0,,,0,variety+region,,,4564,
+M de Minuty Rosé,match,120249,Minuty,M Rosé,Cotes de Provence,X-Wines,0,0,4.0,3.0,13.0,,4755,variety+region,,,3592,
+The Beach by Whispering Angel,related,20735,Château d'Esclans,The Palm by Whispering Angel,Provence,Wine Information (Kaggle),0,0,2.0,2.0,12.5,,0,variety+country,,,918,
+Château Roubine R de Roubine Rosé,match,42023,Château Roubine,R de Roubine Rosé,Cotes de Provence,"Wine Enthusiast,X-Wines",3,3,4.0,2.0,12.5,17.666666666666668,146,own,2.0,10.0,156,"('region', 1)"
+AIX Rosé,match,70922,Domaine Saint-Aix,Aix Rosé,Coteaux d'Aix en Provence,Wine Enthusiast,1,2,,3.0,,19.0,0,own,1595.0,1724.0,8643,"('region', 270)"
+AIX Rosé,match,80651,Maison Saint Aix,Aix Rosé,Coteaux d'Aix en Provence,Wine Enthusiast,2,2,,3.0,,20.0,0,own,350.0,390.0,5128,"('region', 102)"
+AIX Rosé,match,120298,Maison Saint Aix,Rosé,Coteaux d'Aix en Provence,X-Wines,0,0,4.0,3.0,13.0,,2816,variety+region,,,3810,
+Peyrassol La Croix Rosé,related,27885,Commanderie de Peyrassol,Rosé,Cotes de Provence,Wine Enthusiast,1,4,,,,20.0,0,own,293.0,324.0,4764,"('region', 91)"
+Peyrassol La Croix Rosé,related,42021,Chateau Peyrassol,Commanderie de Peyrassol Rosé,Cotes de Provence,Wine Enthusiast,1,1,,,,22.0,0,variety+region,,,3642,
+Peyrassol La Croix Rosé,related,57577,Chateau Peyrassol,Rosé,Cotes de Provence,Wine Enthusiast,2,4,,,,29.0,0,own,62.0,85.0,2705,"('region', 25)"
+Peyrassol La Croix Rosé,related,121271,Peyrassol,Cuvée des Commandeurs Côtes de Provence Rosé,Cotes de Provence,X-Wines,0,0,4.0,3.0,12.5,,465,variety+country,,,7480,
+Peyrassol La Croix Rosé,related,122483,Peyrassol,Chateau Peyrassol Côtes de Provence Rosé,Cotes de Provence,X-Wines,0,0,4.0,3.0,12.5,,271,color,,,5605,
+Peyrassol La Croix Rosé,related,122579,Peyrassol,Réserve des Templiers Côtes de Provence,Cotes de Provence,X-Wines,0,0,4.0,3.0,12.5,,263,variety+region,,,3539,
+Peyrassol La Croix Rosé,related,126209,Peyrassol,#Lou Côtes de Provence,Provence,X-Wines,0,0,4.0,3.0,12.9,,107,variety+country,,,3978,
+Peyrassol La Croix Rosé,related,126812,Peyrassol,Le Clos Peyrassol Côtes de Provence Rosé,Provence,X-Wines,0,0,4.0,3.0,12.5,,96,color,,,5714,
+Domaines Ott BY.OTT Rosé,match,16679,Domaines Ott,BY OTT Rose,Cotes de Provence,"Wine Information (Kaggle),X-Wines",0,0,3.0,2.0,13.0,,1587,variety+region,,,840,

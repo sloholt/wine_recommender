@@ -17,6 +17,7 @@
   --color-rose: #c9a6ae; /* Dusty Rose     — accent colour */
   --color-stone: #e5ded3; /* Soft Stone     — cards, borders, surfaces */
   --color-charcoal: #292824; /* Deep Charcoal  — primary text colour */
+  --color-white: #ffffff; /* Filter chips */
   --color-olive: #383b32; /* Deep Olive     — secondary buttons, navigation & text */
 
   /* Semantic roles */
@@ -79,6 +80,12 @@
   --fs-caption: 0.75rem; /* 12px */
   --lh-caption: 1.5;
 
+  --fs-brand: 2rem; /* 32px — nav and footer wordmark */
+  --lh-brand: 2.375rem; /* 38px */
+
+  --fs-h4: 1.625rem; /* sub heading */
+  --lh-h4: 2rem;
+
   /* Spacing (4px base) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -89,9 +96,11 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* Radius — Figma swatches use 10px */
+  /* Radius — buttons 8px, cards 16px */
   --radius-sm: 6px;
-  --radius-md: 10px;
+  --radius-md: 8px;
+  --radius-thumb: 10px;
+  --radius-image: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
 
@@ -100,7 +109,9 @@
   --shadow-md: 0 4px 16px rgb(73 45 64 / 0.1);
 
   /* Layout */
-  --container-max: 1200px;
+  --container-max: 1320px;
+  --section-space: 4rem; /* 64px, 96px on web */
+  --control-height: 52px;
   --container-pad: var(--space-4);
 
   /* Motion */
@@ -150,7 +161,8 @@
     --fs-caption: 0.75rem;
     --lh-caption: 1.125rem; /* 18px */
 
-    --container-pad: var(--space-6);
+    --container-pad: 6rem; /* 96px */
+    --section-space: 6rem;
   }
 }
 
@@ -391,7 +403,7 @@ hr {
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: calc(var(--container-max) + 2 * var(--container-pad));
   margin-inline: auto;
   padding-inline: var(--container-pad);
 }
@@ -420,8 +432,8 @@ hr {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 44px; /* touch target */
-  padding: var(--space-3) var(--space-5);
+  min-height: var(--control-height);
+  padding: var(--space-3) 28px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
@@ -527,7 +539,7 @@ select:hover {
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-5);
   box-shadow: var(--shadow-sm);
 }

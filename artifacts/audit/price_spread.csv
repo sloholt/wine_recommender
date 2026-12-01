@@ -1,0 +1,439 @@
+﻿wine_id,winery,name,n_usd,min_usd,max_usd,avg_usd,ratio
+39167,Blair,Roger Rose Vineyard Chardonnay,2.0,28.0,2013.0,1020.5,71.89285714285714
+29103,Emmerich Knoll,Ried Loibenberg Smaragd Grüner Veltliner,4.0,50.0,1100.0,314.75,22.0
+55751,Kopke,Colheita White,2.0,51.0,980.0,515.5,19.215686274509803
+44841,Law,Intrepid Syrah,3.0,65.0,750.0,294.6666666666667,11.538461538461538
+58105,Kopke,Colheita Tawny,5.0,74.0,770.0,307.8,10.405405405405405
+50816,Burmester,Colheita Tawny,2.0,47.0,415.0,231.0,8.829787234042554
+77329,Cálem,Colheita Tawny,2.0,39.0,320.0,179.5,8.205128205128204
+54752,Château Lagrézette,Le Pigeonnier Malbec,4.0,60.0,400.0,262.25,6.666666666666667
+53612,Marchesi Antinori,Muffato della Sala White,2.0,60.0,375.0,217.5,6.25
+12748,Dow's,Vintage Port,3.0,83.0,467.0,214.66666666666666,5.626506024096385
+2171,Penfolds,Bin 707 Cabernet Sauvignon,3.0,90.0,500.0,263.3333333333333,5.555555555555555
+113,Château La Fleur-Pétrus,Château La Fleur-Pétrus,6.0,75.0,398.0,207.83333333333334,5.306666666666667
+110,Marqués de Murrieta,Castillo Ygay Gran Reserva Especial,5.0,54.0,284.0,142.0,5.2592592592592595
+36890,Château La Mission Haut-Brion,Pessac-Léognan,3.0,202.0,1000.0,656.3333333333334,4.9504950495049505
+24397,Château Margaux,Margaux,5.0,395.0,1900.0,749.0,4.810126582278481
+74403,R&A; Pfaffl,Hommage Reserve Grüner Veltliner,3.0,19.0,90.0,49.666666666666664,4.7368421052631575
+2173,Penfolds,Grange,4.0,185.0,850.0,596.25,4.594594594594595
+39555,Verité,La Joie Red,4.0,100.0,450.0,325.0,4.5
+33678,Quinta Nova de Nossa Senhora do Carmo,Vintage,3.0,28.0,125.0,71.0,4.464285714285714
+72,Polkura,Marchigue Secano (Dry Farmed),2.0,9.0,40.0,24.5,4.444444444444445
+19360,Benanti,Pietramarina Etna Bianco Superiore,5.0,45.0,195.0,88.0,4.333333333333333
+14435,Louis Max,Bourgogne Pinot Noir Beaucharme,3.0,14.0,60.0,31.0,4.285714285714286
+1246,Château La Mission Haut-Brion,Château La Mission Haut-Brion,2.0,264.0,1100.0,682.0,4.166666666666667
+27743,C. von Nell-Breuning,Kaseler Dominikanerberg Auslese Riesling,3.0,25.0,101.0,50.666666666666664,4.04
+31011,Château Pichon Longueville,Pauillac,5.0,50.0,200.0,114.0,4.0
+71890,Domaine du Haut Bourg,Origine du Haut Bourg,3.0,20.0,80.0,40.0,4.0
+53365,E. Guigal,Lieu-dit Saint-Joseph,2.0,28.0,108.0,68.0,3.857142857142857
+23939,Poças,Símbolo Red,2.0,40.0,150.0,95.0,3.75
+84601,Monte del Frá,Lena di Mezzo,3.0,16.0,60.0,45.333333333333336,3.75
+2170,Penfolds,Bin 407 Cabernet Sauvignon,5.0,19.0,69.0,35.6,3.6315789473684212
+68461,Château Patache d'Aux,Médoc,5.0,7.0,25.0,18.4,3.5714285714285716
+82020,Coli,Chianti Classico,2.0,10.0,35.0,22.5,3.5
+42805,Quinta da Lagoalva de Cima,Reserva Red,3.0,20.0,70.0,36.666666666666664,3.5
+14718,Marchesi Antinori,Guado Al Tasso,2.0,30.0,102.0,66.0,3.4
+57797,Barros,Colheita Tawny,2.0,52.0,175.0,113.5,3.3653846153846154
+36891,Château Lafite Rothschild,Pauillac,4.0,450.0,1500.0,772.5,3.3333333333333335
+54240,Casa Raia,Brunello di Montalcino,3.0,36.0,120.0,92.0,3.3333333333333335
+57816,Il Marroneto,Madonna delle Grazie,4.0,60.0,200.0,126.5,3.3333333333333335
+24407,Château Léoville Poyferré,Saint-Julien,4.0,60.0,200.0,106.75,3.3333333333333335
+87371,La Mannella,Riserva,2.0,75.0,250.0,162.5,3.3333333333333335
+24411,Château Mouton Rothschild,Pauillac,5.0,400.0,1300.0,630.0,3.25
+24425,Château des Annereaux,Lalande de Pomerol,5.0,20.0,65.0,35.0,3.25
+26482,Paul Jaboulet Aîné,Domaine de Saint Pierre,3.0,40.0,130.0,100.0,3.25
+32514,Château du Galoupet,Rosé,4.0,14.0,45.0,26.25,3.2142857142857144
+27637,Fabbioli Cellars,Tannat,2.0,14.0,45.0,29.5,3.2142857142857144
+49201,Bodega Beleluin,Amadeo,2.0,11.0,35.0,23.0,3.1818181818181817
+30590,Errázuriz,Don Maximiano Founder's Reserve Red,3.0,30.0,95.0,73.33333333333333,3.1666666666666665
+24398,Chateau Palmer,Margaux,3.0,120.0,380.0,236.66666666666666,3.1666666666666665
+36898,Château Cheval Blanc,Saint-Émilion,3.0,475.0,1500.0,825.0,3.1578947368421053
+66987,Caves Aliança,Reserva Red,2.0,8.0,25.0,16.5,3.125
+20720,Borgo Conventi,Collio Pinot Grigio,2.0,16.0,50.0,33.0,3.125
+24406,Château Figeac,Saint-Émilion,3.0,90.0,280.0,166.66666666666666,3.111111111111111
+31772,Tassi,Brunello di Montalcino,4.0,45.0,139.0,78.5,3.088888888888889
+39285,Salon,Le Mesnil Blanc de Blancs Brut Chardonnay,4.0,200.0,617.0,388.25,3.085
+46709,Fiuza,Premium Alicante Bouschet,3.0,13.0,40.0,27.0,3.076923076923077
+28949,Bedell,Gewürztraminer,3.0,13.0,40.0,31.0,3.076923076923077
+25574,Coli,Pratale,2.0,13.0,40.0,26.5,3.076923076923077
+48186,Y Rousseau,Alder Springs Vineyard Tannat,2.0,65.0,200.0,132.5,3.076923076923077
+48676,Château Léoville Las Cases,Le Petit Lion,2.0,33.0,100.0,66.5,3.0303030303030303
+24416,Château Canon,Saint-Émilion,2.0,54.0,163.0,108.5,3.0185185185185186
+60290,Giuseppe Rinaldi,Tre Tine,3.0,125.0,375.0,213.33333333333334,3.0
+31385,Ridge,Monte Bello Estate Cabernet Sauvignon,2.0,50.0,150.0,100.0,3.0
+35433,Leon Beyer,Riesling,3.0,9.0,27.0,16.666666666666668,3.0
+28829,Château Montrose,Saint-Estèphe,3.0,120.0,360.0,205.0,3.0
+25142,Domenico Fraccaroli,Grotta del Ninfeo,3.0,19.0,57.0,39.333333333333336,3.0
+27065,Pine Ridge,Cabernet Sauvignon,5.0,50.0,150.0,94.0,3.0
+26620,Chanson Père et Fils,Gevrey-Chambertin,3.0,24.0,72.0,55.333333333333336,3.0
+47485,Paradiso di Frassina,Flauto Magico Riserva,2.0,50.0,149.0,99.5,2.98
+35761,Casa Cadaval,Padre Pedro Reserva Red,4.0,17.0,50.0,25.75,2.9411764705882355
+28832,Domaine de Chevalier,Pessac-Léognan,5.0,45.0,132.0,86.4,2.933333333333333
+56236,Dão Sul,Casa de Santar Reserva Red,4.0,22.0,64.0,37.0,2.909090909090909
+35786,Château Jean de Bel Air,Bordeaux,2.0,9.0,26.0,17.5,2.888888888888889
+35507,Viña Santa Cruz,Tupu Edicion Limitada Red,2.0,18.0,52.0,35.0,2.888888888888889
+31161,Cascina Luisin,Rabajà,6.0,26.0,75.0,50.0,2.8846153846153846
+49666,Chateau Hosanna,Pomerol,4.0,130.0,375.0,221.0,2.8846153846153846
+57175,Veglio,Barolo,3.0,16.0,46.0,30.666666666666668,2.875
+45811,Herdade da Malhadinha Nova,Marias da Malhadinha Red,2.0,55.0,158.0,106.5,2.8727272727272726
+1284,Sandrone,Barolo Le Vigne Sibi et Paucis,5.0,90.0,258.0,155.2,2.8666666666666667
+40960,Château Roquefort,Bordeaux Blanc,4.0,14.0,40.0,23.5,2.857142857142857
+3788,Lungarotti,Torre di Giano,2.0,14.0,40.0,27.0,2.857142857142857
+23129,Or Haganuz,French Blend Red,2.0,28.0,80.0,54.0,2.857142857142857
+43126,Louis Latour,Chassagne-Montrachet,6.0,30.0,85.0,54.333333333333336,2.8333333333333335
+79264,Cave de Tain,Grand Classique Marsanne,2.0,26.0,73.0,49.5,2.8076923076923075
+27755,Merryvale,Cabernet Sauvignon,8.0,25.0,70.0,60.625,2.8
+36855,Pine Ridge,Cabernet Sauvignon,5.0,50.0,140.0,97.0,2.8
+52183,Castello di Radda,Gran Selezione,3.0,36.0,100.0,61.0,2.7777777777777777
+44313,Bacalhôa Wines of Portugal,Colheita,4.0,9.0,25.0,18.75,2.7777777777777777
+95301,Cave de Tain,Noble Rives,2.0,21.0,58.0,39.5,2.761904761904762
+60681,Big House,Red,3.0,8.0,22.0,13.333333333333334,2.75
+39380,Château l'Espérance,Les Cèdres,3.0,20.0,55.0,36.666666666666664,2.75
+39522,Tenute Cisa Asinari dei Marchesi di Gresy,Martinenga,5.0,20.0,55.0,46.8,2.75
+24809,Vieil Armand,Tradition Pinot Blanc,3.0,8.0,22.0,17.333333333333332,2.75
+72988,Beringer,Chardonnay,3.0,16.0,44.0,26.0,2.75
+58634,Poggio Di Sotto,Riserva,4.0,200.0,550.0,364.75,2.75
+58157,Domaine de Colonat,Perle de Granit,2.0,15.0,41.0,28.0,2.7333333333333334
+57544,Château Pavie Macquin,Saint-Émilion,3.0,55.0,150.0,95.0,2.727272727272727
+757,Akarua,Bannockburn The Siren,2.0,48.0,130.0,89.0,2.7083333333333335
+36315,Pellegrini,Olivet Lane Pinot Noir,2.0,24.0,65.0,44.5,2.7083333333333335
+1610,Concha y Toro,Carmin de Peumo,2.0,74.0,200.0,137.0,2.7027027027027026
+666,Joh. Jos. Prüm,Wehlener Sonnenuhr Auslese Gold Cap,6.0,57.0,154.0,73.5,2.7017543859649122
+62613,Staglin,Cabernet Sauvignon,2.0,65.0,175.0,120.0,2.6923076923076925
+1255,Montevertine,Le Pergole Torte,3.0,90.0,242.0,191.33333333333334,2.688888888888889
+53084,Clos La Chance,Cabernet Sauvignon,2.0,15.0,40.0,27.5,2.6666666666666665
+47999,Château Gauthier,Blaye Côtes de Bordeaux,4.0,15.0,40.0,25.5,2.6666666666666665
+24308,Le Ragnaie,Brunello di Montalcino,3.0,30.0,80.0,60.0,2.6666666666666665
+48490,Château Brethous,Cadillac Côtes de Bordeaux,4.0,15.0,40.0,22.75,2.6666666666666665
+67020,Tenimenti Angelini,Val di Suga Vigna Spuntali,2.0,40.0,106.0,73.0,2.65
+57879,Quinta do Portal,Tinta Roriz,2.0,17.0,45.0,31.0,2.6470588235294117
+46675,Louis Latour,Meursault,3.0,34.0,90.0,56.333333333333336,2.6470588235294117
+29172,Château Côte Montpezat,Cuvée Compostelle,4.0,17.0,45.0,26.75,2.6470588235294117
+29655,Château de Braude,Haut-Médoc,3.0,17.0,45.0,28.666666666666668,2.6470588235294117
+24596,Château de Belcier,Castillon Côtes de Bordeaux,5.0,17.0,45.0,24.2,2.6470588235294117
+37012,Château Barbé,Blaye Côtes de Bordeaux,4.0,17.0,45.0,32.25,2.6470588235294117
+3294,Damilano,Barolo Cannubi,5.0,76.0,200.0,109.2,2.6315789473684212
+52736,Domaine Jean-Michel Gerin,La Landonne,2.0,150.0,391.0,270.5,2.6066666666666665
+25524,Herdade dos Machados,Morgado da Canita Red,4.0,5.0,13.0,8.5,2.6
+24927,Bersano,Costalunga,3.0,10.0,26.0,18.0,2.6
+56147,Casa Cadaval,Marquesa de Cadaval Red,3.0,25.0,65.0,42.666666666666664,2.6
+73985,Domaine Rieflé-Landmann,Seppi Landmann Zinnkoepfle Grand Cru Gewurztraminer,2.0,30.0,78.0,54.0,2.6
+51436,Flying Horse,Cabernet Sauvignon,2.0,25.0,65.0,45.0,2.6
+63279,Marisa Cuomo,Furore Rosso Riserva Red,2.0,25.0,65.0,45.0,2.6
+891,De Wetshof,Robertson Bateleur,2.0,20.0,52.0,36.0,2.6
+47460,Cascina Morassino,Morassino,3.0,22.0,57.0,41.333333333333336,2.590909090909091
+1173,Vieux Château Certan,Vieux Château Certan,3.0,109.0,282.0,224.33333333333334,2.5871559633027523
+97630,Capannelle,Riserva,2.0,19.0,49.0,34.0,2.5789473684210527
+36893,Château Léoville Las Cases,Saint-Julien,6.0,140.0,360.0,229.0,2.5714285714285716
+25017,Tenuta di Sesta,Brunello di Montalcino,4.0,35.0,90.0,65.0,2.5714285714285716
+28389,Château Haut-Gelineau,Côtes de Bourg,4.0,11.0,28.0,18.5,2.5454545454545454
+37269,Château Saransot-Dupré,Listrac-Médoc,4.0,24.0,61.0,33.75,2.5416666666666665
+25602,Quinta do Casal Branco,Falcoaria Fernão Pires,3.0,15.0,38.0,24.333333333333332,2.533333333333333
+34386,Bründlmayer,L&T Grüner Veltliner,3.0,10.0,25.0,19.0,2.5
+33221,Scala Dei,Cartoixa Red,5.0,40.0,100.0,59.2,2.5
+33650,Mastrojanni,Brunello di Montalcino,5.0,50.0,125.0,81.0,2.5
+36614,Château Eugénie,Cuvée Tsar Pierre le Grand Malbec-Merlot,4.0,20.0,50.0,35.0,2.5
+30865,Chateau Bernadotte,Haut-Médoc,2.0,16.0,40.0,28.0,2.5
+35647,Château Vieux Robin,Médoc,3.0,20.0,50.0,38.333333333333336,2.5
+28212,Paraiso Vineyards,Chardonnay,3.0,18.0,45.0,27.0,2.5
+26293,Clayhouse,Red Cedar Vineyard Malbec,2.0,14.0,35.0,24.5,2.5
+71143,Columbia Crest,Reserve Late Harvest Muscat Canelli (Columbia Valley (WA)),2.0,12.0,30.0,21.0,2.5
+31037,Aurelio Settimo,Barolo,3.0,22.0,55.0,42.0,2.5
+4975,Poggio Antico,Poggio Antico Brunello di Montalcino Riserva,4.0,56.0,140.0,117.75,2.5
+3362,Pratesi,Locorosso,4.0,14.0,35.0,19.75,2.5
+54661,14 Hands,Merlot (Columbia Valley (WA)),2.0,12.0,30.0,21.0,2.5
+61818,Harlan Estate,Red,3.0,200.0,500.0,383.3333333333333,2.5
+57317,Casa Santos Lima,Passion of Portugal Reserva Red,2.0,8.0,20.0,14.0,2.5
+43144,Château Haut la Pointe,Blaye Côtes de Bordeaux,4.0,10.0,25.0,21.25,2.5
+50909,Caves Aliança,Aliança Reserva Red,3.0,10.0,25.0,15.0,2.5
+48350,Herdade Grande,Colheita Seleccionada White,5.0,12.0,30.0,17.6,2.5
+58393,Lucien Lardy,Les Roches,3.0,20.0,50.0,30.666666666666668,2.5
+31178,Terroir Al Límit,Red,2.0,30.0,75.0,52.5,2.5
+68864,Magnum Vinhos,Tom de Baton Red,2.0,16.0,40.0,28.0,2.5
+30292,Kiona,Chenin Blanc (Columbia Valley (WA)),3.0,6.0,15.0,12.0,2.5
+31908,Domaine Zind Humbrecht,Goldert Grand Cru Muscat,3.0,26.0,65.0,52.0,2.5
+65602,Wines & Winemakers,Lua Cheia em Vinhas Velhas Red,4.0,14.0,35.0,19.25,2.5
+75773,B Cellars,Cabernet Sauvignon,2.0,45.0,112.0,78.5,2.488888888888889
+55064,Capanne Ricci,Rosso di Montalcino,3.0,15.0,37.0,27.333333333333332,2.466666666666667
+50668,Boscarelli,Vino Nobile di Montepulciano,4.0,35.0,86.0,49.0,2.4571428571428573
+52312,Plozner,Moscabianca Friulano,3.0,11.0,27.0,21.333333333333332,2.4545454545454546
+46539,Château la Tour Blanche,Sauternes,2.0,45.0,110.0,77.5,2.4444444444444446
+32134,Monteci,Costa delle Corone,3.0,45.0,110.0,76.66666666666667,2.4444444444444446
+25443,Sebastiani,Cherryblock Cabernet Sauvignon,13.0,70.0,170.0,111.92307692307692,2.4285714285714284
+65272,Dr. H. Thanisch (Erben Müller-Burggraef),Bernkasteler Lay Auslese Riesling,5.0,38.0,92.0,49.8,2.4210526315789473
+46393,Monterebro,Barrica Monastrell-Syrah,3.0,12.0,29.0,19.0,2.4166666666666665
+45652,Poggio Di Sotto,Brunello di Montalcino,4.0,120.0,290.0,247.5,2.4166666666666665
+65466,Château la Révérence,Saint-Émilion,2.0,27.0,65.0,46.0,2.4074074074074074
+78708,Ascheri,Pisapola,3.0,50.0,120.0,73.33333333333333,2.4
+44280,Il Valentiano,Campo di Marzo,3.0,25.0,60.0,48.333333333333336,2.4
+38442,Luis Duarte,Rubrica Red,5.0,25.0,60.0,43.0,2.4
+66257,Tenuta delle Terre Nere,Prephylloxera La Vigna di Don Peppino,3.0,40.0,96.0,75.33333333333333,2.4
+25928,Chateau de La Croix,Médoc,2.0,25.0,60.0,42.5,2.4
+976,Oakville Ranch,Oakville,2.0,60.0,144.0,102.0,2.4
+50071,Maddalena,Chardonnay,4.0,10.0,24.0,16.0,2.4
+75767,Mendoza Vineyards,Gran Reserva by Richard Bonvin Malbec,2.0,25.0,60.0,42.5,2.4
+26255,Falkner,Cabernet Sauvignon,2.0,25.0,60.0,42.5,2.4
+31594,Domaine Rotier,Renaissance Red,6.0,23.0,55.0,29.166666666666668,2.391304347826087
+62427,Dr. Pauly-Bergweiler,Bernkasteler Badstube Beerenauslese Riesling,3.0,46.0,110.0,68.66666666666667,2.391304347826087
+59672,Marqués de Murrieta,Dalmau,3.0,69.0,165.0,101.0,2.391304347826087
+723,Kusuda,Kusuda,2.0,55.0,131.0,93.0,2.381818181818182
+47770,Markowitsch,Reserve Pinot Noir,2.0,21.0,50.0,35.5,2.380952380952381
+39660,La Palazzetta,Rosso di Montalcino,2.0,21.0,50.0,35.5,2.380952380952381
+1248,San Filippo,Brunello di Montalcino Le Lucere,3.0,53.0,126.0,101.66666666666667,2.3773584905660377
+47468,Moncaro,Verde Ca' Ruptae,2.0,16.0,38.0,27.0,2.375
+47239,Mano A Mano,Manon Tempranillo,4.0,8.0,19.0,11.75,2.375
+65805,Château du Vallier,Côtes de Bordeaux,2.0,19.0,45.0,32.0,2.3684210526315788
+28520,Toscolo,Chianti Classico,2.0,11.0,26.0,18.5,2.3636363636363638
+31227,Quinta Seara d'Ordens,Reserva Vinhas Velhas Red,3.0,25.0,59.0,36.333333333333336,2.36
+59667,Château Latour,Les Forts de Latour,2.0,175.0,412.0,293.5,2.354285714285714
+39206,Trinitas,Sauvignon Blanc,2.0,17.0,40.0,28.5,2.3529411764705883
+78034,Château de Belcier,B de Belcier,3.0,17.0,40.0,25.666666666666668,2.3529411764705883
+27687,Clos Fourtet,Saint-Émilion,3.0,51.0,120.0,77.0,2.3529411764705883
+26168,Château Lynch-Moussas,Pauillac,4.0,34.0,80.0,55.0,2.3529411764705883
+82289,Gård,Lawrence Vineyards Rosé (Columbia Valley (WA)),2.0,17.0,40.0,28.5,2.3529411764705883
+57232,Domaine Rotier,Les Gravels Red,4.0,17.0,40.0,24.0,2.3529411764705883
+91969,Ehret,Hillside Reserve Cabernet Sauvignon,2.0,32.0,75.0,53.5,2.34375
+28841,Château Bélair-Monange,Saint-Émilion,4.0,160.0,375.0,230.0,2.34375
+53099,Lamadrid,Single Vineyard Gran Reserva Malbec,4.0,15.0,35.0,29.75,2.3333333333333335
+45135,Donna Olimpia 1898,White,2.0,15.0,35.0,25.0,2.3333333333333335
+23705,Tenuta San Giorgio,Ciampoleto,2.0,12.0,28.0,20.0,2.3333333333333335
+44851,Zenato,Amarone della Valpolicella Classico,4.0,30.0,70.0,56.5,2.3333333333333335
+33020,E. Guigal,La Doriane,6.0,60.0,140.0,115.33333333333333,2.3333333333333335
+34089,Lake Sonoma,Zinfandel,5.0,15.0,35.0,21.0,2.3333333333333335
+91189,Château Lajarre,Cuvée Eléonore,2.0,15.0,35.0,25.0,2.3333333333333335
+67472,Lake Sonoma,Chardonnay,5.0,15.0,35.0,20.0,2.3333333333333335
+30303,Château Joanin Bécot,Castillon Côtes de Bordeaux,2.0,15.0,35.0,25.0,2.3333333333333335
+49561,Château des Demoiselles,Castillon Côtes de Bordeaux,6.0,15.0,35.0,20.0,2.3333333333333335
+43497,Avondale,Cyclus White,2.0,15.0,35.0,25.0,2.3333333333333335
+69875,Laguna,Laguna Ranch Vineyard Chardonnay,2.0,15.0,35.0,25.0,2.3333333333333335
+71701,Clos La Chance,Estate Syrah,3.0,15.0,35.0,26.0,2.3333333333333335
+24409,Château Haut-Brion,Pessac-Léognan,4.0,365.0,848.0,552.0,2.3232876712328765
+55102,Hirsch,Lamm Reserve Grüner Veltliner,3.0,28.0,65.0,51.0,2.3214285714285716
+44413,Hirsch,Heiligenstein Reserve Riesling,3.0,28.0,65.0,40.666666666666664,2.3214285714285716
+30744,Hirsch,Gaisberg Reserve Riesling,3.0,28.0,65.0,52.666666666666664,2.3214285714285716
+35790,Château Grand Jean,Bordeaux,4.0,13.0,30.0,17.75,2.3076923076923075
+42109,André Kientzler,Geisberg Grand Cru Riesling,2.0,39.0,90.0,64.5,2.3076923076923075
+47844,Château Roquetaillade la Grange,Graves,2.0,13.0,30.0,21.5,2.3076923076923075
+31009,Château Léoville Barton,Saint-Julien,6.0,65.0,150.0,97.5,2.3076923076923075
+38843,Château Eugénie,Cuvée Réserve de l'Aïeul Malbec-Tannat,4.0,24.0,55.0,33.5,2.2916666666666665
+70728,Viña Vilano,Roble,3.0,7.0,16.0,11.0,2.2857142857142856
+29491,Vilafonté,Series M Red,5.0,35.0,80.0,64.6,2.2857142857142856
+46184,Fattoria di Grignano,Salicaria Red,2.0,35.0,80.0,57.5,2.2857142857142856
+56384,Principi di Spadafora,Sole dei Padri Syrah,4.0,35.0,80.0,56.25,2.2857142857142856
+47177,Château Prieuré-Lichine,Margaux,3.0,35.0,80.0,57.0,2.2857142857142856
+12942,Josetta saffirio,Barolo,3.0,35.0,80.0,55.0,2.2857142857142856
+106,F X Pichler,Unendlich,2.0,145.0,331.0,238.0,2.282758620689655
+73869,Bellingham,The Bernard Series Limited Release Old Vine Chenin Blanc,2.0,22.0,50.0,36.0,2.272727272727273
+58587,Château Belle Assise Coureau,Saint-Émilion,2.0,22.0,50.0,36.0,2.272727272727273
+39938,Niepoort,Colheita,4.0,44.0,100.0,69.25,2.272727272727273
+37221,Les Quatre Tours,Classique Rosé,4.0,11.0,25.0,16.75,2.272727272727273
+91700,Espaço Rural,Dornas Branco White,2.0,19.0,43.0,31.0,2.263157894736842
+27999,Giovanni Chiappini,Guado de' Gemoli,3.0,40.0,90.0,73.33333333333333,2.25
+26925,Guerrieri Rizzardi,Villa Rizzardi,2.0,40.0,90.0,65.0,2.25
+65828,Château Noblet,Côtes de Bourg,4.0,8.0,18.0,14.25,2.25
+35946,Chateau Paloumey,Haut-Médoc,6.0,20.0,45.0,26.666666666666668,2.25
+25188,Envolve,Cabernet Sauvignon,2.0,20.0,45.0,32.5,2.25
+36514,Château du Cros,Bordeaux Blanc,2.0,8.0,18.0,13.0,2.25
+39400,Feudo Principi di Butera,Deliella Nero d'Avola,4.0,40.0,90.0,77.5,2.25
+39059,Comelli,Eoos Picolit,2.0,20.0,45.0,32.5,2.25
+45164,Château Lamothe-Bergeron,Haut-Médoc,4.0,20.0,45.0,27.25,2.25
+46045,Biondi Santi,Riserva,5.0,400.0,900.0,638.0,2.25
+93352,Château Lagrézette,Red,2.0,20.0,45.0,32.5,2.25
+83900,Château Moulin de Canhaut,Médoc,5.0,20.0,45.0,27.4,2.25
+50221,Fattori,Col de la Bastia,2.0,40.0,90.0,65.0,2.25
+95066,Famille Laplace,Odé d'Aydie Tannat,2.0,20.0,45.0,32.5,2.25
+76,,Carmen Valle de Maule Matorral Chileno Mezcla Tinta,2.0,16.0,36.0,26.0,2.25
+29097,Joseph Drouhin,Grands-Echezeaux,2.0,285.0,639.0,462.0,2.2421052631578946
+36647,Jean-Luc Baldès,Clos Triguedina The New Black Wine Malbec,5.0,50.0,112.0,64.4,2.24
+730,Craggy Range,Les Beaux Cailloux,2.0,50.0,112.0,81.0,2.24
+24415,Château Branaire-Ducru,Saint-Julien,5.0,40.0,89.0,61.0,2.225
+40238,Duck Pond,Pinot Noir,3.0,9.0,20.0,16.333333333333332,2.2222222222222223
+39584,Chateau L'Argenteyre,Médoc,4.0,18.0,40.0,24.5,2.2222222222222223
+45167,Fattori,Motto Piane,4.0,18.0,40.0,24.5,2.2222222222222223
+40908,Château Lagrange,Saint-Julien,3.0,45.0,100.0,71.66666666666667,2.2222222222222223
+65296,Casa Cadaval,Vinha Padre Pedro Red,5.0,9.0,20.0,12.0,2.2222222222222223
+585,Attems,Collio Cicinis,4.0,27.0,60.0,46.0,2.2222222222222223
+63294,Viader,Red,5.0,90.0,200.0,131.0,2.2222222222222223
+3234,Seghesio,Old Vine Zinfandel,4.0,18.0,40.0,33.5,2.2222222222222223
+27109,Giuseppe Rinaldi,Brunate,3.0,135.0,300.0,193.66666666666666,2.2222222222222223
+87479,Domaine du Comte Liger-Belair,La Romanée,3.0,1125.0,2500.0,1875.0,2.2222222222222223
+70690,Fiddletown Cellars,Private Stock Red,2.0,36.0,80.0,58.0,2.2222222222222223
+37194,Clos Berenguer del Molar,Selecció Syrah,2.0,45.0,100.0,72.5,2.2222222222222223
+160,Château Clinet,Château Clinet,2.0,120.0,265.0,192.5,2.2083333333333335
+13404,Pio Cesare,Barolo,9.0,35.0,77.0,60.44444444444444,2.2
+36656,Bründlmayer,Alte Reben Reserve Grüner Veltliner,5.0,25.0,55.0,46.8,2.2
+38219,North by Northwest,Cabernet Sauvignon (Walla Walla Valley (WA)),4.0,25.0,55.0,38.75,2.2
+31022,Hall,Kathryn Hall Cabernet Sauvignon,8.0,75.0,165.0,111.875,2.2
+24417,Château Canon la Gaffelière,Saint-Émilion,2.0,50.0,110.0,80.0,2.2
+63599,Orlando Abrigo,Meruzzano,3.0,25.0,55.0,40.0,2.2
+29052,Poças,Reserva Red,6.0,25.0,55.0,32.0,2.2
+29344,Caves Aliança,Alabastro Reserva Red,2.0,10.0,22.0,16.0,2.2
+27413,Piccini,Riserva,7.0,10.0,22.0,17.571428571428573,2.2
+44956,Fratelli Urciuolo,Taurasi,2.0,32.0,70.0,51.0,2.1875
+59347,Château Pichon Longueville Comtesse de Lalande,Pauillac,4.0,115.0,250.0,173.75,2.1739130434782608
+102,El Enemigo,Gran Enemigo Single Vineyard,3.0,69.0,150.0,96.0,2.1739130434782608
+32636,Luis Duarte,Rapariga da Quinta Reserva Red,4.0,23.0,50.0,31.0,2.1739130434782608
+7714,Fuligni,Brunello di Montalcino Riserva,2.0,90.0,195.0,142.5,2.1666666666666665
+91430,Castellani,Riserva,2.0,12.0,26.0,19.0,2.1666666666666665
+24561,Tenuta San Giorgio,Ugolforte,8.0,30.0,65.0,55.0,2.1666666666666665
+75654,Veramar,Estate Bottled Norton,2.0,18.0,39.0,28.5,2.1666666666666665
+30680,Château du Port,Cuvée Prestige Malbec,6.0,18.0,39.0,25.666666666666668,2.1666666666666665
+55710,Bell,Merlot,3.0,30.0,65.0,48.333333333333336,2.1666666666666665
+43416,Pine Ridge,Cabernet Sauvignon,3.0,37.0,80.0,56.333333333333336,2.1621621621621623
+70148,Château Beauséjour,Puisseguin Saint-Émilion,3.0,31.0,67.0,45.666666666666664,2.161290322580645
+27351,Corte dei Venti,Brunello di Montalcino,4.0,26.0,56.0,46.5,2.1538461538461537
+58635,Ciacci Piccolomini d'Aragona,Vigna di Pianrosso Santa Caterina d'Oro Riserva,2.0,65.0,140.0,102.5,2.1538461538461537
+48826,Roger et Didier Raimbault,Vieilles Vignes,5.0,26.0,56.0,44.4,2.1538461538461537
+1261,Marchesi Antinori,Tignanello,8.0,79.0,170.0,109.125,2.151898734177215
+49665,Château Rauzan-Ségla,Margaux,4.0,54.0,116.0,88.75,2.1481481481481484
+45827,Viña Mayor,Vendimia Seleccionada,3.0,14.0,30.0,20.666666666666668,2.142857142857143
+40942,Louis Latour,Puligny-Montrachet,5.0,42.0,90.0,71.4,2.142857142857143
+56417,Palagetto,Riserva,3.0,14.0,30.0,24.0,2.142857142857143
+54368,Elk Cove,La Bohème Pinot Noir,3.0,28.0,60.0,49.333333333333336,2.142857142857143
+53665,Rozès,Quinta do Pégo Vintage,2.0,28.0,60.0,44.0,2.142857142857143
+82709,Castelli del Grevepesa,Lamole Gran Selezione,2.0,28.0,60.0,44.0,2.142857142857143
+57363,Freemark Abbey,Sycamore Vineyard Cabernet Sauvignon,5.0,70.0,150.0,103.0,2.142857142857143
+2184,Penfolds,RWT Shiraz,3.0,70.0,150.0,123.33333333333333,2.142857142857143
+57228,Il Paradiso di Frassina,Brunello di Montalcino,3.0,35.0,75.0,56.666666666666664,2.142857142857143
+42829,Château d'Armailhac,Pauillac,2.0,40.0,85.0,62.5,2.125
+40572,Château Brane-Cantenac,Margaux,2.0,40.0,85.0,62.5,2.125
+24401,Château Troplong Mondot,Saint-Émilion,3.0,80.0,170.0,133.33333333333334,2.125
+66409,Louis Latour,Château de Blagny Premier Cru,5.0,40.0,85.0,63.6,2.125
+23825,Bersano,Nirvasco,4.0,33.0,70.0,54.5,2.121212121212121
+44936,Flocchini,Andrea La Rue Pinot Noir,3.0,25.0,53.0,35.0,2.12
+31629,Bacalhôa Wines of Portugal,Quinta do Carmo Branco White,2.0,9.0,19.0,14.0,2.111111111111111
+37882,Adega Mãe,Pinta Negra Branco White,3.0,9.0,19.0,12.333333333333334,2.111111111111111
+77925,V. Sattui,Preston Vineyard Cabernet Sauvignon,4.0,45.0,95.0,62.5,2.111111111111111
+72092,Château Saint-Sernin,Prestige Malbec,4.0,19.0,40.0,29.5,2.1052631578947367
+89882,One Hope,Reserve Pinot Noir,2.0,19.0,40.0,29.5,2.1052631578947367
+24789,Principi di Spadafora,Schietto Syrah,2.0,19.0,40.0,29.5,2.1052631578947367
+31820,Domaine de Cause,La Lande Cavagnac Malbec,3.0,19.0,40.0,33.0,2.1052631578947367
+58009,Les Vignerons de Tutiac,Château les Jouberts Cuvée Prestige,2.0,19.0,40.0,29.5,2.1052631578947367
+83848,Bodegas Fariña,Gran Colegiata Campus,2.0,38.0,80.0,59.0,2.1052631578947367
+1404,Quinta do Crasto,Vinha da Ponte,2.0,125.0,263.0,194.0,2.104
+26166,Château Couhins-Lurton,Pessac-Léognan,4.0,30.0,63.0,48.75,2.1
+49205,J. Portugal Ramos,F'oz Red,3.0,10.0,21.0,13.666666666666666,2.1
+84199,Chateau de l'Oiselinière,Les Grands Gâts Sur Lie,2.0,10.0,21.0,15.5,2.1
+67,Hans Herzog Estate,Hans Herzog Estate,2.0,40.0,84.0,62.0,2.1
+52977,Quintas de Melgaço,QM Alvarinho,5.0,11.0,23.0,20.4,2.090909090909091
+55752,Renzo Seghesio,Pajana,2.0,55.0,115.0,85.0,2.090909090909091
+74764,Testarossa,Pinot Noir,4.0,23.0,48.0,39.5,2.0869565217391304
+61360,Caves Velhas,Bucellas Arinto,2.0,12.0,25.0,18.5,2.0833333333333335
+61396,Adelaida,Viking Estate Vineyard Cabernet Sauvignon,2.0,36.0,75.0,55.5,2.0833333333333335
+29199,Château Manon la Lagune,Blaye Côtes de Bordeaux,2.0,12.0,25.0,18.5,2.0833333333333335
+43663,Château Devise d'Ardilley,Haut-Médoc,3.0,12.0,25.0,20.0,2.0833333333333335
+29839,Bernardus,Marinus Red,4.0,36.0,75.0,53.0,2.0833333333333335
+43063,Château Larrivet Haut-Brion,Pessac-Léognan,2.0,40.0,83.0,61.5,2.075
+46039,Louis Jadot,Clos de la Roche,2.0,138.0,286.0,212.0,2.072463768115942
+29950,Antonino Tringali-Casanuova,Patrimonio,3.0,14.0,29.0,21.0,2.0714285714285716
+7342,Còlpetrone,Montefalco Sagrantino,2.0,29.0,60.0,44.5,2.0689655172413794
+34540,Mocavero,Santufili Primitivo,2.0,30.0,62.0,46.0,2.066666666666667
+78991,Vaona,Pegrandi,2.0,46.0,95.0,70.5,2.0652173913043477
+50389,Château de Ricaud,Cadillac Côtes de Bordeaux,4.0,16.0,33.0,20.25,2.0625
+35884,Merryvale,Profile Red,5.0,85.0,175.0,137.0,2.0588235294117645
+30282,Domaine des Marrans,Beaujolais-Villages,3.0,17.0,35.0,23.333333333333332,2.0588235294117645
+68243,Château Armandière,Diamant Rouge Malbec,2.0,17.0,35.0,26.0,2.0588235294117645
+98476,Celler Bàrbara Forés,Coma d'En Pou Red,2.0,17.0,35.0,26.0,2.0588235294117645
+75160,Kracher,Beerenauslese Cuvée White,3.0,17.0,35.0,28.666666666666668,2.0588235294117645
+43677,Quinta da Romaneira,Red,3.0,34.0,70.0,46.333333333333336,2.0588235294117645
+79549,Pasqua,Valpolicella Superiore Ripasso,2.0,17.0,35.0,26.0,2.0588235294117645
+52818,Tenuta di Trecciano,Daniello Red,3.0,18.0,37.0,28.333333333333332,2.0555555555555554
+52884,Monterebro,Selección Syrah,2.0,18.0,37.0,27.5,2.0555555555555554
+52334,Ca' Rugate,Monte Alto,5.0,19.0,39.0,28.4,2.0526315789473686
+45605,Selva Capuzza,Menasasso Riserva,2.0,19.0,39.0,29.0,2.0526315789473686
+29942,Ceuso,Red,3.0,19.0,39.0,32.333333333333336,2.0526315789473686
+41563,Andretti,Sangiovese,2.0,19.0,39.0,29.0,2.0526315789473686
+88445,Anton Bauer,Rosenberg Alte Reben Grüner Veltliner,2.0,19.0,39.0,29.0,2.0526315789473686
+48841,Manuel Olivier,Les Damaudes,4.0,39.0,80.0,64.75,2.051282051282051
+41910,Pascal Jolivet,Clos du Roy,3.0,22.0,45.0,36.666666666666664,2.0454545454545454
+28571,William Hill Estate,Cabernet Sauvignon,6.0,22.0,45.0,34.833333333333336,2.0454545454545454
+67386,Navarro,Cluster Select Late Harvest Riesling,2.0,29.0,59.0,44.0,2.0344827586206895
+80066,Pierre Morey,Bourgogne,2.0,29.0,59.0,44.0,2.0344827586206895
+44370,La Fortuna,Riserva,2.0,59.0,120.0,89.5,2.0338983050847457
+69137,Ca' Rugate,La Perlara,2.0,31.0,63.0,47.0,2.032258064516129
+73148,Penner-Ash,Syrah,2.0,32.0,65.0,48.5,2.03125
+76069,Johannishof,Johannisberg Hölle GG Riesling,2.0,34.0,69.0,51.5,2.0294117647058822
+1199,Château Durfort-Vivens,Château Durfort-Vivens,2.0,35.0,71.0,53.0,2.0285714285714285
+618,Martin Ray,Synthesis,4.0,37.0,75.0,56.0,2.027027027027027
+48212,Santa Ema,Catalina Red,2.0,37.0,75.0,56.0,2.027027027027027
+31268,Tobacco Road,Private Reserve Cabernet Sauvignon,2.0,99.0,199.0,149.0,2.01010101010101
+49373,Tenuta di Trinoro,Red,2.0,120.0,240.0,180.0,2.0
+48895,Deutz,Amour de Deutz Brut Rosé,2.0,100.0,200.0,150.0,2.0
+48883,Deutz,Cuvée William Deutz,2.0,70.0,140.0,105.0,2.0
+55383,Original House Wine,Sauvignon Blanc,2.0,10.0,20.0,15.0,2.0
+54520,Château de Chambert,Malbec-Merlot,2.0,20.0,40.0,30.0,2.0
+55136,La Torre,Brunello di Montalcino,2.0,30.0,60.0,45.0,2.0
+52879,Château Grand Bourgeau,Côtes de Bourg,2.0,15.0,30.0,22.5,2.0
+53513,Penfolds,Bin 51 Riesling,5.0,20.0,40.0,28.0,2.0
+17012,Mazzei,Ser Lapo Chianti Classico Riserva,4.0,30.0,60.0,40.0,2.0
+9287,Esterházy,Estoras,2.0,20.0,40.0,30.0,2.0
+7003,Castello del Terriccio,Tassinaia,2.0,40.0,80.0,60.0,2.0
+82134,Quinta dos Avidagos,Reserva Red,2.0,10.0,20.0,15.0,2.0
+81494,Quinta do Monte d'Oiro,Lybra Viognier-Arinto-Marsanne White,2.0,20.0,40.0,30.0,2.0
+79499,Grimaldi Bruna,Badarina Riserva,2.0,60.0,120.0,90.0,2.0
+141,Viña Don Melchor,Viña Don Melchor,2.0,81.0,162.0,121.5,2.0
+76422,Cipriana,Bolgheri,2.0,15.0,30.0,22.5,2.0
+39807,Concannon,Reserve Sauvignon Blanc,3.0,10.0,20.0,16.0,2.0
+44638,Constantia Glen,Sauvignon Blanc,2.0,15.0,30.0,22.5,2.0
+44507,Jefferson Vineyards,Meritage,2.0,30.0,60.0,45.0,2.0
+44271,Uccelliera,Riserva,3.0,65.0,130.0,106.66666666666667,2.0
+43814,Lake Sonoma,Cabernet Sauvignon,4.0,20.0,40.0,27.0,2.0
+59063,Château Cossieu-Coutelin,Saint-Estèphe,4.0,30.0,60.0,39.5,2.0
+59325,Quinta da Foz,Grande Reserva Red,3.0,40.0,80.0,66.66666666666667,2.0
+59431,Château de Virecourt,Bordeaux,2.0,10.0,20.0,15.0,2.0
+58408,Lucien Lardy,Les Thorins,2.0,25.0,50.0,37.5,2.0
+58582,Quinta da Foz,Red,2.0,20.0,40.0,30.0,2.0
+57850,Guastaferro,Primum Riserva,2.0,90.0,180.0,135.0,2.0
+58773,Château Coutet,Barsac,3.0,40.0,80.0,55.0,2.0
+57055,Midnight,Nebula Cabernet Sauvignon,4.0,22.0,44.0,29.75,2.0
+55924,Domaine de Valdition,Vallon des Anges Rosé,2.0,15.0,30.0,22.5,2.0
+46115,Podere La Vigna,Rosso di Montalcino,2.0,15.0,30.0,22.5,2.0
+46483,Clavesana,Olo,2.0,25.0,50.0,37.5,2.0
+50707,Príncipe de Viana,Reserva Red,4.0,12.0,24.0,19.25,2.0
+50735,Calvet,Bordeaux,2.0,7.0,14.0,10.5,2.0
+46564,Príncipe de Viana,Crianza Red,4.0,9.0,18.0,12.75,2.0
+55722,García Figuero,Tinus,3.0,300.0,600.0,417.0,2.0
+55854,Melrose,Baco Noir,5.0,18.0,36.0,27.2,2.0
+46790,Keller Estate,Precioso Chardonnay,4.0,75.0,150.0,93.75,2.0
+46839,Poeira,Red,2.0,40.0,80.0,60.0,2.0
+22869,Ramos Pinto,Duas Quintas Red,5.0,15.0,30.0,18.2,2.0
+53944,Maison Bleue,Metis Red (Columbia Valley (WA)),2.0,20.0,40.0,30.0,2.0
+53771,Val di Suga,Brunello di Montalcino,3.0,60.0,120.0,83.33333333333333,2.0
+32500,Château Roubine,Inspire Rosé,5.0,20.0,40.0,31.0,2.0
+36859,Clos Figueras,Clos Figueres Red,4.0,45.0,90.0,75.0,2.0
+42680,Château La Roche Bazin,Blaye Côtes de Bordeaux,4.0,10.0,20.0,12.5,2.0
+23956,Churchill's,Quinta da Gricha Vintage,3.0,60.0,120.0,80.0,2.0
+40944,Angosto,El Jefe de la Tribu Red,2.0,25.0,50.0,37.5,2.0
+42488,Quinta de Chocapalha,Tinto Red,2.0,18.0,36.0,27.0,2.0
+69282,Casto Oaks,Gardner Vineyard Cabernet Sauvignon,3.0,19.0,38.0,25.333333333333332,2.0
+69808,Tagaris,Red Roan Red Wine Red (Columbia Valley (WA)),2.0,15.0,30.0,22.5,2.0
+69186,Avondale,Anima Chenin Blanc,2.0,15.0,30.0,22.5,2.0
+33493,Le Ragnaie,Rosso di Montalcino,3.0,15.0,30.0,25.0,2.0
+30878,Keller Estate,Precioso Pinot Noir,4.0,75.0,150.0,93.75,2.0
+31591,Château Simon,Cuvée Exceptionelle,3.0,40.0,80.0,53.333333333333336,2.0
+31977,Martin Ray,Cabernet Sauvignon,3.0,45.0,90.0,61.666666666666664,2.0
+66825,Casca Wines,Cape Roca Boat Red,3.0,13.0,26.0,21.333333333333332,2.0
+24349,Château d'Aydie,Madiran Laplace Tannat,4.0,13.0,26.0,17.25,2.0
+24311,Mouchão,Ponte das Canas Red,3.0,20.0,40.0,27.333333333333332,2.0
+61500,Quinta das Carvalhas,Carvalhas Tinta Francisca,3.0,30.0,60.0,50.0,2.0
+62051,Bodegas Murtia,Cármine Monastrell,2.0,15.0,30.0,22.5,2.0
+63655,Original House Wine,Chardonnay,2.0,10.0,20.0,15.0,2.0
+63756,Château Rousset-Caillau,Bordeaux Supérieur,5.0,15.0,30.0,18.4,2.0
+28844,Les Astéries,Saint-Émilion,7.0,100.0,200.0,159.28571428571428,2.0
+70460,Château de Chambert,Grand Vin Malbec,4.0,35.0,70.0,43.75,2.0
+28093,Sheldrake Point,Reserve Riesling,2.0,25.0,50.0,37.5,2.0
+27347,Château La Garricq,Moulis-en-Médoc,3.0,25.0,50.0,33.333333333333336,2.0
+27334,Seven Hills,Seven Hills Vineyard Cabernet Sauvignon (Walla Walla Valley (WA)),6.0,25.0,50.0,39.166666666666664,2.0
+26843,Verbena,Riserva,4.0,40.0,80.0,63.75,2.0
+26588,Brophy Clark,G-S-M,2.0,13.0,26.0,19.5,2.0
+74682,Jaffelin,Chambolle-Musigny,2.0,32.0,64.0,48.0,2.0
+70931,Casado Morales,Gran Reserva,3.0,25.0,50.0,41.0,2.0
+73064,Herdade da Malhadinha Nova,Malhadinha Tinto Red,2.0,45.0,90.0,67.5,2.0
+91416,Martha Clara,Chardonnay,2.0,10.0,20.0,15.0,2.0
+85836,Bruno Paillard,Blanc de Blancs Brut Chardonnay,2.0,90.0,180.0,135.0,2.0
+84307,Campelo,Rosé,2.0,5.0,10.0,7.5,2.0
+28388,Château Haut Breton Larigaudière,Margaux,2.0,40.0,80.0,60.0,2.0
+28240,Monte Faustino,Amarone della Valpolicella Classico,2.0,65.0,130.0,97.5,2.0
+28287,Manuel Olivier,Bourgogne,3.0,12.0,24.0,17.666666666666668,2.0
+26514,Viader,Estate Limited Edition Red,2.0,50.0,100.0,75.0,2.0
+26268,Chateau Le Pape,Pessac-Léognan,3.0,50.0,100.0,76.66666666666667,2.0

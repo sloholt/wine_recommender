@@ -1,0 +1,969 @@
+﻿price_id,rule,severity,detail,wine_id,vintage,price,currency,bottle_ml,price_type,retailer,source_name,source_url,observed_at,country,varietal,color
+116102,year_as_price,error,price 2013 equals the vintage; other prices ~28,39167,2013.0,2013.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,Rosé
+49,price_conflict,review,wine's prices range 40-84 USD,67,2019.0,40.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-value-wines-2023-40,,New Zealand,Pinot Gris,White
+639,price_conflict,review,wine's prices range 40-84 USD,67,2019.0,84.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-new-zealand-2025-finding-a-new-horizon,,New Zealand,Pinot Gris,White
+52,price_conflict,review,wine's prices range 9-40 USD,72,2021.0,9.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-value-wines-2023-40,,Chile,Syrah,Red
+21445,price_conflict,review,wine's prices range 9-40 USD,72,2014.0,40.0,USD,,review,,Wine Enthusiast,,,Chile,Syrah,Red
+56,price_conflict,review,wine's prices range 16-36 USD,76,2022.0,16.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-value-wines-2023-40,,Chile,,Red
+844,price_conflict,review,wine's prices range 16-36 USD,76,2024.0,36.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-chile-2026-locking-in-terroir-tradition,,Chile,,Red
+74,price_conflict,review,wine's prices range 69-150 USD,102,2019.0,150.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,Argentina,Cabernet Franc,Red
+78,price_conflict,review,wine's prices range 145-331 USD,106,2021.0,331.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,Austria,Riesling,White
+94790,price_conflict,review,wine's prices range 145-331 USD,106,2006.0,145.0,USD,,review,,Wine Enthusiast,,,Austria,Riesling,White
+82,price_conflict,review,wine's prices range 54-284 USD,110,2012.0,284.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,Spain,Tempranillo,Red
+34895,price_conflict,review,wine's prices range 54-284 USD,110,2000.0,54.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+50323,price_conflict,review,wine's prices range 54-284 USD,110,2004.0,58.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+78844,price_conflict,review,wine's prices range 54-284 USD,110,1978.0,225.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+19026,price_conflict,review,wine's prices range 75-398 USD,113,2010.0,398.0,USD,,review,,Wine Enthusiast,,,France,,Red
+42641,price_conflict,review,wine's prices range 75-398 USD,113,2000.0,75.0,USD,,review,,Wine Enthusiast,,,France,,Red
+114,price_conflict,review,wine's prices range 81-162 USD,141,2021.0,162.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,Chile,,Red
+845,price_conflict,review,wine's prices range 81-162 USD,141,2024.0,81.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-chile-2026-locking-in-terroir-tradition,,Chile,,Red
+133,price_conflict,review,wine's prices range 120-265 USD,160,2020.0,120.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,France,Cabernet Franc,Red
+45151,price_conflict,review,wine's prices range 120-265 USD,160,2009.0,265.0,USD,,review,,Wine Enthusiast,,,France,Cabernet Franc,Red
+443,price_conflict,review,wine's prices range 27-60 USD,585,2024.0,27.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-value-wines-2025-everyday-gems,,Italy,Sauvignon Blanc,White
+96540,price_conflict,review,wine's prices range 27-60 USD,585,2013.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sauvignon Blanc,White
+480,price_conflict,review,wine's prices range 37-75 USD,618,2022.0,37.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-value-wines-2025-everyday-gems,,United States,Cabernet Sauvignon,Red
+785,price_conflict,review,wine's prices range 37-75 USD,618,2022.0,37.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-the-usa-2025-coastal-elegance-with-a-value-twist,,United States,Cabernet Sauvignon,Red
+51334,price_conflict,review,wine's prices range 37-75 USD,618,2009.0,75.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+109991,price_conflict,review,wine's prices range 37-75 USD,618,2007.0,75.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+536,price_conflict,review,wine's prices range 57-154 USD,666,2024.0,154.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-germany-2025-complexity-and-value-rise-to-the-top,,Germany,Riesling,White
+587,price_conflict,review,wine's prices range 55-131 USD,723,2022.0,131.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-new-zealand-2025-finding-a-new-horizon,,New Zealand,Syrah,Red
+609,price_conflict,review,wine's prices range 55-131 USD,723,2024.0,55.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-new-zealand-2025-finding-a-new-horizon,,New Zealand,Syrah,Red
+596,price_conflict,review,wine's prices range 50-112 USD,730,2023.0,112.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-new-zealand-2025-finding-a-new-horizon,,New Zealand,Chardonnay,White
+92280,price_conflict,review,wine's prices range 50-112 USD,730,2007.0,50.0,USD,,review,,Wine Enthusiast,,,New Zealand,Chardonnay,White
+624,price_conflict,review,wine's prices range 48-130 USD,757,2023.0,48.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-new-zealand-2025-finding-a-new-horizon,,New Zealand,Pinot Noir,Red
+109230,price_conflict,review,wine's prices range 48-130 USD,757,2012.0,130.0,USD,,review,,Wine Enthusiast,,,New Zealand,Pinot Noir,Red
+746,price_conflict,review,wine's prices range 20-52 USD,891,2024.0,52.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-south-africa-2025-redefining-terroir-expression,,South Africa,Chardonnay,White
+79727,price_conflict,review,wine's prices range 20-52 USD,891,2000.0,20.0,USD,,review,,Wine Enthusiast,,,South Africa,Chardonnay,White
+806,price_conflict,review,wine's prices range 60-144 USD,976,2021.0,144.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-the-usa-2025-coastal-elegance-with-a-value-twist,,United States,Cabernet Sauvignon,Red
+66828,price_conflict,review,wine's prices range 60-144 USD,976,2005.0,60.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+53240,price_conflict,review,wine's prices range 109-282 USD,1173,2013.0,109.0,USD,,review,,Wine Enthusiast,,,France,,Red
+906,price_conflict,review,wine's prices range 35-71 USD,1199,2023.0,71.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,,Red
+32071,price_conflict,review,wine's prices range 35-71 USD,1199,2013.0,35.0,USD,,review,,Wine Enthusiast,,,France,,Red
+955,price_conflict,review,wine's prices range 264-1100 USD,1246,2023.0,264.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,,Red
+14542,price_conflict,review,wine's prices range 264-1100 USD,1246,2009.0,1100.0,USD,,review,,Wine Enthusiast,,,France,,Red
+21207,price_conflict,review,wine's prices range 53-126 USD,1248,2009.0,53.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+75817,price_conflict,review,wine's prices range 90-242 USD,1255,2004.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+970,price_conflict,review,wine's prices range 79-170 USD,1261,2023.0,170.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-italy-2026-pride-of-place,,Italy,,Red
+82524,price_conflict,review,wine's prices range 79-170 USD,1261,2004.0,79.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+994,price_conflict,review,wine's prices range 90-258 USD,1284,2016.0,258.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-italy-2026-pride-of-place,,Italy,Nebbiolo,Red
+117801,price_conflict,review,wine's prices range 90-258 USD,1284,2009.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+1068,price_conflict,review,wine's prices range 125-263 USD,1404,2018.0,263.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-portugal-2026-breaking-the-mold,,Portugal,,Red
+67242,price_conflict,review,wine's prices range 125-263 USD,1404,2007.0,125.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+39662,price_conflict,review,wine's prices range 74-200 USD,1610,2008.0,200.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+103136,price_conflict,review,wine's prices range 74-200 USD,1610,2003.0,74.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+112550,price_conflict,review,wine's prices range 19-69 USD,2170,2014.0,69.0,USD,,review,,Wine Enthusiast,,,Australia,Cabernet Sauvignon,Red
+24401,price_conflict,review,wine's prices range 90-500 USD,2171,1998.0,90.0,USD,,review,,Wine Enthusiast,,,Australia,Cabernet Sauvignon,Red
+99341,price_conflict,review,wine's prices range 90-500 USD,2171,2014.0,500.0,USD,,review,,Wine Enthusiast,,,Australia,Cabernet Sauvignon,Red
+49165,price_conflict,review,wine's prices range 185-850 USD,2173,1996.0,185.0,USD,,review,,Wine Enthusiast,,,Australia,Syrah,Red
+49166,price_conflict,review,wine's prices range 70-150 USD,2184,1998.0,70.0,USD,,review,,Wine Enthusiast,,,Australia,Syrah,Red
+38276,price_conflict,review,wine's prices range 18-40 USD,3234,1998.0,18.0,USD,,review,,Wine Enthusiast,,,United States,Zinfandel,Red
+112908,price_conflict,review,wine's prices range 76-200 USD,3294,2013.0,200.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+38281,price_conflict,review,wine's prices range 14-35 USD,3362,2005.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+13315,price_conflict,review,wine's prices range 14-40 USD,3788,2007.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,,White
+109010,price_conflict,review,wine's prices range 14-40 USD,3788,2006.0,14.0,USD,,review,,Wine Enthusiast,,,Italy,,White
+2711,price_conflict,review,wine's prices range 42000-100000 KRW,4515,2006.0,42000.0,KRW,,catalog,,Wine Information (Kaggle),,,France,Pinot Noir,Red
+6271,price_conflict,review,wine's prices range 42000-100000 KRW,4515,2013.0,100000.0,KRW,,catalog,,Wine Information (Kaggle),,,France,Pinot Noir,Red
+33886,price_conflict,review,wine's prices range 56-140 USD,4975,1995.0,56.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+62776,price_conflict,review,wine's prices range 40-80 USD,7003,2004.0,80.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+72632,price_conflict,review,wine's prices range 40-80 USD,7003,2009.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+33170,price_conflict,review,wine's prices range 29-60 USD,7342,2008.0,29.0,USD,,review,,Wine Enthusiast,,,Italy,Sagrantino,Red
+113419,price_conflict,review,wine's prices range 29-60 USD,7342,2006.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sagrantino,Red
+54270,price_conflict,review,wine's prices range 90-195 USD,7714,2010.0,195.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+76193,price_conflict,review,wine's prices range 90-195 USD,7714,2007.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+60996,price_conflict,review,wine's prices range 20-40 USD,9287,2011.0,20.0,USD,,review,,Wine Enthusiast,,,Austria,,Red
+97171,price_conflict,review,wine's prices range 20-40 USD,9287,2009.0,40.0,USD,,review,,Wine Enthusiast,,,Austria,,Red
+5851,price_conflict,review,wine's prices range 275000-770000 KRW,10311,,275000.0,KRW,,catalog,,Wine Information (Kaggle),,,France,Chardonnay,White
+10835,price_conflict,review,wine's prices range 275000-770000 KRW,10311,2008.0,770000.0,KRW,,catalog,,Wine Information (Kaggle),,,France,Chardonnay,White
+60345,price_conflict,review,wine's prices range 83-467 USD,12748,1963.0,467.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+60354,price_conflict,review,wine's prices range 83-467 USD,12748,1997.0,94.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+91946,price_conflict,review,wine's prices range 83-467 USD,12748,2003.0,83.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+47281,price_conflict,review,wine's prices range 35-80 USD,12942,2006.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+51255,price_conflict,review,wine's prices range 35-80 USD,12942,2012.0,80.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+61918,price_conflict,review,wine's prices range 35-77 USD,13404,2012.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+115525,price_conflict,review,wine's prices range 35-77 USD,13404,2013.0,77.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+71933,price_conflict,review,wine's prices range 14-60 USD,14435,2014.0,60.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+76871,price_conflict,review,wine's prices range 14-60 USD,14435,2010.0,14.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+14537,price_conflict,review,wine's prices range 30-102 USD,14718,2008.0,102.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+116441,price_conflict,review,wine's prices range 30-102 USD,14718,2010.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+70528,price_conflict,review,wine's prices range 30-60 USD,17012,2006.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+54186,price_conflict,review,wine's prices range 45-195 USD,19360,1994.0,195.0,USD,,review,,Wine Enthusiast,,,Italy,Carricante,White
+24285,price_conflict,review,wine's prices range 16-50 USD,20720,2015.0,50.0,USD,,review,,Wine Enthusiast,,,Italy,Pinot Gris,White
+112270,price_conflict,review,wine's prices range 16-50 USD,20720,2007.0,16.0,USD,,review,,Wine Enthusiast,,,Italy,Pinot Gris,White
+62334,price_conflict,review,wine's prices range 15-30 USD,22869,2011.0,30.0,USD,,review,,Wine Enthusiast,,,Portugal,Touriga Franca,Red
+13265,price_conflict,review,wine's prices range 28-80 USD,23129,2014.0,80.0,USD,,review,,Wine Enthusiast,,,Israel,,Red
+119816,price_conflict,review,wine's prices range 28-80 USD,23129,2012.0,28.0,USD,,review,,Wine Enthusiast,,,Israel,,Red
+13847,price_conflict,review,wine's prices range 12-28 USD,23705,2012.0,28.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+102569,price_conflict,review,wine's prices range 12-28 USD,23705,2010.0,12.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+43681,price_conflict,review,wine's prices range 33-70 USD,23825,2013.0,70.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+121878,price_conflict,review,wine's prices range 33-70 USD,23825,2007.0,33.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+14074,price_conflict,review,wine's prices range 40-150 USD,23939,2014.0,150.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+59721,price_conflict,review,wine's prices range 40-150 USD,23939,2010.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+120113,price_conflict,review,wine's prices range 60-120 USD,23956,2008.0,120.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+97941,price_conflict,review,wine's prices range 30-80 USD,24308,2005.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+14444,price_conflict,review,wine's prices range 20-40 USD,24311,2012.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+111677,price_conflict,review,wine's prices range 20-40 USD,24311,2015.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+58502,price_conflict,review,wine's prices range 13-26 USD,24349,2004.0,26.0,USD,,review,,Wine Enthusiast,,,France,Tannat,Red
+95146,price_conflict,review,wine's prices range 13-26 USD,24349,2012.0,13.0,USD,,review,,Wine Enthusiast,,,France,Tannat,Red
+14534,price_conflict,review,wine's prices range 395-1900 USD,24397,2009.0,1900.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14535,price_conflict,review,wine's prices range 120-380 USD,24398,2009.0,380.0,USD,,review,,Wine Enthusiast,,,France,,Red
+42645,price_conflict,review,wine's prices range 120-380 USD,24398,2000.0,120.0,USD,,review,,Wine Enthusiast,,,France,,Red
+51756,price_conflict,review,wine's prices range 80-170 USD,24401,2007.0,80.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14544,price_conflict,review,wine's prices range 90-280 USD,24406,2009.0,280.0,USD,,review,,Wine Enthusiast,,,France,,Red
+118209,price_conflict,review,wine's prices range 90-280 USD,24406,2014.0,90.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14545,price_conflict,review,wine's prices range 60-200 USD,24407,2009.0,200.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27668,price_conflict,review,wine's prices range 365-848 USD,24409,2014.0,848.0,USD,,review,,Wine Enthusiast,,,France,,Red
+61746,price_conflict,review,wine's prices range 365-848 USD,24409,2013.0,365.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14550,price_conflict,review,wine's prices range 400-1300 USD,24411,2009.0,1300.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14555,price_conflict,review,wine's prices range 40-89 USD,24415,2009.0,89.0,USD,,review,,Wine Enthusiast,,,France,,Red
+42639,price_conflict,review,wine's prices range 40-89 USD,24415,2000.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14556,price_conflict,review,wine's prices range 54-163 USD,24416,2009.0,163.0,USD,,review,,Wine Enthusiast,,,France,,Red
+56898,price_conflict,review,wine's prices range 54-163 USD,24416,2013.0,54.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14557,price_conflict,review,wine's prices range 50-110 USD,24417,2009.0,110.0,USD,,review,,Wine Enthusiast,,,France,,Red
+42651,price_conflict,review,wine's prices range 50-110 USD,24417,2000.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+80700,price_conflict,review,wine's prices range 20-65 USD,24425,2010.0,65.0,USD,,review,,Wine Enthusiast,,,France,,Red
+121197,price_conflict,review,wine's prices range 20-65 USD,24425,2012.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+52425,price_conflict,review,wine's prices range 30-65 USD,24561,2007.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+116231,price_conflict,review,wine's prices range 17-45 USD,24596,2011.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14928,price_conflict,review,wine's prices range 19-40 USD,24789,2007.0,19.0,USD,,review,,Wine Enthusiast,,,Italy,Syrah,Red
+63486,price_conflict,review,wine's prices range 19-40 USD,24789,2003.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Syrah,Red
+14948,price_conflict,review,wine's prices range 8-22 USD,24809,2013.0,8.0,USD,,review,,Wine Enthusiast,,,France,Pinot Blanc,White
+15058,price_conflict,review,wine's prices range 10-26 USD,24927,2009.0,10.0,USD,,review,,Wine Enthusiast,,,Italy,Barbera,Red
+15147,price_conflict,review,wine's prices range 35-90 USD,25017,2007.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+17503,price_conflict,review,wine's prices range 35-90 USD,25017,2009.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+34555,price_conflict,review,wine's prices range 35-90 USD,25017,2012.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+84410,price_conflict,review,wine's prices range 35-90 USD,25017,1997.0,45.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+64302,price_conflict,review,wine's prices range 19-57 USD,25142,2011.0,19.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+15316,price_conflict,review,wine's prices range 20-45 USD,25188,2008.0,20.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+97536,price_conflict,review,wine's prices range 20-45 USD,25188,2012.0,45.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+66796,price_conflict,review,wine's prices range 70-170 USD,25443,1985.0,170.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+69900,price_conflict,review,wine's prices range 70-170 USD,25443,1999.0,70.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+15657,price_conflict,review,wine's prices range 5-13 USD,25524,2009.0,5.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+52483,price_conflict,review,wine's prices range 5-13 USD,25524,2013.0,13.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+15700,price_conflict,review,wine's prices range 13-40 USD,25574,2013.0,13.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+48929,price_conflict,review,wine's prices range 13-40 USD,25574,2012.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+94225,price_conflict,review,wine's prices range 15-38 USD,25602,2013.0,38.0,USD,,review,,Wine Enthusiast,,,Portugal,Fernão Pires,White
+16059,price_conflict,review,wine's prices range 25-60 USD,25928,2009.0,60.0,USD,,review,,Wine Enthusiast,,,France,,Red
+111684,price_conflict,review,wine's prices range 25-60 USD,25928,2014.0,25.0,USD,,review,,Wine Enthusiast,,,France,,Red
+23553,price_conflict,review,wine's prices range 30-63 USD,26166,2013.0,30.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,Red
+35410,price_conflict,review,wine's prices range 30-63 USD,26166,2014.0,63.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,Red
+16300,price_conflict,review,wine's prices range 34-80 USD,26168,2007.0,35.0,USD,,review,,Wine Enthusiast,,,France,,Red
+34697,price_conflict,review,wine's prices range 34-80 USD,26168,2013.0,71.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74052,price_conflict,review,wine's prices range 34-80 USD,26168,2009.0,34.0,USD,,review,,Wine Enthusiast,,,France,,Red
+91614,price_conflict,review,wine's prices range 34-80 USD,26168,2010.0,80.0,USD,,review,,Wine Enthusiast,,,France,,Red
+16392,price_conflict,review,wine's prices range 25-60 USD,26255,2014.0,60.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+77143,price_conflict,review,wine's prices range 25-60 USD,26255,2012.0,25.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+16406,price_conflict,review,wine's prices range 50-100 USD,26268,2007.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+31385,price_conflict,review,wine's prices range 50-100 USD,26268,2011.0,100.0,USD,,review,,Wine Enthusiast,,,France,,Red
+16431,price_conflict,review,wine's prices range 14-35 USD,26293,2009.0,35.0,USD,,review,,Wine Enthusiast,,,United States,Malbec,Red
+95509,price_conflict,review,wine's prices range 14-35 USD,26293,2013.0,14.0,USD,,review,,Wine Enthusiast,,,United States,Malbec,Red
+47318,price_conflict,review,wine's prices range 40-130 USD,26482,1999.0,40.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+16659,price_conflict,review,wine's prices range 50-100 USD,26514,2008.0,50.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+28393,price_conflict,review,wine's prices range 50-100 USD,26514,2013.0,100.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+16730,price_conflict,review,wine's prices range 13-26 USD,26588,2009.0,13.0,USD,,review,,Wine Enthusiast,,,United States,,
+98595,price_conflict,review,wine's prices range 13-26 USD,26588,2013.0,26.0,USD,,review,,Wine Enthusiast,,,United States,,
+28865,price_conflict,review,wine's prices range 24-72 USD,26620,2011.0,24.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+90105,price_conflict,review,wine's prices range 40-80 USD,26843,2010.0,80.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+116882,price_conflict,review,wine's prices range 40-80 USD,26843,2004.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+17074,price_conflict,review,wine's prices range 40-90 USD,26925,2003.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+113782,price_conflict,review,wine's prices range 40-90 USD,26925,2001.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+68406,price_conflict,review,wine's prices range 50-150 USD,27065,2014.0,150.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+101542,price_conflict,review,wine's prices range 50-150 USD,27065,1997.0,50.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+28494,price_conflict,review,wine's prices range 135-300 USD,27109,2013.0,300.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+17476,price_conflict,review,wine's prices range 25-50 USD,27334,1997.0,25.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+60546,price_conflict,review,wine's prices range 25-50 USD,27334,2014.0,50.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+17489,price_conflict,review,wine's prices range 25-50 USD,27347,2011.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+17491,price_conflict,review,wine's prices range 26-56 USD,27351,2009.0,26.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+119690,price_conflict,review,wine's prices range 10-22 USD,27413,2000.0,10.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+17780,price_conflict,review,wine's prices range 14-45 USD,27637,2011.0,45.0,USD,,review,,Wine Enthusiast,,,United States,Tannat,Red
+122906,price_conflict,review,wine's prices range 14-45 USD,27637,2010.0,14.0,USD,,review,,Wine Enthusiast,,,United States,Tannat,Red
+78148,price_conflict,review,wine's prices range 51-120 USD,27687,2009.0,120.0,USD,,review,,Wine Enthusiast,,,France,,Red
+17897,price_conflict,review,wine's prices range 25-101 USD,27743,1999.0,25.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+24625,price_conflict,review,wine's prices range 25-101 USD,27743,1976.0,101.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+83689,price_conflict,review,wine's prices range 25-101 USD,27743,1994.0,26.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+22509,price_conflict,review,wine's prices range 25-70 USD,27755,1998.0,25.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+47291,price_conflict,review,wine's prices range 40-90 USD,27999,2003.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+18258,price_conflict,review,wine's prices range 25-50 USD,28093,2007.0,25.0,USD,,review,,Wine Enthusiast,,,United States,Riesling,White
+112076,price_conflict,review,wine's prices range 25-50 USD,28093,2011.0,50.0,USD,,review,,Wine Enthusiast,,,United States,Riesling,White
+18376,price_conflict,review,wine's prices range 18-45 USD,28212,2014.0,45.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+18406,price_conflict,review,wine's prices range 65-130 USD,28240,2010.0,65.0,USD,,review,,Wine Enthusiast,,,Italy,Corvina,Red
+75176,price_conflict,review,wine's prices range 65-130 USD,28240,2001.0,130.0,USD,,review,,Wine Enthusiast,,,Italy,Corvina,Red
+18455,price_conflict,review,wine's prices range 12-24 USD,28287,2011.0,24.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+39977,price_conflict,review,wine's prices range 12-24 USD,28287,2009.0,12.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+18563,price_conflict,review,wine's prices range 40-80 USD,28388,2013.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74051,price_conflict,review,wine's prices range 40-80 USD,28388,2009.0,80.0,USD,,review,,Wine Enthusiast,,,France,,Red
+18564,price_conflict,review,wine's prices range 11-28 USD,28389,2012.0,28.0,USD,,review,,Wine Enthusiast,,,France,,Red
+57343,price_conflict,review,wine's prices range 11-28 USD,28389,2010.0,11.0,USD,,review,,Wine Enthusiast,,,France,,Red
+18692,price_conflict,review,wine's prices range 11-26 USD,28520,2013.0,11.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+117740,price_conflict,review,wine's prices range 11-26 USD,28520,2011.0,26.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+47474,price_conflict,review,wine's prices range 22-45 USD,28571,2000.0,22.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+91351,price_conflict,review,wine's prices range 22-45 USD,28571,1998.0,22.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+106691,price_conflict,review,wine's prices range 120-360 USD,28829,2011.0,120.0,USD,,review,,Wine Enthusiast,,,France,,Red
+117890,price_conflict,review,wine's prices range 120-360 USD,28829,2009.0,360.0,USD,,review,,Wine Enthusiast,,,France,,Red
+73672,price_conflict,review,wine's prices range 45-132 USD,28832,2007.0,45.0,USD,,review,,Wine Enthusiast,,,France,,White
+19024,price_conflict,review,wine's prices range 160-375 USD,28841,2010.0,375.0,USD,,review,,Wine Enthusiast,,,France,,Red
+19028,price_conflict,review,wine's prices range 100-200 USD,28844,2010.0,200.0,USD,,review,,Wine Enthusiast,,,France,,Red
+61679,price_conflict,review,wine's prices range 100-200 USD,28844,2008.0,100.0,USD,,review,,Wine Enthusiast,,,France,,Red
+105334,price_conflict,review,wine's prices range 13-40 USD,28949,1998.0,13.0,USD,,review,,Wine Enthusiast,,,United States,Gewürztraminer,White
+19240,price_conflict,review,wine's prices range 25-55 USD,29052,2012.0,55.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+52051,price_conflict,review,wine's prices range 25-55 USD,29052,2004.0,25.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+19291,price_conflict,review,wine's prices range 285-639 USD,29097,2007.0,285.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+92437,price_conflict,review,wine's prices range 285-639 USD,29097,2012.0,639.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+91233,price_conflict,review,wine's prices range 50-1100 USD,29103,2013.0,1100.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+82937,price_conflict,review,wine's prices range 17-45 USD,29172,2014.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+19390,price_conflict,review,wine's prices range 12-25 USD,29199,2010.0,25.0,USD,,review,,Wine Enthusiast,,,France,,Red
+40935,price_conflict,review,wine's prices range 12-25 USD,29199,2012.0,12.0,USD,,review,,Wine Enthusiast,,,France,,Red
+19546,price_conflict,review,wine's prices range 10-22 USD,29344,2011.0,22.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+40608,price_conflict,review,wine's prices range 10-22 USD,29344,2010.0,10.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+121030,price_conflict,review,wine's prices range 35-80 USD,29491,2007.0,35.0,USD,,review,,Wine Enthusiast,,,South Africa,,Red
+35411,price_conflict,review,wine's prices range 17-45 USD,29655,2014.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+98364,price_conflict,review,wine's prices range 17-45 USD,29655,2013.0,17.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74950,price_conflict,review,wine's prices range 36-75 USD,29839,2012.0,75.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+24677,price_conflict,review,wine's prices range 19-39 USD,29942,2011.0,19.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+20181,price_conflict,review,wine's prices range 14-29 USD,29950,2004.0,14.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+101254,price_conflict,review,wine's prices range 14-29 USD,29950,2008.0,29.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+33210,price_conflict,review,wine's prices range 17-35 USD,30282,2014.0,35.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+30658,price_conflict,review,wine's prices range 6-15 USD,30292,1998.0,6.0,USD,,review,,Wine Enthusiast,,,United States,Chenin Blanc,White
+20545,price_conflict,review,wine's prices range 15-35 USD,30303,2012.0,15.0,USD,,review,,Wine Enthusiast,,,France,,Red
+26083,price_conflict,review,wine's prices range 15-35 USD,30303,2015.0,35.0,USD,,review,,Wine Enthusiast,,,France,,Red
+91363,price_conflict,review,wine's prices range 30-95 USD,30590,1998.0,30.0,USD,,review,,Wine Enthusiast,,,Chile,,Red
+78325,price_conflict,review,wine's prices range 18-39 USD,30680,2014.0,18.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+108882,price_conflict,review,wine's prices range 18-39 USD,30680,2011.0,39.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+32440,price_conflict,review,wine's prices range 28-65 USD,30744,2012.0,28.0,USD,,review,,Wine Enthusiast,,,Austria,Riesling,White
+45499,price_conflict,review,wine's prices range 16-40 USD,30865,2012.0,16.0,USD,,review,,Wine Enthusiast,,,France,,Red
+57841,price_conflict,review,wine's prices range 16-40 USD,30865,2014.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+39104,price_conflict,review,wine's prices range 75-150 USD,30878,2005.0,150.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+65114,price_conflict,review,wine's prices range 65-150 USD,31009,2010.0,150.0,USD,,review,,Wine Enthusiast,,,France,,Red
+119379,price_conflict,review,wine's prices range 65-150 USD,31009,2007.0,65.0,USD,,review,,Wine Enthusiast,,,France,,Red
+80753,price_conflict,review,wine's prices range 50-200 USD,31011,2011.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+117893,price_conflict,review,wine's prices range 50-200 USD,31011,2009.0,200.0,USD,,review,,Wine Enthusiast,,,France,,Red
+21283,price_conflict,review,wine's prices range 75-165 USD,31022,2013.0,165.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+26284,price_conflict,review,wine's prices range 75-165 USD,31022,2006.0,75.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+63857,price_conflict,review,wine's prices range 22-55 USD,31037,2006.0,22.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+25135,price_conflict,review,wine's prices range 26-75 USD,31161,2007.0,26.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+21461,price_conflict,review,wine's prices range 30-75 USD,31178,2016.0,30.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+76655,price_conflict,review,wine's prices range 30-75 USD,31178,2005.0,75.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+21509,price_conflict,review,wine's prices range 25-59 USD,31227,2010.0,59.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+21555,price_conflict,review,wine's prices range 99-199 USD,31268,2008.0,99.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+92177,price_conflict,review,wine's prices range 99-199 USD,31268,2006.0,199.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+21689,price_conflict,review,wine's prices range 50-150 USD,31385,2011.0,50.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+81646,price_conflict,review,wine's prices range 50-150 USD,31385,2009.0,150.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+21912,price_conflict,review,wine's prices range 40-80 USD,31591,2011.0,80.0,USD,,review,,Wine Enthusiast,,,France,,White
+51839,price_conflict,review,wine's prices range 23-55 USD,31594,2012.0,55.0,USD,,review,,Wine Enthusiast,,,France,,Red
+21951,price_conflict,review,wine's prices range 9-19 USD,31629,2013.0,19.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+95729,price_conflict,review,wine's prices range 9-19 USD,31629,2016.0,9.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+72666,price_conflict,review,wine's prices range 45-139 USD,31772,2010.0,139.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+114139,price_conflict,review,wine's prices range 19-40 USD,31820,2009.0,19.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+22252,price_conflict,review,wine's prices range 26-65 USD,31908,2015.0,26.0,USD,,review,,Wine Enthusiast,,,France,Muscat,White
+22321,price_conflict,review,wine's prices range 45-90 USD,31977,2007.0,45.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+47719,price_conflict,review,wine's prices range 45-90 USD,31977,2014.0,90.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+56232,price_conflict,review,wine's prices range 45-110 USD,32134,2004.0,45.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+22886,price_conflict,review,wine's prices range 20-40 USD,32500,2015.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+113867,price_conflict,review,wine's prices range 20-40 USD,32500,2012.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+22903,price_conflict,review,wine's prices range 14-45 USD,32514,2015.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+92159,price_conflict,review,wine's prices range 23-50 USD,32636,2013.0,50.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+47330,price_conflict,review,wine's prices range 60-140 USD,33020,2000.0,60.0,USD,,review,,Wine Enthusiast,,,France,Viognier,White
+23638,price_conflict,review,wine's prices range 40-100 USD,33221,2010.0,100.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+114845,price_conflict,review,wine's prices range 40-100 USD,33221,2012.0,40.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+23925,price_conflict,review,wine's prices range 15-30 USD,33493,2008.0,15.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+19858,price_conflict,review,wine's prices range 50-125 USD,33650,2009.0,50.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+31026,price_conflict,review,wine's prices range 50-125 USD,33650,2012.0,125.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+64064,price_conflict,review,wine's prices range 28-125 USD,33678,2013.0,125.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+93052,price_conflict,review,wine's prices range 28-125 USD,33678,2015.0,28.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+86303,price_conflict,review,wine's prices range 15-35 USD,34089,2010.0,35.0,USD,,review,,Wine Enthusiast,,,United States,Zinfandel,Red
+97062,price_conflict,review,wine's prices range 15-35 USD,34089,1998.0,15.0,USD,,review,,Wine Enthusiast,,,United States,Zinfandel,Red
+24870,price_conflict,review,wine's prices range 10-25 USD,34386,2014.0,10.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+25034,price_conflict,review,wine's prices range 30-62 USD,34540,2008.0,62.0,USD,,review,,Wine Enthusiast,,,Italy,Primitivo,Red
+75720,price_conflict,review,wine's prices range 30-62 USD,34540,2003.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,Primitivo,Red
+68853,price_conflict,review,wine's prices range 9-27 USD,35433,2001.0,9.0,USD,,review,,Wine Enthusiast,,,France,Riesling,White
+69994,price_conflict,review,wine's prices range 9-27 USD,35433,2014.0,27.0,USD,,review,,Wine Enthusiast,,,France,Riesling,White
+26086,price_conflict,review,wine's prices range 18-52 USD,35507,2014.0,52.0,USD,,review,,Wine Enthusiast,,,Chile,,Red
+50020,price_conflict,review,wine's prices range 18-52 USD,35507,2006.0,18.0,USD,,review,,Wine Enthusiast,,,Chile,,Red
+121246,price_conflict,review,wine's prices range 20-50 USD,35647,2010.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+77217,price_conflict,review,wine's prices range 17-50 USD,35761,2012.0,50.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+26405,price_conflict,review,wine's prices range 9-26 USD,35786,2014.0,9.0,USD,,review,,Wine Enthusiast,,,France,,Red
+122339,price_conflict,review,wine's prices range 9-26 USD,35786,2015.0,26.0,USD,,review,,Wine Enthusiast,,,France,,Red
+26409,price_conflict,review,wine's prices range 13-30 USD,35790,2014.0,30.0,USD,,review,,Wine Enthusiast,,,France,,Red
+61052,price_conflict,review,wine's prices range 85-175 USD,35884,1997.0,85.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+102825,price_conflict,review,wine's prices range 85-175 USD,35884,2011.0,175.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+43683,price_conflict,review,wine's prices range 20-45 USD,35946,2014.0,45.0,USD,,review,,Wine Enthusiast,,,France,Merlot,Red
+26992,price_conflict,review,wine's prices range 24-65 USD,36315,2006.0,24.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+66868,price_conflict,review,wine's prices range 24-65 USD,36315,2013.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+27234,price_conflict,review,wine's prices range 8-18 USD,36514,2013.0,18.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,White
+55443,price_conflict,review,wine's prices range 8-18 USD,36514,2016.0,8.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,White
+27348,price_conflict,review,wine's prices range 20-50 USD,36614,2014.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+85957,price_conflict,review,wine's prices range 20-50 USD,36614,2012.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+87577,price_conflict,review,wine's prices range 20-50 USD,36614,2013.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+98881,price_conflict,review,wine's prices range 20-50 USD,36614,2015.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+54458,price_conflict,review,wine's prices range 50-112 USD,36647,2013.0,112.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+27398,price_conflict,review,wine's prices range 25-55 USD,36656,2013.0,25.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+74881,price_conflict,review,wine's prices range 50-140 USD,36855,1997.0,50.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+37180,price_conflict,review,wine's prices range 45-90 USD,36859,2006.0,90.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+58510,price_conflict,review,wine's prices range 45-90 USD,36859,2005.0,45.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+27665,price_conflict,review,wine's prices range 202-1000 USD,36890,2014.0,202.0,USD,,review,,Wine Enthusiast,,,France,,White
+74468,price_conflict,review,wine's prices range 202-1000 USD,36890,2009.0,1000.0,USD,,review,,Wine Enthusiast,,,France,,White
+109295,price_conflict,review,wine's prices range 450-1500 USD,36891,2010.0,1500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+109298,price_conflict,review,wine's prices range 140-360 USD,36893,2010.0,359.0,USD,,review,,Wine Enthusiast,,,France,,Red
+117886,price_conflict,review,wine's prices range 140-360 USD,36893,2009.0,360.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27679,price_conflict,review,wine's prices range 475-1500 USD,36898,2014.0,475.0,USD,,review,,Wine Enthusiast,,,France,,Red
+109297,price_conflict,review,wine's prices range 475-1500 USD,36898,2010.0,1500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27809,price_conflict,review,wine's prices range 17-45 USD,37012,2016.0,17.0,USD,,review,,Wine Enthusiast,,,France,,White
+41449,price_conflict,review,wine's prices range 17-45 USD,37012,2012.0,45.0,USD,,review,,Wine Enthusiast,,,France,,White
+48672,price_conflict,review,wine's prices range 17-45 USD,37012,2014.0,45.0,USD,,review,,Wine Enthusiast,,,France,,White
+104983,price_conflict,review,wine's prices range 17-45 USD,37012,2015.0,22.0,USD,,review,,Wine Enthusiast,,,France,,White
+27995,price_conflict,review,wine's prices range 45-100 USD,37194,2008.0,45.0,USD,,review,,Wine Enthusiast,,,Spain,Syrah,Red
+54215,price_conflict,review,wine's prices range 45-100 USD,37194,2013.0,100.0,USD,,review,,Wine Enthusiast,,,Spain,Syrah,Red
+57384,price_conflict,review,wine's prices range 11-25 USD,37221,2015.0,25.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+88239,price_conflict,review,wine's prices range 11-25 USD,37221,2011.0,11.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+102382,price_conflict,review,wine's prices range 24-61 USD,37269,2009.0,61.0,USD,,review,,Wine Enthusiast,,,France,,Red
+28752,price_conflict,review,wine's prices range 9-19 USD,37882,2014.0,19.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+29132,price_conflict,review,wine's prices range 25-55 USD,38219,2013.0,55.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+55092,price_conflict,review,wine's prices range 25-55 USD,38219,2009.0,25.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+29370,price_conflict,review,wine's prices range 25-60 USD,38442,2010.0,25.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+81839,price_conflict,review,wine's prices range 25-60 USD,38442,2013.0,60.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+85958,price_conflict,review,wine's prices range 24-55 USD,38843,2013.0,55.0,USD,,review,,Wine Enthusiast,,,France,,Red
+30082,price_conflict,review,wine's prices range 20-45 USD,39059,2009.0,20.0,USD,,review,,Wine Enthusiast,,,Italy,Picolit,White
+36788,price_conflict,review,wine's prices range 20-45 USD,39059,2011.0,45.0,USD,,review,,Wine Enthusiast,,,Italy,Picolit,White
+30252,price_conflict,review,wine's prices range 17-40 USD,39206,2014.0,40.0,USD,,review,,Wine Enthusiast,,,United States,Sauvignon Blanc,White
+42112,price_conflict,review,wine's prices range 17-40 USD,39206,2006.0,17.0,USD,,review,,Wine Enthusiast,,,United States,Sauvignon Blanc,White
+30345,price_conflict,review,wine's prices range 200-617 USD,39285,1988.0,200.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+46137,price_conflict,review,wine's prices range 200-617 USD,39285,2004.0,520.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+79500,price_conflict,review,wine's prices range 200-617 USD,39285,1985.0,216.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+91445,price_conflict,review,wine's prices range 200-617 USD,39285,2006.0,617.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+30453,price_conflict,review,wine's prices range 20-55 USD,39380,2012.0,55.0,USD,,review,,Wine Enthusiast,,,France,Merlot,Red
+88812,price_conflict,review,wine's prices range 20-55 USD,39380,2014.0,20.0,USD,,review,,Wine Enthusiast,,,France,Merlot,Red
+32270,price_conflict,review,wine's prices range 40-90 USD,39400,2003.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Nero d'Avola,Red
+63891,price_conflict,review,wine's prices range 20-55 USD,39522,2007.0,20.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+30654,price_conflict,review,wine's prices range 100-450 USD,39555,1998.0,100.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+64810,price_conflict,review,wine's prices range 18-40 USD,39584,2014.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+30772,price_conflict,review,wine's prices range 21-50 USD,39660,2014.0,50.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+46774,price_conflict,review,wine's prices range 21-50 USD,39660,2012.0,21.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+30958,price_conflict,review,wine's prices range 10-20 USD,39807,2006.0,10.0,USD,,review,,Wine Enthusiast,,,United States,Sauvignon Blanc,White
+42085,price_conflict,review,wine's prices range 10-20 USD,39807,2010.0,20.0,USD,,review,,Wine Enthusiast,,,United States,Sauvignon Blanc,White
+31101,price_conflict,review,wine's prices range 44-100 USD,39938,2001.0,44.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+105442,price_conflict,review,wine's prices range 44-100 USD,39938,1984.0,100.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+104158,price_conflict,review,wine's prices range 9-20 USD,40238,1998.0,9.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+74477,price_conflict,review,wine's prices range 40-85 USD,40572,2009.0,85.0,USD,,review,,Wine Enthusiast,,,France,,Red
+122567,price_conflict,review,wine's prices range 40-85 USD,40572,2007.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74486,price_conflict,review,wine's prices range 45-100 USD,40908,2009.0,100.0,USD,,review,,Wine Enthusiast,,,France,,Red
+122568,price_conflict,review,wine's prices range 45-100 USD,40908,2007.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+35621,price_conflict,review,wine's prices range 42-90 USD,40942,2000.0,42.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+103059,price_conflict,review,wine's prices range 42-90 USD,40942,2014.0,90.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+32221,price_conflict,review,wine's prices range 25-50 USD,40944,2011.0,25.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+55599,price_conflict,review,wine's prices range 25-50 USD,40944,2012.0,50.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+88112,price_conflict,review,wine's prices range 14-40 USD,40960,2015.0,40.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,White
+32919,price_conflict,review,wine's prices range 19-39 USD,41563,2007.0,39.0,USD,,review,,Wine Enthusiast,,,United States,Sangiovese,Red
+82364,price_conflict,review,wine's prices range 19-39 USD,41563,2000.0,19.0,USD,,review,,Wine Enthusiast,,,United States,Sangiovese,Red
+121997,price_conflict,review,wine's prices range 22-45 USD,41910,2000.0,22.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,White
+33547,price_conflict,review,wine's prices range 39-90 USD,42109,2015.0,39.0,USD,,review,,Wine Enthusiast,,,France,Riesling,White
+102790,price_conflict,review,wine's prices range 39-90 USD,42109,2014.0,90.0,USD,,review,,Wine Enthusiast,,,France,Riesling,White
+33997,price_conflict,review,wine's prices range 18-36 USD,42488,2011.0,18.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+34990,price_conflict,review,wine's prices range 18-36 USD,42488,2009.0,36.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+42606,price_conflict,review,wine's prices range 10-20 USD,42680,2014.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+34392,price_conflict,review,wine's prices range 20-70 USD,42805,2012.0,70.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+52009,price_conflict,review,wine's prices range 20-70 USD,42805,2014.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+107318,price_conflict,review,wine's prices range 20-70 USD,42805,2013.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+41923,price_conflict,review,wine's prices range 40-85 USD,42829,2007.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+110316,price_conflict,review,wine's prices range 40-85 USD,42829,2006.0,85.0,USD,,review,,Wine Enthusiast,,,France,,Red
+34696,price_conflict,review,wine's prices range 40-83 USD,43063,2013.0,83.0,USD,,review,,Wine Enthusiast,,,France,,Red
+94637,price_conflict,review,wine's prices range 40-83 USD,43063,2007.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+46293,price_conflict,review,wine's prices range 30-85 USD,43126,2014.0,85.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,Red
+53505,price_conflict,review,wine's prices range 30-85 USD,43126,2005.0,30.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,Red
+34795,price_conflict,review,wine's prices range 10-25 USD,43144,2010.0,10.0,USD,,review,,Wine Enthusiast,,,France,,Red
+81284,price_conflict,review,wine's prices range 37-80 USD,43416,2000.0,37.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+104469,price_conflict,review,wine's prices range 37-80 USD,43416,2012.0,80.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+35205,price_conflict,review,wine's prices range 15-35 USD,43497,2011.0,35.0,USD,,review,,Wine Enthusiast,,,South Africa,,White
+108182,price_conflict,review,wine's prices range 15-35 USD,43497,2013.0,15.0,USD,,review,,Wine Enthusiast,,,South Africa,,White
+35412,price_conflict,review,wine's prices range 12-25 USD,43663,2014.0,12.0,USD,,review,,Wine Enthusiast,,,France,,Red
+80706,price_conflict,review,wine's prices range 34-70 USD,43677,2011.0,70.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+35574,price_conflict,review,wine's prices range 20-40 USD,43814,2008.0,20.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+62866,price_conflict,review,wine's prices range 20-40 USD,43814,2010.0,40.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+36102,price_conflict,review,wine's prices range 65-130 USD,44271,2006.0,65.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+53186,price_conflict,review,wine's prices range 65-130 USD,44271,2010.0,130.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+71199,price_conflict,review,wine's prices range 25-60 USD,44280,2011.0,25.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+36153,price_conflict,review,wine's prices range 9-25 USD,44313,2011.0,9.0,USD,,review,,Wine Enthusiast,,,Portugal,Moscatel,
+36223,price_conflict,review,wine's prices range 59-120 USD,44370,2006.0,59.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+91553,price_conflict,review,wine's prices range 59-120 USD,44370,2010.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+38207,price_conflict,review,wine's prices range 28-65 USD,44413,2015.0,65.0,USD,,review,,Wine Enthusiast,,,Austria,Riesling,White
+36396,price_conflict,review,wine's prices range 30-60 USD,44507,2010.0,60.0,USD,,review,,Wine Enthusiast,,,United States,Meritage,
+104482,price_conflict,review,wine's prices range 30-60 USD,44507,2012.0,30.0,USD,,review,,Wine Enthusiast,,,United States,Meritage,
+36556,price_conflict,review,wine's prices range 15-30 USD,44638,2010.0,15.0,USD,,review,,Wine Enthusiast,,,South Africa,Sauvignon Blanc,White
+94576,price_conflict,review,wine's prices range 15-30 USD,44638,2007.0,30.0,USD,,review,,Wine Enthusiast,,,South Africa,Sauvignon Blanc,White
+36793,price_conflict,review,wine's prices range 65-750 USD,44841,2011.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+59779,price_conflict,review,wine's prices range 65-750 USD,44841,2013.0,750.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+88668,price_conflict,review,wine's prices range 65-750 USD,44841,2012.0,69.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+61818,price_conflict,review,wine's prices range 30-70 USD,44851,2008.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+48533,price_conflict,review,wine's prices range 25-53 USD,44936,2005.0,53.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+36934,price_conflict,review,wine's prices range 32-70 USD,44956,2004.0,32.0,USD,,review,,Wine Enthusiast,,,Italy,Aglianico,Red
+68383,price_conflict,review,wine's prices range 32-70 USD,44956,2011.0,70.0,USD,,review,,Wine Enthusiast,,,Italy,Aglianico,Red
+37149,price_conflict,review,wine's prices range 15-35 USD,45135,2010.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,,White
+109412,price_conflict,review,wine's prices range 15-35 USD,45135,2011.0,15.0,USD,,review,,Wine Enthusiast,,,Italy,,White
+43656,price_conflict,review,wine's prices range 20-45 USD,45164,2010.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+43285,price_conflict,review,wine's prices range 18-40 USD,45167,2011.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Garganega,White
+37729,price_conflict,review,wine's prices range 19-39 USD,45605,2013.0,19.0,USD,,review,,Wine Enthusiast,,,Italy,Turbiana,
+99117,price_conflict,review,wine's prices range 19-39 USD,45605,2011.0,39.0,USD,,review,,Wine Enthusiast,,,Italy,Turbiana,
+55201,price_conflict,review,wine's prices range 120-290 USD,45652,2006.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+37950,price_conflict,review,wine's prices range 55-158 USD,45811,2007.0,158.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+42737,price_conflict,review,wine's prices range 55-158 USD,45811,2010.0,55.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+61299,price_conflict,review,wine's prices range 14-30 USD,45827,2013.0,14.0,USD,,review,,Wine Enthusiast,,,Spain,Tinta de Toro,Red
+83829,price_conflict,review,wine's prices range 14-30 USD,45827,2011.0,30.0,USD,,review,,Wine Enthusiast,,,Spain,Tinta de Toro,Red
+38234,price_conflict,review,wine's prices range 138-286 USD,46039,2014.0,286.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+57019,price_conflict,review,wine's prices range 138-286 USD,46039,2005.0,138.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+60341,price_conflict,review,wine's prices range 400-900 USD,46045,2001.0,400.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+90745,price_conflict,review,wine's prices range 400-900 USD,46045,2006.0,900.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+38322,price_conflict,review,wine's prices range 15-30 USD,46115,2009.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+81013,price_conflict,review,wine's prices range 15-30 USD,46115,2014.0,15.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+38400,price_conflict,review,wine's prices range 35-80 USD,46184,2005.0,80.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+50268,price_conflict,review,wine's prices range 35-80 USD,46184,2009.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+38640,price_conflict,review,wine's prices range 12-29 USD,46393,2011.0,29.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+65078,price_conflict,review,wine's prices range 25-50 USD,46483,2010.0,25.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+89866,price_conflict,review,wine's prices range 25-50 USD,46483,2012.0,50.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+87629,price_conflict,review,wine's prices range 45-110 USD,46539,2010.0,110.0,USD,,review,,Wine Enthusiast,,,France,,White
+113303,price_conflict,review,wine's prices range 45-110 USD,46539,2014.0,45.0,USD,,review,,Wine Enthusiast,,,France,,White
+58219,price_conflict,review,wine's prices range 9-18 USD,46564,2011.0,18.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+119586,price_conflict,review,wine's prices range 34-90 USD,46675,2014.0,90.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+39010,price_conflict,review,wine's prices range 13-40 USD,46709,2012.0,13.0,USD,,review,,Wine Enthusiast,,,Portugal,Alicante Bouschet,Red
+39109,price_conflict,review,wine's prices range 75-150 USD,46790,2005.0,150.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+39170,price_conflict,review,wine's prices range 40-80 USD,46839,2008.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+40215,price_conflict,review,wine's prices range 40-80 USD,46839,2010.0,80.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+46235,price_conflict,review,wine's prices range 35-80 USD,47177,2012.0,80.0,USD,,review,,Wine Enthusiast,,,France,,Red
+70295,price_conflict,review,wine's prices range 35-80 USD,47177,2000.0,35.0,USD,,review,,Wine Enthusiast,,,France,,Red
+39641,price_conflict,review,wine's prices range 8-19 USD,47239,2011.0,19.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+86415,price_conflict,review,wine's prices range 8-19 USD,47239,2009.0,8.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+110436,price_conflict,review,wine's prices range 22-57 USD,47460,2009.0,22.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+39927,price_conflict,review,wine's prices range 16-38 USD,47468,2012.0,16.0,USD,,review,,Wine Enthusiast,,,Italy,Verdicchio,White
+62736,price_conflict,review,wine's prices range 16-38 USD,47468,2014.0,38.0,USD,,review,,Wine Enthusiast,,,Italy,Verdicchio,White
+39947,price_conflict,review,wine's prices range 50-149 USD,47485,2011.0,149.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+69572,price_conflict,review,wine's prices range 50-149 USD,47485,2010.0,50.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+40292,price_conflict,review,wine's prices range 21-50 USD,47770,2013.0,50.0,USD,,review,,Wine Enthusiast,,,Austria,Pinot Noir,Red
+68815,price_conflict,review,wine's prices range 21-50 USD,47770,2012.0,21.0,USD,,review,,Wine Enthusiast,,,Austria,Pinot Noir,Red
+40384,price_conflict,review,wine's prices range 13-30 USD,47844,2007.0,13.0,USD,,review,,Wine Enthusiast,,,France,,Red
+123331,price_conflict,review,wine's prices range 13-30 USD,47844,2009.0,30.0,USD,,review,,Wine Enthusiast,,,France,,Red
+40588,price_conflict,review,wine's prices range 15-40 USD,47999,2010.0,15.0,USD,,review,,Wine Enthusiast,,,France,,Red
+42603,price_conflict,review,wine's prices range 15-40 USD,47999,2014.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+40816,price_conflict,review,wine's prices range 65-200 USD,48186,2012.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Tannat,Red
+71087,price_conflict,review,wine's prices range 65-200 USD,48186,2011.0,200.0,USD,,review,,Wine Enthusiast,,,United States,Tannat,Red
+40848,price_conflict,review,wine's prices range 37-75 USD,48212,2009.0,75.0,USD,,review,,Wine Enthusiast,,,Chile,,Red
+63478,price_conflict,review,wine's prices range 37-75 USD,48212,2005.0,37.0,USD,,review,,Wine Enthusiast,,,Chile,,Red
+82689,price_conflict,review,wine's prices range 12-30 USD,48350,2016.0,30.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+67606,price_conflict,review,wine's prices range 15-40 USD,48490,2014.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+41414,price_conflict,review,wine's prices range 33-100 USD,48676,2010.0,100.0,USD,,review,,Wine Enthusiast,,,France,Petit Verdot,Red
+83302,price_conflict,review,wine's prices range 33-100 USD,48676,2014.0,33.0,USD,,review,,Wine Enthusiast,,,France,Petit Verdot,Red
+41593,price_conflict,review,wine's prices range 26-56 USD,48826,2008.0,26.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,White
+92885,price_conflict,review,wine's prices range 26-56 USD,48826,2014.0,56.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,White
+41609,price_conflict,review,wine's prices range 39-80 USD,48841,2008.0,39.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+41650,price_conflict,review,wine's prices range 70-140 USD,48883,2006.0,140.0,USD,,review,,Wine Enthusiast,,,France,,White
+68382,price_conflict,review,wine's prices range 70-140 USD,48883,2008.0,70.0,USD,,review,,Wine Enthusiast,,,France,,White
+41664,price_conflict,review,wine's prices range 100-200 USD,48895,2007.0,200.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+41667,price_conflict,review,wine's prices range 100-200 USD,48895,2008.0,100.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+42052,price_conflict,review,wine's prices range 11-35 USD,49201,2010.0,35.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+93553,price_conflict,review,wine's prices range 11-35 USD,49201,2011.0,11.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+42056,price_conflict,review,wine's prices range 10-21 USD,49205,2012.0,21.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+42277,price_conflict,review,wine's prices range 120-240 USD,49373,2012.0,240.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+119779,price_conflict,review,wine's prices range 120-240 USD,49373,2004.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+47655,price_conflict,review,wine's prices range 15-35 USD,49561,2011.0,35.0,USD,,review,,Wine Enthusiast,,,France,,Red
+78147,price_conflict,review,wine's prices range 54-116 USD,49665,2009.0,116.0,USD,,review,,Wine Enthusiast,,,France,,Red
+81036,price_conflict,review,wine's prices range 54-116 USD,49665,2013.0,54.0,USD,,review,,Wine Enthusiast,,,France,,Red
+78155,price_conflict,review,wine's prices range 130-375 USD,49666,2009.0,375.0,USD,,review,,Wine Enthusiast,,,France,,Red
+68867,price_conflict,review,wine's prices range 10-24 USD,50071,2001.0,10.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+106187,price_conflict,review,wine's prices range 10-24 USD,50071,2012.0,24.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+43336,price_conflict,review,wine's prices range 40-90 USD,50221,2010.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Corvina,Red
+120363,price_conflict,review,wine's prices range 40-90 USD,50221,2012.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Corvina,Red
+47183,price_conflict,review,wine's prices range 16-33 USD,50389,2010.0,33.0,USD,,review,,Wine Enthusiast,,,France,,Red
+53282,price_conflict,review,wine's prices range 35-86 USD,50668,2006.0,86.0,USD,,review,,Wine Enthusiast,,,Italy,Prugnolo Gentile,Red
+43931,price_conflict,review,wine's prices range 12-24 USD,50707,2006.0,24.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+62434,price_conflict,review,wine's prices range 12-24 USD,50707,2008.0,12.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+43962,price_conflict,review,wine's prices range 7-14 USD,50735,1998.0,7.0,USD,,review,,Wine Enthusiast,,,France,,Red
+109439,price_conflict,review,wine's prices range 7-14 USD,50735,2015.0,14.0,USD,,review,,Wine Enthusiast,,,France,,Red
+44083,price_conflict,review,wine's prices range 47-415 USD,50816,1989.0,47.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+89222,price_conflict,review,wine's prices range 47-415 USD,50816,1952.0,415.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+63392,price_conflict,review,wine's prices range 10-25 USD,50909,2014.0,25.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+44822,price_conflict,review,wine's prices range 25-65 USD,51436,2005.0,25.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+104332,price_conflict,review,wine's prices range 25-65 USD,51436,2010.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+45784,price_conflict,review,wine's prices range 36-100 USD,52183,2010.0,100.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+61104,price_conflict,review,wine's prices range 36-100 USD,52183,2011.0,36.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+109941,price_conflict,review,wine's prices range 11-27 USD,52312,2010.0,11.0,USD,,review,,Wine Enthusiast,,,Italy,Friulano,White
+83242,price_conflict,review,wine's prices range 19-39 USD,52334,2007.0,19.0,USD,,review,,Wine Enthusiast,,,Italy,Garganega,White
+83243,price_conflict,review,wine's prices range 19-39 USD,52334,2008.0,39.0,USD,,review,,Wine Enthusiast,,,Italy,Garganega,White
+46509,price_conflict,review,wine's prices range 150-391 USD,52736,2013.0,391.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+99909,price_conflict,review,wine's prices range 150-391 USD,52736,1999.0,150.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+46610,price_conflict,review,wine's prices range 18-37 USD,52818,2006.0,18.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+112898,price_conflict,review,wine's prices range 18-37 USD,52818,2007.0,37.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+46686,price_conflict,review,wine's prices range 15-30 USD,52879,2011.0,30.0,USD,,review,,Wine Enthusiast,,,France,,Red
+120882,price_conflict,review,wine's prices range 15-30 USD,52879,2016.0,15.0,USD,,review,,Wine Enthusiast,,,France,,Red
+46694,price_conflict,review,wine's prices range 18-37 USD,52884,2011.0,37.0,USD,,review,,Wine Enthusiast,,,Spain,Syrah,Red
+77571,price_conflict,review,wine's prices range 18-37 USD,52884,2012.0,18.0,USD,,review,,Wine Enthusiast,,,Spain,Syrah,Red
+79493,price_conflict,review,wine's prices range 11-23 USD,52977,1998.0,11.0,USD,,review,,Wine Enthusiast,,,Portugal,Alvarinho,White
+46952,price_conflict,review,wine's prices range 15-40 USD,53084,2004.0,40.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+93081,price_conflict,review,wine's prices range 15-40 USD,53084,2009.0,15.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+46975,price_conflict,review,wine's prices range 15-35 USD,53099,2009.0,15.0,USD,,review,,Wine Enthusiast,,,Argentina,Malbec,Red
+47316,price_conflict,review,wine's prices range 28-108 USD,53365,1999.0,28.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+48724,price_conflict,review,wine's prices range 28-108 USD,53365,2007.0,108.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+47527,price_conflict,review,wine's prices range 20-40 USD,53513,2012.0,40.0,USD,,review,,Wine Enthusiast,,,Australia,Riesling,White
+116503,price_conflict,review,wine's prices range 20-40 USD,53513,2014.0,40.0,USD,,review,,Wine Enthusiast,,,Australia,Riesling,White
+47649,price_conflict,review,wine's prices range 60-375 USD,53612,2008.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,,White
+113261,price_conflict,review,wine's prices range 60-375 USD,53612,2006.0,375.0,USD,,review,,Wine Enthusiast,,,Italy,,White
+47712,price_conflict,review,wine's prices range 28-60 USD,53665,2013.0,60.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+94520,price_conflict,review,wine's prices range 28-60 USD,53665,2009.0,28.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+47856,price_conflict,review,wine's prices range 60-120 USD,53771,2011.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+109414,price_conflict,review,wine's prices range 60-120 USD,53771,2010.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+48089,price_conflict,review,wine's prices range 20-40 USD,53944,2013.0,20.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+122803,price_conflict,review,wine's prices range 20-40 USD,53944,2012.0,40.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+89825,price_conflict,review,wine's prices range 36-120 USD,54240,2007.0,36.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+88298,price_conflict,review,wine's prices range 28-60 USD,54368,1998.0,28.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+48873,price_conflict,review,wine's prices range 20-40 USD,54520,2012.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+62563,price_conflict,review,wine's prices range 20-40 USD,54520,2009.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+49059,price_conflict,review,wine's prices range 12-30 USD,54661,2014.0,30.0,USD,,review,,Wine Enthusiast,,,United States,Merlot,Red
+98870,price_conflict,review,wine's prices range 12-30 USD,54661,2013.0,12.0,USD,,review,,Wine Enthusiast,,,United States,Merlot,Red
+49169,price_conflict,review,wine's prices range 60-400 USD,54752,1997.0,60.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+67826,price_conflict,review,wine's prices range 15-37 USD,55064,2010.0,15.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+66398,price_conflict,review,wine's prices range 28-65 USD,55102,2012.0,28.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+49685,price_conflict,review,wine's prices range 30-60 USD,55136,2008.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+74909,price_conflict,review,wine's prices range 30-60 USD,55136,2011.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+50002,price_conflict,review,wine's prices range 10-20 USD,55383,,20.0,USD,,review,,Wine Enthusiast,,,United States,Sauvignon Blanc,White
+84489,price_conflict,review,wine's prices range 10-20 USD,55383,2014.0,10.0,USD,,review,,Wine Enthusiast,,,United States,Sauvignon Blanc,White
+50426,price_conflict,review,wine's prices range 30-65 USD,55710,2013.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Merlot,Red
+58772,price_conflict,review,wine's prices range 30-65 USD,55710,2000.0,30.0,USD,,review,,Wine Enthusiast,,,United States,Merlot,Red
+50443,price_conflict,review,wine's prices range 300-600 USD,55722,2010.0,300.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+72312,price_conflict,review,wine's prices range 300-600 USD,55722,2012.0,600.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+50487,price_conflict,review,wine's prices range 51-980 USD,55751,1935.0,980.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+121103,price_conflict,review,wine's prices range 51-980 USD,55751,2003.0,51.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+50488,price_conflict,review,wine's prices range 55-115 USD,55752,2009.0,115.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+117139,price_conflict,review,wine's prices range 55-115 USD,55752,2007.0,55.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+80070,price_conflict,review,wine's prices range 18-36 USD,55854,2010.0,18.0,USD,,review,,Wine Enthusiast,,,United States,Baco Noir,Red
+84152,price_conflict,review,wine's prices range 18-36 USD,55854,2006.0,36.0,USD,,review,,Wine Enthusiast,,,United States,Baco Noir,Red
+50703,price_conflict,review,wine's prices range 15-30 USD,55924,2013.0,15.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+64855,price_conflict,review,wine's prices range 15-30 USD,55924,2014.0,30.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+50998,price_conflict,review,wine's prices range 25-65 USD,56147,2007.0,25.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+114480,price_conflict,review,wine's prices range 25-65 USD,56147,2012.0,65.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+118834,price_conflict,review,wine's prices range 22-64 USD,56236,2011.0,64.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+51313,price_conflict,review,wine's prices range 35-80 USD,56384,2008.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Syrah,Red
+94348,price_conflict,review,wine's prices range 35-80 USD,56384,2003.0,80.0,USD,,review,,Wine Enthusiast,,,Italy,Syrah,Red
+51355,price_conflict,review,wine's prices range 14-30 USD,56417,2011.0,14.0,USD,,review,,Wine Enthusiast,,,Italy,Vernaccia,White
+52200,price_conflict,review,wine's prices range 22-44 USD,57055,1999.0,22.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+78481,price_conflict,review,wine's prices range 22-44 USD,57055,2012.0,44.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+52343,price_conflict,review,wine's prices range 16-46 USD,57175,2007.0,46.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+87596,price_conflict,review,wine's prices range 16-46 USD,57175,2005.0,16.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+52436,price_conflict,review,wine's prices range 35-75 USD,57228,2007.0,75.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+117590,price_conflict,review,wine's prices range 35-75 USD,57228,2010.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+104186,price_conflict,review,wine's prices range 17-40 USD,57232,2013.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+52550,price_conflict,review,wine's prices range 8-20 USD,57317,2012.0,8.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+59459,price_conflict,review,wine's prices range 8-20 USD,57317,2015.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+52609,price_conflict,review,wine's prices range 70-150 USD,57363,2013.0,150.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+54287,price_conflict,review,wine's prices range 70-150 USD,57363,2004.0,70.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+72709,price_conflict,review,wine's prices range 55-150 USD,57544,2007.0,55.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74463,price_conflict,review,wine's prices range 55-150 USD,57544,2009.0,150.0,USD,,review,,Wine Enthusiast,,,France,,Red
+53164,price_conflict,review,wine's prices range 52-175 USD,57797,1996.0,52.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+92178,price_conflict,review,wine's prices range 52-175 USD,57797,1974.0,175.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+54975,price_conflict,review,wine's prices range 60-200 USD,57816,2007.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+118202,price_conflict,review,wine's prices range 60-200 USD,57816,2012.0,200.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+59776,price_conflict,review,wine's prices range 90-180 USD,57850,2011.0,180.0,USD,,review,,Wine Enthusiast,,,Italy,Aglianico,Red
+61747,price_conflict,review,wine's prices range 90-180 USD,57850,2006.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Aglianico,Red
+53288,price_conflict,review,wine's prices range 17-45 USD,57879,2009.0,45.0,USD,,review,,Wine Enthusiast,,,Portugal,Tinta Roriz,Red
+83449,price_conflict,review,wine's prices range 17-45 USD,57879,2006.0,17.0,USD,,review,,Wine Enthusiast,,,Portugal,Tinta Roriz,Red
+53447,price_conflict,review,wine's prices range 19-40 USD,58009,2015.0,19.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,
+63925,price_conflict,review,wine's prices range 19-40 USD,58009,2014.0,40.0,USD,,review,,Wine Enthusiast,,,France,Sauvignon Blanc,
+53552,price_conflict,review,wine's prices range 74-770 USD,58105,1978.0,100.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+81838,price_conflict,review,wine's prices range 74-770 USD,58105,1957.0,375.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+81850,price_conflict,review,wine's prices range 74-770 USD,58105,1984.0,74.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+92158,price_conflict,review,wine's prices range 74-770 USD,58105,1941.0,770.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+53641,price_conflict,review,wine's prices range 15-41 USD,58157,2013.0,41.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+63701,price_conflict,review,wine's prices range 15-41 USD,58157,2014.0,15.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+53941,price_conflict,review,wine's prices range 20-50 USD,58393,2015.0,50.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+53964,price_conflict,review,wine's prices range 25-50 USD,58408,2015.0,50.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+105611,price_conflict,review,wine's prices range 25-50 USD,58408,2014.0,25.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+54204,price_conflict,review,wine's prices range 20-40 USD,58582,2013.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+87005,price_conflict,review,wine's prices range 20-40 USD,58582,2012.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+54209,price_conflict,review,wine's prices range 22-50 USD,58587,2014.0,50.0,USD,,review,,Wine Enthusiast,,,France,,Red
+82935,price_conflict,review,wine's prices range 22-50 USD,58587,2015.0,22.0,USD,,review,,Wine Enthusiast,,,France,,Red
+61676,price_conflict,review,wine's prices range 200-550 USD,58634,2005.0,200.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+69620,price_conflict,review,wine's prices range 200-550 USD,58634,2011.0,550.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+54266,price_conflict,review,wine's prices range 65-140 USD,58635,2010.0,140.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+66121,price_conflict,review,wine's prices range 65-140 USD,58635,2004.0,65.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+75684,price_conflict,review,wine's prices range 40-80 USD,58773,2005.0,40.0,USD,,review,,Wine Enthusiast,,,France,,White
+106833,price_conflict,review,wine's prices range 40-80 USD,58773,2010.0,80.0,USD,,review,,Wine Enthusiast,,,France,,White
+54847,price_conflict,review,wine's prices range 30-60 USD,59063,2009.0,30.0,USD,,review,,Wine Enthusiast,,,France,,Red
+108561,price_conflict,review,wine's prices range 30-60 USD,59063,2012.0,60.0,USD,,review,,Wine Enthusiast,,,France,,Red
+80214,price_conflict,review,wine's prices range 40-80 USD,59325,2011.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+78163,price_conflict,review,wine's prices range 115-250 USD,59347,2009.0,250.0,USD,,review,,Wine Enthusiast,,,France,,Red
+55365,price_conflict,review,wine's prices range 10-20 USD,59431,2010.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+106521,price_conflict,review,wine's prices range 10-20 USD,59431,2009.0,10.0,USD,,review,,Wine Enthusiast,,,France,,Red
+55688,price_conflict,review,wine's prices range 175-412 USD,59667,2011.0,175.0,USD,,review,,Wine Enthusiast,,,France,Cabernet Sauvignon,Red
+78156,price_conflict,review,wine's prices range 175-412 USD,59667,2009.0,412.0,USD,,review,,Wine Enthusiast,,,France,Cabernet Sauvignon,Red
+57025,price_conflict,review,wine's prices range 69-165 USD,59672,2004.0,165.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+56580,price_conflict,review,wine's prices range 125-375 USD,60290,2011.0,125.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+115504,price_conflict,review,wine's prices range 125-375 USD,60290,2013.0,375.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+57107,price_conflict,review,wine's prices range 8-22 USD,60681,,22.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+106807,price_conflict,review,wine's prices range 8-22 USD,60681,2012.0,8.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+58050,price_conflict,review,wine's prices range 12-25 USD,61360,2014.0,12.0,USD,,review,,Wine Enthusiast,,,Portugal,Arinto,White
+97813,price_conflict,review,wine's prices range 12-25 USD,61360,2012.0,25.0,USD,,review,,Wine Enthusiast,,,Portugal,Arinto,White
+58104,price_conflict,review,wine's prices range 36-75 USD,61396,2007.0,75.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+98280,price_conflict,review,wine's prices range 36-75 USD,61396,2011.0,36.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+90554,price_conflict,review,wine's prices range 30-60 USD,61500,2012.0,30.0,USD,,review,,Wine Enthusiast,,,Portugal,Tinta Francisca,
+120397,price_conflict,review,wine's prices range 200-500 USD,61818,1999.0,200.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+59044,price_conflict,review,wine's prices range 15-30 USD,62051,2008.0,30.0,USD,,review,,Wine Enthusiast,,,Spain,Mourvèdre,Red
+105847,price_conflict,review,wine's prices range 15-30 USD,62051,2013.0,15.0,USD,,review,,Wine Enthusiast,,,Spain,Mourvèdre,Red
+120992,price_conflict,review,wine's prices range 46-110 USD,62427,2015.0,110.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+59797,price_conflict,review,wine's prices range 65-175 USD,62613,1997.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+85603,price_conflict,review,wine's prices range 65-175 USD,62613,2007.0,175.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+60768,price_conflict,review,wine's prices range 25-65 USD,63279,2009.0,25.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+120084,price_conflict,review,wine's prices range 25-65 USD,63279,2012.0,65.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+98653,price_conflict,review,wine's prices range 90-200 USD,63294,2010.0,200.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+114754,price_conflict,review,wine's prices range 90-200 USD,63294,2005.0,90.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+89850,price_conflict,review,wine's prices range 25-55 USD,63599,2013.0,25.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+110251,price_conflict,review,wine's prices range 25-55 USD,63599,2011.0,55.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+61308,price_conflict,review,wine's prices range 10-20 USD,63655,2013.0,10.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+61514,price_conflict,review,wine's prices range 10-20 USD,63655,,20.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+61449,price_conflict,review,wine's prices range 15-30 USD,63756,2015.0,30.0,USD,,review,,Wine Enthusiast,,,France,,Red
+93540,price_conflict,review,wine's prices range 38-92 USD,65272,2011.0,92.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+84119,price_conflict,review,wine's prices range 9-20 USD,65296,2010.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+63862,price_conflict,review,wine's prices range 27-65 USD,65466,2014.0,27.0,USD,,review,,Wine Enthusiast,,,France,,Red
+64090,price_conflict,review,wine's prices range 27-65 USD,65466,2012.0,65.0,USD,,review,,Wine Enthusiast,,,France,,Red
+64072,price_conflict,review,wine's prices range 14-35 USD,65602,2014.0,35.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+64373,price_conflict,review,wine's prices range 19-45 USD,65805,2010.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+121505,price_conflict,review,wine's prices range 19-45 USD,65805,2014.0,19.0,USD,,review,,Wine Enthusiast,,,France,,Red
+71565,price_conflict,review,wine's prices range 8-18 USD,65828,2009.0,8.0,USD,,review,,Wine Enthusiast,,,France,,Red
+86751,price_conflict,review,wine's prices range 40-96 USD,66257,2014.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Nerello Mascalese,Red
+65240,price_conflict,review,wine's prices range 40-85 USD,66409,2014.0,85.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+78631,price_conflict,review,wine's prices range 40-85 USD,66409,2000.0,40.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+98724,price_conflict,review,wine's prices range 13-26 USD,66825,2007.0,26.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+98812,price_conflict,review,wine's prices range 13-26 USD,66825,2014.0,13.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+66054,price_conflict,review,wine's prices range 8-25 USD,66987,2015.0,25.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+70304,price_conflict,review,wine's prices range 8-25 USD,66987,2006.0,8.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+66095,price_conflict,review,wine's prices range 40-106 USD,67020,2007.0,106.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+102672,price_conflict,review,wine's prices range 40-106 USD,67020,2001.0,40.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+66645,price_conflict,review,wine's prices range 29-59 USD,67386,2011.0,59.0,USD,,review,,Wine Enthusiast,,,United States,Riesling,White
+74218,price_conflict,review,wine's prices range 29-59 USD,67386,2007.0,29.0,USD,,review,,Wine Enthusiast,,,United States,Riesling,White
+82849,price_conflict,review,wine's prices range 15-35 USD,67472,2012.0,35.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+67910,price_conflict,review,wine's prices range 17-35 USD,68243,2011.0,17.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+101224,price_conflict,review,wine's prices range 17-35 USD,68243,2012.0,35.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+114577,price_conflict,review,wine's prices range 7-25 USD,68461,2013.0,7.0,USD,,review,,Wine Enthusiast,,,France,,Red
+68784,price_conflict,review,wine's prices range 16-40 USD,68864,2012.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+106248,price_conflict,review,wine's prices range 16-40 USD,68864,2014.0,16.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+69207,price_conflict,review,wine's prices range 31-63 USD,69137,2014.0,31.0,USD,,review,,Wine Enthusiast,,,Italy,Garganega,White
+120797,price_conflict,review,wine's prices range 31-63 USD,69137,2007.0,63.0,USD,,review,,Wine Enthusiast,,,Italy,Garganega,White
+69281,price_conflict,review,wine's prices range 15-30 USD,69186,2011.0,30.0,USD,,review,,Wine Enthusiast,,,South Africa,Chenin Blanc,White
+101217,price_conflict,review,wine's prices range 15-30 USD,69186,2014.0,15.0,USD,,review,,Wine Enthusiast,,,South Africa,Chenin Blanc,White
+91641,price_conflict,review,wine's prices range 19-38 USD,69282,2012.0,38.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+70228,price_conflict,review,wine's prices range 15-30 USD,69808,2005.0,30.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+70596,price_conflict,review,wine's prices range 15-30 USD,69808,2006.0,15.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+70331,price_conflict,review,wine's prices range 15-35 USD,69875,2009.0,15.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+95441,price_conflict,review,wine's prices range 15-35 USD,69875,2010.0,35.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+70733,price_conflict,review,wine's prices range 31-67 USD,70148,2009.0,67.0,USD,,review,,Wine Enthusiast,,,France,Merlot,Red
+80651,price_conflict,review,wine's prices range 31-67 USD,70148,2012.0,31.0,USD,,review,,Wine Enthusiast,,,France,Merlot,Red
+93404,price_conflict,review,wine's prices range 35-70 USD,70460,2009.0,70.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+71569,price_conflict,review,wine's prices range 36-80 USD,70690,2010.0,80.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+78274,price_conflict,review,wine's prices range 36-80 USD,70690,2011.0,36.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+71631,price_conflict,review,wine's prices range 7-16 USD,70728,2013.0,7.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+90448,price_conflict,review,wine's prices range 7-16 USD,70728,2008.0,16.0,USD,,review,,Wine Enthusiast,,,Spain,Tempranillo,Red
+71920,price_conflict,review,wine's prices range 25-50 USD,70931,2007.0,25.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+115945,price_conflict,review,wine's prices range 25-50 USD,70931,2009.0,50.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+72251,price_conflict,review,wine's prices range 12-30 USD,71143,2014.0,12.0,USD,,review,,Wine Enthusiast,,,United States,Muscat Canelli,
+84483,price_conflict,review,wine's prices range 12-30 USD,71143,2016.0,30.0,USD,,review,,Wine Enthusiast,,,United States,Muscat Canelli,
+73085,price_conflict,review,wine's prices range 15-35 USD,71701,2010.0,15.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+73375,price_conflict,review,wine's prices range 20-80 USD,71890,2005.0,80.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+83858,price_conflict,review,wine's prices range 20-80 USD,71890,2006.0,20.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+116520,price_conflict,review,wine's prices range 20-80 USD,71890,2003.0,20.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+73693,price_conflict,review,wine's prices range 19-40 USD,72092,2006.0,40.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+106751,price_conflict,review,wine's prices range 19-40 USD,72092,2008.0,40.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+110560,price_conflict,review,wine's prices range 19-40 USD,72092,2005.0,19.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+110561,price_conflict,review,wine's prices range 19-40 USD,72092,2007.0,19.0,USD,,review,,Wine Enthusiast,,,France,Malbec,Red
+74999,price_conflict,review,wine's prices range 16-44 USD,72988,2012.0,44.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+75098,price_conflict,review,wine's prices range 45-90 USD,73064,2009.0,90.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+106580,price_conflict,review,wine's prices range 45-90 USD,73064,2011.0,45.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+75219,price_conflict,review,wine's prices range 32-65 USD,73148,2012.0,32.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+95799,price_conflict,review,wine's prices range 32-65 USD,73148,2014.0,65.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+76350,price_conflict,review,wine's prices range 22-50 USD,73869,2012.0,22.0,USD,,review,,Wine Enthusiast,,,South Africa,Chenin Blanc,White
+78267,price_conflict,review,wine's prices range 22-50 USD,73869,2011.0,50.0,USD,,review,,Wine Enthusiast,,,South Africa,Chenin Blanc,White
+76534,price_conflict,review,wine's prices range 30-78 USD,73985,2015.0,30.0,USD,,review,,Wine Enthusiast,,,France,Gewürztraminer,White
+108298,price_conflict,review,wine's prices range 30-78 USD,73985,2013.0,78.0,USD,,review,,Wine Enthusiast,,,France,Gewürztraminer,White
+120162,price_conflict,review,wine's prices range 19-90 USD,74403,2013.0,90.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+123135,price_conflict,review,wine's prices range 19-90 USD,74403,2014.0,19.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+77624,price_conflict,review,wine's prices range 32-64 USD,74682,2009.0,64.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+94398,price_conflict,review,wine's prices range 32-64 USD,74682,2010.0,32.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+79106,price_conflict,review,wine's prices range 23-48 USD,74764,2014.0,48.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+117671,price_conflict,review,wine's prices range 23-48 USD,74764,2012.0,23.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+119249,price_conflict,review,wine's prices range 17-35 USD,75160,2012.0,17.0,USD,,review,,Wine Enthusiast,,,Austria,Welschriesling,White
+79136,price_conflict,review,wine's prices range 18-39 USD,75654,2012.0,18.0,USD,,review,,Wine Enthusiast,,,United States,Norton,Red
+99990,price_conflict,review,wine's prices range 18-39 USD,75654,2008.0,39.0,USD,,review,,Wine Enthusiast,,,United States,Norton,Red
+79300,price_conflict,review,wine's prices range 25-60 USD,75767,2012.0,60.0,USD,,review,,Wine Enthusiast,,,Argentina,Malbec,Red
+122780,price_conflict,review,wine's prices range 25-60 USD,75767,2013.0,25.0,USD,,review,,Wine Enthusiast,,,Argentina,Malbec,Red
+79308,price_conflict,review,wine's prices range 45-112 USD,75773,2006.0,45.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+114434,price_conflict,review,wine's prices range 45-112 USD,75773,2013.0,112.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+79779,price_conflict,review,wine's prices range 34-69 USD,76069,2012.0,69.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+103177,price_conflict,review,wine's prices range 34-69 USD,76069,2015.0,34.0,USD,,review,,Wine Enthusiast,,,Germany,Riesling,White
+80376,price_conflict,review,wine's prices range 15-30 USD,76422,2010.0,15.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+98820,price_conflict,review,wine's prices range 15-30 USD,76422,2009.0,30.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+81851,price_conflict,review,wine's prices range 39-320 USD,77329,1961.0,320.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+121095,price_conflict,review,wine's prices range 39-320 USD,77329,2000.0,39.0,USD,,review,,Wine Enthusiast,,,Portugal,,
+82762,price_conflict,review,wine's prices range 45-95 USD,77925,2011.0,95.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+113873,price_conflict,review,wine's prices range 17-40 USD,78034,2010.0,40.0,USD,,review,,Wine Enthusiast,,,France,,Red
+83996,price_conflict,review,wine's prices range 50-120 USD,78708,2013.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+84419,price_conflict,review,wine's prices range 46-95 USD,78991,2004.0,46.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+104145,price_conflict,review,wine's prices range 46-95 USD,78991,2000.0,95.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+49900,price_conflict,review,wine's prices range 26-73 USD,79264,2015.0,73.0,USD,,review,,Wine Enthusiast,,,France,Marsanne,White
+84883,price_conflict,review,wine's prices range 26-73 USD,79264,2015.0,26.0,USD,,review,,Wine Enthusiast,,,France,Marsanne,White
+85261,price_conflict,review,wine's prices range 60-120 USD,79499,2010.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+111671,price_conflict,review,wine's prices range 60-120 USD,79499,2011.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+85349,price_conflict,review,wine's prices range 17-35 USD,79549,2015.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+112339,price_conflict,review,wine's prices range 17-35 USD,79549,2009.0,17.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+86256,price_conflict,review,wine's prices range 29-59 USD,80066,2007.0,29.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+92939,price_conflict,review,wine's prices range 29-59 USD,80066,2005.0,59.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+88591,price_conflict,review,wine's prices range 20-40 USD,81494,2015.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+122732,price_conflict,review,wine's prices range 20-40 USD,81494,2016.0,40.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+89432,price_conflict,review,wine's prices range 10-35 USD,82020,2012.0,35.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+105345,price_conflict,review,wine's prices range 10-35 USD,82020,1998.0,10.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+89610,price_conflict,review,wine's prices range 10-20 USD,82134,2015.0,10.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+115534,price_conflict,review,wine's prices range 10-20 USD,82134,2011.0,20.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+89913,price_conflict,review,wine's prices range 17-40 USD,82289,2015.0,40.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+108149,price_conflict,review,wine's prices range 17-40 USD,82289,2011.0,17.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+90591,price_conflict,review,wine's prices range 28-60 USD,82709,2011.0,60.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+96154,price_conflict,review,wine's prices range 28-60 USD,82709,2010.0,28.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+92579,price_conflict,review,wine's prices range 38-80 USD,83848,2004.0,38.0,USD,,review,,Wine Enthusiast,,,Spain,Tinta de Toro,Red
+120628,price_conflict,review,wine's prices range 38-80 USD,83848,2011.0,80.0,USD,,review,,Wine Enthusiast,,,Spain,Tinta de Toro,Red
+99259,price_conflict,review,wine's prices range 20-45 USD,83900,2012.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+121004,price_conflict,review,wine's prices range 20-45 USD,83900,2009.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+93129,price_conflict,review,wine's prices range 10-21 USD,84199,2014.0,10.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+102832,price_conflict,review,wine's prices range 10-21 USD,84199,2007.0,21.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+93309,price_conflict,review,wine's prices range 5-10 USD,84307,2009.0,5.0,USD,,review,,Wine Enthusiast,,,Portugal,,Rosé
+100940,price_conflict,review,wine's prices range 5-10 USD,84307,2014.0,10.0,USD,,review,,Wine Enthusiast,,,Portugal,,Rosé
+95322,price_conflict,review,wine's prices range 16-60 USD,84601,2016.0,16.0,USD,,review,,Wine Enthusiast,,,Italy,,Red
+95810,price_conflict,review,wine's prices range 90-180 USD,85836,2004.0,90.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+122714,price_conflict,review,wine's prices range 90-180 USD,85836,1996.0,180.0,USD,,review,,Wine Enthusiast,,,France,Chardonnay,White
+98326,price_conflict,review,wine's prices range 75-250 USD,87371,2006.0,75.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+113962,price_conflict,review,wine's prices range 75-250 USD,87371,2010.0,250.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese Grosso,Red
+110696,price_conflict,review,wine's prices range 1125-2500 USD,87479,2006.0,1125.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Red
+45914,price_conflict,review,wine's prices range 19-39 USD,88445,2012.0,19.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+100145,price_conflict,review,wine's prices range 19-39 USD,88445,2015.0,39.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+102566,price_conflict,review,wine's prices range 19-40 USD,89882,2009.0,40.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+119197,price_conflict,review,wine's prices range 19-40 USD,89882,2011.0,19.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+104961,price_conflict,review,wine's prices range 15-35 USD,91189,2014.0,15.0,USD,,review,,Wine Enthusiast,,,France,,Red
+106606,price_conflict,review,wine's prices range 15-35 USD,91189,2010.0,35.0,USD,,review,,Wine Enthusiast,,,France,,Red
+105330,price_conflict,review,wine's prices range 10-20 USD,91416,1999.0,10.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+121511,price_conflict,review,wine's prices range 10-20 USD,91416,2014.0,20.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,White
+105352,price_conflict,review,wine's prices range 12-26 USD,91430,1997.0,12.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+110483,price_conflict,review,wine's prices range 12-26 USD,91430,2010.0,26.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+105859,price_conflict,review,wine's prices range 19-43 USD,91700,2013.0,19.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+121961,price_conflict,review,wine's prices range 19-43 USD,91700,2016.0,43.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+106323,price_conflict,review,wine's prices range 32-75 USD,91969,2006.0,32.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+114585,price_conflict,review,wine's prices range 32-75 USD,91969,2010.0,75.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Sauvignon,Red
+108693,price_conflict,review,wine's prices range 20-45 USD,93352,1997.0,20.0,USD,,review,,Wine Enthusiast,,,France,,Red
+112645,price_conflict,review,wine's prices range 20-45 USD,93352,2013.0,45.0,USD,,review,,Wine Enthusiast,,,France,,Red
+111669,price_conflict,review,wine's prices range 20-45 USD,95066,2014.0,20.0,USD,,review,,Wine Enthusiast,,,France,Tannat,Red
+119757,price_conflict,review,wine's prices range 20-45 USD,95066,2013.0,45.0,USD,,review,,Wine Enthusiast,,,France,Tannat,Red
+112067,price_conflict,review,wine's prices range 21-58 USD,95301,2011.0,58.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+122692,price_conflict,review,wine's prices range 21-58 USD,95301,2013.0,21.0,USD,,review,,Wine Enthusiast,,,France,Syrah,Red
+116590,price_conflict,review,wine's prices range 19-49 USD,97630,2012.0,19.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+121979,price_conflict,review,wine's prices range 19-49 USD,97630,2005.0,49.0,USD,,review,,Wine Enthusiast,,,Italy,Sangiovese,Red
+118179,price_conflict,review,wine's prices range 17-35 USD,98476,2014.0,17.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+121722,price_conflict,review,wine's prices range 17-35 USD,98476,2006.0,35.0,USD,,review,,Wine Enthusiast,,,Spain,,Red
+93,peer_outlier,info,"134 USD is unusual for Pinot Noir, Argentina",122,2022.0,134.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,Argentina,Pinot Noir,Red
+98,peer_outlier,info,"351 USD is unusual for Red, France",126,2020.0,351.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,France,,Red
+135,peer_outlier,info,"351 USD is unusual for Cabernet Sauvignon, Chile",163,2021.0,351.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,Chile,Cabernet Sauvignon,Red
+167,peer_outlier,info,"497 USD is unusual for Rosé, France",196,2008.0,497.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2023-and-our-wine-of-the-year,,France,,Rosé
+818,peer_outlier,info,"118 USD is unusual for Pinot Noir, Argentina",994,2025.0,118.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-argentina-2026-shaping-a-new-identity,,Argentina,Pinot Noir,Red
+892,peer_outlier,info,"320 USD is unusual for Rosé, France",1189,2018.0,320.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,,Rosé
+893,peer_outlier,info,"312 USD is unusual for Red, France",1190,2023.0,312.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,,Red
+898,peer_outlier,info,"244 USD is unusual for Cabernet Franc, France",1194,2023.0,244.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,Cabernet Franc,Red
+920,peer_outlier,info,"389 USD is unusual for Rosé, France",1213,2012.0,389.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,,Rosé
+937,peer_outlier,info,"381 USD is unusual for Red, France",1228,2023.0,381.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,,Red
+952,peer_outlier,info,"226 USD is unusual for Cabernet Franc, France",1243,2023.0,226.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-france-2026-greatness-in-the-bottle,,France,Cabernet Franc,Red
+1027,peer_outlier,info,"95 USD is unusual for Vermentino, Italy",1330,2025.0,95.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-italy-2026-pride-of-place,,Italy,Vermentino,White
+1115,peer_outlier,info,"65 USD is unusual for Godello, Spain",1481,2024.0,65.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-spain-2026-making-the-old-new-again,,Spain,Godello,White
+1121,peer_outlier,info,"64 USD is unusual for Godello, Spain",1490,2024.0,64.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-spain-2026-making-the-old-new-again,,Spain,Godello,White
+1127,peer_outlier,info,"130 USD is unusual for Verdejo, Spain",1510,2023.0,130.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-wines-of-spain-2026-making-the-old-new-again,,Spain,Verdejo,White
+1154,peer_outlier,info,"118 USD is unusual for Pinot Noir, Argentina",994,2025.0,118.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2026-finessing-the-details,,Argentina,Pinot Noir,Red
+1194,peer_outlier,info,"320 USD is unusual for Rosé, France",1189,2018.0,320.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2026-finessing-the-details,,France,,Rosé
+1196,peer_outlier,info,"312 USD is unusual for Red, France",1190,2023.0,312.0,USD,,critic_average,,James Suckling,https://www.jamessuckling.com/wine-tasting-reports/top-100-world-wines-2026-finessing-the-details,,France,,Red
+12377,peer_outlier,info,"990000 KRW is unusual for Grenache, Spain",21517,2019.0,990000.0,KRW,,catalog,,Wine Information (Kaggle),,,Spain,Grenache,Red
+12537,peer_outlier,info,"396000 KRW is unusual for Chardonnay, Argentina",21911,2019.0,396000.0,KRW,,catalog,,Wine Information (Kaggle),,,Argentina,Chardonnay,White
+13389,peer_outlier,info,"320 USD is unusual for Furmint, Hungary",23253,2005.0,320.0,USD,,review,,Wine Enthusiast,,,Hungary,Furmint,
+14534,peer_outlier,info,"1900 USD is unusual for Red, France",24397,2009.0,1900.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14535,peer_outlier,info,"380 USD is unusual for Red, France",24398,2009.0,380.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14542,peer_outlier,info,"1100 USD is unusual for Red, France",1246,2009.0,1100.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14547,peer_outlier,info,"545 USD is unusual for Red, France",24409,2009.0,545.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14550,peer_outlier,info,"1300 USD is unusual for Red, France",24411,2009.0,1300.0,USD,,review,,Wine Enthusiast,,,France,,Red
+14826,peer_outlier,info,"270 USD is unusual for Cabernet Franc, France",1194,2009.0,270.0,USD,,review,,Wine Enthusiast,,,France,Cabernet Franc,Red
+16238,peer_outlier,info,"60 USD is unusual for Albariño, Spain",26104,2012.0,60.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+17126,peer_outlier,info,"120 USD is unusual for Pinot Noir, Argentina",26979,2009.0,120.0,USD,,review,,Wine Enthusiast,,,Argentina,Pinot Noir,Red
+19013,peer_outlier,info,"475 USD is unusual for Merlot, France",130,2010.0,475.0,USD,,review,,Wine Enthusiast,,,France,Merlot,Red
+19024,peer_outlier,info,"375 USD is unusual for Red, France",28841,2010.0,375.0,USD,,review,,Wine Enthusiast,,,France,,Red
+19026,peer_outlier,info,"398 USD is unusual for Red, France",113,2010.0,398.0,USD,,review,,Wine Enthusiast,,,France,,Red
+19242,peer_outlier,info,"500 USD is unusual for Nebbiolo, Italy",14848,2011.0,500.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+19290,peer_outlier,info,"160 USD is unusual for Rosé, United States",29096,1996.0,160.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+19850,peer_outlier,info,"210 USD is unusual for Prugnolo Gentile, Italy",29636,1995.0,210.0,USD,,review,,Wine Enthusiast,,,Italy,Prugnolo Gentile,Red
+20346,peer_outlier,info,"262 USD is unusual for Rosé, France",11140,2006.0,262.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+20581,peer_outlier,info,"275 USD is unusual for Pinotage, South Africa",30335,2013.0,275.0,USD,,review,,Wine Enthusiast,,,South Africa,Pinotage,Red
+21108,peer_outlier,info,"65 USD is unusual for Chardonnay, Spain",30855,2012.0,65.0,USD,,review,,Wine Enthusiast,,,Spain,Chardonnay,White
+21256,peer_outlier,info,"450 USD is unusual for Nebbiolo, Italy",14848,2013.0,450.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+22151,peer_outlier,info,"95 USD is unusual for White, Portugal",31815,2012.0,95.0,USD,,review,,Wine Enthusiast,,,Portugal,,White
+23103,peer_outlier,info,"174 USD is unusual for Grenache, Spain",32709,2006.0,174.0,USD,,review,,Wine Enthusiast,,,Spain,Grenache,Red
+23159,peer_outlier,info,"75 USD is unusual for Glera, Italy",32765,2014.0,75.0,USD,,review,,Wine Enthusiast,,,Italy,Glera,
+24437,peer_outlier,info,"290 USD is unusual for Rosé, France",33961,,290.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+25890,peer_outlier,info,"100 USD is unusual for Barbera, United States",35324,2013.0,100.0,USD,,review,,Wine Enthusiast,,,United States,Barbera,Red
+27666,peer_outlier,info,"450 USD is unusual for Red, France",36891,2014.0,450.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27668,peer_outlier,info,"848 USD is unusual for Red, France",24409,2014.0,848.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27671,peer_outlier,info,"400 USD is unusual for Red, France",24411,2014.0,400.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27672,peer_outlier,info,"2500 USD is unusual for Red, France",22904,2014.0,2500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+27679,peer_outlier,info,"475 USD is unusual for Red, France",36898,2014.0,475.0,USD,,review,,Wine Enthusiast,,,France,,Red
+28085,peer_outlier,info,"260 USD is unusual for Rosé, France",5228,2006.0,260.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+28286,peer_outlier,info,"240 USD is unusual for Syrah, United States",37451,2014.0,240.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+30167,peer_outlier,info,"25 USD is unusual for Rosé, Argentina",39137,2014.0,25.0,USD,,review,,Wine Enthusiast,,,Argentina,,Rosé
+31164,peer_outlier,info,"53 USD is unusual for Chardonnay, Spain",30855,2005.0,53.0,USD,,review,,Wine Enthusiast,,,Spain,Chardonnay,White
+32181,peer_outlier,info,"120 USD is unusual for Ribolla Gialla, Italy",11598,2003.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Ribolla Gialla,White
+32420,peer_outlier,info,"685 USD is unusual for Red, France",36891,2011.0,685.0,USD,,review,,Wine Enthusiast,,,France,,Red
+32427,peer_outlier,info,"550 USD is unusual for Red, France",24397,2011.0,550.0,USD,,review,,Wine Enthusiast,,,France,,Red
+32436,peer_outlier,info,"600 USD is unusual for Red, France",24411,2011.0,600.0,USD,,review,,Wine Enthusiast,,,France,,Red
+33290,peer_outlier,info,"100 USD is unusual for Viognier, United States",41899,2015.0,100.0,USD,,review,,Wine Enthusiast,,,United States,Viognier,White
+33853,peer_outlier,info,"145 USD is unusual for Petit Verdot, United States",42365,2008.0,145.0,USD,,review,,Wine Enthusiast,,,United States,Petit Verdot,Red
+36262,peer_outlier,info,"250 USD is unusual for Rosé, France",44398,2006.0,250.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+36449,peer_outlier,info,"80 USD is unusual for Viura, Spain",44550,2015.0,80.0,USD,,review,,Wine Enthusiast,,,Spain,Viura,White
+36957,peer_outlier,info,"450 USD is unusual for Rosé, France",44977,,450.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+37609,peer_outlier,info,"150 USD is unusual for Rosé, United States",45509,2008.0,150.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+39662,peer_outlier,info,"200 USD is unusual for Carmenère, Chile",1610,2008.0,200.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+40047,peer_outlier,info,"60 USD is unusual for Albariño, Spain",47571,2010.0,60.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+40551,peer_outlier,info,"90 USD is unusual for Cabernet Sauvignon, Argentina",47972,2012.0,90.0,USD,,review,,Wine Enthusiast,,,Argentina,Cabernet Sauvignon,Red
+41021,peer_outlier,info,"90 USD is unusual for Pinot Blanc, France",48355,,90.0,USD,,review,,Wine Enthusiast,,,France,Pinot Blanc,White
+41169,peer_outlier,info,"75 USD is unusual for Albariño, Spain",48478,2005.0,75.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+41663,peer_outlier,info,"380 USD is unusual for Rosé, France",48894,2005.0,380.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+42642,peer_outlier,info,"350 USD is unusual for Red, France",49664,2000.0,350.0,USD,,review,,Wine Enthusiast,,,France,,Red
+42701,peer_outlier,info,"100 USD is unusual for Viognier, United States",49706,2016.0,100.0,USD,,review,,Wine Enthusiast,,,United States,Viognier,White
+43499,peer_outlier,info,"224 USD is unusual for Gamay, France",50354,2015.0,224.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+45122,peer_outlier,info,"207 USD is unusual for Rosé, France",1189,2006.0,207.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+45142,peer_outlier,info,"89 USD is unusual for Pinot Blanc, France",51685,,89.0,USD,,review,,Wine Enthusiast,,,France,Pinot Blanc,White
+45151,peer_outlier,info,"265 USD is unusual for Cabernet Franc, France",160,2009.0,265.0,USD,,review,,Wine Enthusiast,,,France,Cabernet Franc,Red
+45828,peer_outlier,info,"595 USD is unusual for Rosé, France",52218,2005.0,595.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+48561,peer_outlier,info,"450 USD is unusual for Red, France",24409,2007.0,450.0,USD,,review,,Wine Enthusiast,,,France,,Red
+48619,peer_outlier,info,"65 USD is unusual for Chardonnay, Spain",30855,2013.0,65.0,USD,,review,,Wine Enthusiast,,,Spain,Chardonnay,White
+48903,peer_outlier,info,"120 USD is unusual for Cabernet Sauvignon, Argentina",54540,2012.0,120.0,USD,,review,,Wine Enthusiast,,,Argentina,Cabernet Sauvignon,Red
+51154,peer_outlier,info,"450 USD is unusual for Red, Portugal",56261,2008.0,450.0,USD,,review,,Wine Enthusiast,,,Portugal,,Red
+51614,peer_outlier,info,"300 USD is unusual for Cabernet Sauvignon, Chile",56626,2007.0,300.0,USD,,review,,Wine Enthusiast,,,Chile,Cabernet Sauvignon,Red
+52212,peer_outlier,info,"235 USD is unusual for Carmenère, Chile",57066,2013.0,235.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+53537,peer_outlier,info,"595 USD is unusual for Nebbiolo, Italy",58094,2008.0,595.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+53946,peer_outlier,info,"450 USD is unusual for Nebbiolo, Italy",14633,2013.0,450.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+53947,peer_outlier,info,"450 USD is unusual for Nebbiolo, Italy",14634,2013.0,450.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+54186,peer_outlier,info,"195 USD is unusual for Carricante, Italy",19360,1994.0,195.0,USD,,review,,Wine Enthusiast,,,Italy,Carricante,White
+56076,peer_outlier,info,"70 USD is unusual for Glera, Italy",59936,2013.0,70.0,USD,,review,,Wine Enthusiast,,,Italy,Glera,
+57404,peer_outlier,info,"764 USD is unusual for Furmint, Hungary",60897,2003.0,764.0,USD,,review,,Wine Enthusiast,,,Hungary,Furmint,
+59779,peer_outlier,info,"750 USD is unusual for Syrah, United States",44841,2013.0,750.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+60804,peer_outlier,info,"222 USD is unusual for Rosé, France",5228,2002.0,222.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+61062,peer_outlier,info,"290 USD is unusual for Rosé, France",63483,1990.0,290.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+61256,peer_outlier,info,"80 USD is unusual for Pinot Blanc, France",63621,2008.0,80.0,USD,,review,,Wine Enthusiast,,,France,Pinot Blanc,White
+61746,peer_outlier,info,"365 USD is unusual for Red, France",24409,2013.0,365.0,USD,,review,,Wine Enthusiast,,,France,,Red
+61757,peer_outlier,info,"400 USD is unusual for Red, France",24411,2013.0,400.0,USD,,review,,Wine Enthusiast,,,France,,Red
+62533,peer_outlier,info,"235 USD is unusual for Carmenère, Chile",57066,2012.0,235.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+63312,peer_outlier,info,"255 USD is unusual for Grenache, Spain",65070,2013.0,255.0,USD,,review,,Wine Enthusiast,,,Spain,Grenache,Red
+63819,peer_outlier,info,"90 USD is unusual for Muscat, Italy",17721,2005.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Muscat,White
+64043,peer_outlier,info,"279 USD is unusual for Silvaner, Germany",65581,2007.0,279.0,USD,,review,,Wine Enthusiast,,,Germany,Silvaner,White
+64709,peer_outlier,info,"500 USD is unusual for Red, France",12160,2010.0,500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+65009,peer_outlier,info,"120 USD is unusual for Ribolla Gialla, Italy",66256,2003.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Ribolla Gialla,White
+67393,peer_outlier,info,"230 USD is unusual for Cabernet Sauvignon, Argentina",67893,2012.0,230.0,USD,,review,,Wine Enthusiast,,,Argentina,Cabernet Sauvignon,Red
+69082,peer_outlier,info,"65 USD is unusual for Melon, France",69067,2009.0,65.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+69618,peer_outlier,info,"165 USD is unusual for Pinot Blanc, Italy",69408,2004.0,165.0,USD,,review,,Wine Enthusiast,,,Italy,Pinot Blanc,White
+70957,peer_outlier,info,"2000 USD is unusual for Red, France",22904,2011.0,2000.0,USD,,review,,Wine Enthusiast,,,France,,Red
+71087,peer_outlier,info,"200 USD is unusual for Tannat, United States",48186,2011.0,200.0,USD,,review,,Wine Enthusiast,,,United States,Tannat,Red
+71231,peer_outlier,info,"100 USD is unusual for Negroamaro, Italy",70490,2010.0,100.0,USD,,review,,Wine Enthusiast,,,Italy,Negroamaro,Red
+71479,peer_outlier,info,"290 USD is unusual for Grenache, Spain",70635,2014.0,290.0,USD,,review,,Wine Enthusiast,,,Spain,Grenache,
+73101,peer_outlier,info,"169 USD is unusual for Silvaner, Germany",71712,2006.0,169.0,USD,,review,,Wine Enthusiast,,,Germany,Silvaner,White
+73249,peer_outlier,info,"135 USD is unusual for Claret, United States",71816,2012.0,135.0,USD,,review,,Wine Enthusiast,,,United States,Claret,
+73375,peer_outlier,info,"80 USD is unusual for Melon, France",71890,2005.0,80.0,USD,,review,,Wine Enthusiast,,,France,Melon,
+74216,peer_outlier,info,"455 USD is unusual for Red, France",36891,2007.0,455.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74224,peer_outlier,info,"450 USD is unusual for Red, France",24397,2007.0,450.0,USD,,review,,Wine Enthusiast,,,France,,Red
+74681,peer_outlier,info,"135 USD is unusual for Claret, United States",71816,2011.0,135.0,USD,,review,,Wine Enthusiast,,,United States,Claret,
+76400,peer_outlier,info,"300 USD is unusual for Rosé, France",73914,1998.0,300.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+77709,peer_outlier,info,"95 USD is unusual for Chardonnay, Chile",152,2014.0,95.0,USD,,review,,Wine Enthusiast,,,Chile,Chardonnay,White
+77809,peer_outlier,info,"95 USD is unusual for Merlot, Argentina",74801,2010.0,95.0,USD,,review,,Wine Enthusiast,,,Argentina,Merlot,Red
+78153,peer_outlier,info,"350 USD is unusual for Red, France",49667,2009.0,350.0,USD,,review,,Wine Enthusiast,,,France,,Red
+78155,peer_outlier,info,"375 USD is unusual for Red, France",49666,2009.0,375.0,USD,,review,,Wine Enthusiast,,,France,,Red
+78930,peer_outlier,info,"220 USD is unusual for Silvaner, Germany",75528,2012.0,220.0,USD,,review,,Wine Enthusiast,,,Germany,Silvaner,White
+78934,peer_outlier,info,"150 USD is unusual for Rosé, United States",75530,2007.0,150.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+79445,peer_outlier,info,"95 USD is unusual for Cabernet Sauvignon, Argentina",47972,2013.0,95.0,USD,,review,,Wine Enthusiast,,,Argentina,Cabernet Sauvignon,Red
+80033,peer_outlier,info,"100 USD is unusual for Carmenère, Chile",62588,2011.0,100.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+80205,peer_outlier,info,"157 USD is unusual for Vermentino, Italy",76324,2011.0,157.0,USD,,review,,Wine Enthusiast,,,Italy,Vermentino,White
+82819,peer_outlier,info,"90 USD is unusual for Muscat, Italy",77959,2006.0,90.0,USD,,review,,Wine Enthusiast,,,Italy,Muscat,White
+82854,peer_outlier,info,"60 USD is unusual for Albariño, Spain",77984,2010.0,60.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+83528,peer_outlier,info,"3300 USD is unusual for Red, France",78419,2013.0,3300.0,USD,,review,,Wine Enthusiast,,,France,,Red
+85285,peer_outlier,info,"25 USD is unusual for Rosé, Argentina",79505,2015.0,25.0,USD,,review,,Wine Enthusiast,,,Argentina,,Rosé
+85504,peer_outlier,info,"237 USD is unusual for Prugnolo Gentile, Italy",29636,1997.0,237.0,USD,,review,,Wine Enthusiast,,,Italy,Prugnolo Gentile,Red
+85571,peer_outlier,info,"469 USD is unusual for Rosé, France",79658,2009.0,469.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+85604,peer_outlier,info,"390 USD is unusual for Rosé, France",79677,1998.0,390.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+86612,peer_outlier,info,"145 USD is unusual for Petit Verdot, United States",80298,2009.0,145.0,USD,,review,,Wine Enthusiast,,,United States,Petit Verdot,Red
+87342,peer_outlier,info,"150 USD is unusual for Pinot Noir, Argentina",80741,2008.0,150.0,USD,,review,,Wine Enthusiast,,,Argentina,Pinot Noir,Red
+88799,peer_outlier,info,"400 USD is unusual for Cabernet Sauvignon, Chile",81623,2013.0,400.0,USD,,review,,Wine Enthusiast,,,Chile,Cabernet Sauvignon,Red
+89069,peer_outlier,info,"177 USD is unusual for Silvaner, Germany",65581,2006.0,177.0,USD,,review,,Wine Enthusiast,,,Germany,Silvaner,White
+89391,peer_outlier,info,"230 USD is unusual for Cabernet Sauvignon, Argentina",82003,2013.0,230.0,USD,,review,,Wine Enthusiast,,,Argentina,Cabernet Sauvignon,Red
+91233,peer_outlier,info,"1100 USD is unusual for Grüner Veltliner, Austria",29103,2013.0,1100.0,USD,,review,,Wine Enthusiast,,,Austria,Grüner Veltliner,White
+91455,peer_outlier,info,"600 USD is unusual for Rosé, France",52218,2008.0,600.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+92127,peer_outlier,info,"150 USD is unusual for White, Spain",83589,2008.0,150.0,USD,,review,,Wine Enthusiast,,,Spain,,White
+92169,peer_outlier,info,"115 USD is unusual for Ribolla Gialla, Italy",83606,2007.0,115.0,USD,,review,,Wine Enthusiast,,,Italy,Ribolla Gialla,White
+94708,peer_outlier,info,"130 USD is unusual for Rosé, United States",85171,2004.0,130.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+95066,peer_outlier,info,"530 USD is unusual for ?, Italy",85404,2006.0,530.0,USD,,review,,Wine Enthusiast,,,Italy,,
+95807,peer_outlier,info,"469 USD is unusual for Rosé, France",52218,2007.0,469.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+95812,peer_outlier,info,"320 USD is unusual for Rosé, France",48894,2004.0,320.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+97310,peer_outlier,info,"175 USD is unusual for Cabernet Sauvignon, Chile",14512,2010.0,175.0,USD,,review,,Wine Enthusiast,,,Chile,Cabernet Sauvignon,Red
+97535,peer_outlier,info,"800 USD is unusual for Rosé, France",86900,2014.0,800.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+98528,peer_outlier,info,"300 USD is unusual for Rosé, France",44398,2005.0,300.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+98561,peer_outlier,info,"135 USD is unusual for Claret, United States",71816,2010.0,135.0,USD,,review,,Wine Enthusiast,,,United States,Claret,
+98584,peer_outlier,info,"269 USD is unusual for Rosé, France",87505,2004.0,269.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+98620,peer_outlier,info,"60 USD is unusual for Albariño, Spain",26104,2014.0,60.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+98658,peer_outlier,info,"240 USD is unusual for Syrah, United States",87550,2011.0,240.0,USD,,review,,Wine Enthusiast,,,United States,Syrah,Red
+98674,peer_outlier,info,"140 USD is unusual for Rosé, United States",87554,2005.0,140.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+100330,peer_outlier,info,"60 USD is unusual for Albariño, Spain",26104,2013.0,60.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+100883,peer_outlier,info,"60 USD is unusual for Albariño, Spain",77984,2013.0,60.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+102165,peer_outlier,info,"500 USD is unusual for Red, France",36898,2013.0,500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+102168,peer_outlier,info,"200 USD is unusual for Riesling, United States",89660,2008.0,200.0,USD,,review,,Wine Enthusiast,,,United States,Riesling,White
+102177,peer_outlier,info,"395 USD is unusual for Red, France",24397,2013.0,395.0,USD,,review,,Wine Enthusiast,,,France,,Red
+102206,peer_outlier,info,"204 USD is unusual for Rosé, France",11140,1995.0,204.0,USD,,review,,Wine Enthusiast,,,France,,Rosé
+102218,peer_outlier,info,"62 USD is unusual for Godello, Spain",89697,2011.0,62.0,USD,,review,,Wine Enthusiast,,,Spain,Godello,White
+105913,peer_outlier,info,"120 USD is unusual for Merlot, Argentina",91739,2012.0,120.0,USD,,review,,Wine Enthusiast,,,Argentina,Merlot,Red
+106322,peer_outlier,info,"125 USD is unusual for Pinot Noir, Argentina",26979,2008.0,125.0,USD,,review,,Wine Enthusiast,,,Argentina,Pinot Noir,Red
+106569,peer_outlier,info,"400 USD is unusual for Cabernet Sauvignon, Chile",81623,2011.0,400.0,USD,,review,,Wine Enthusiast,,,Chile,Cabernet Sauvignon,Red
+106811,peer_outlier,info,"660 USD is unusual for Red, France",92250,2011.0,660.0,USD,,review,,Wine Enthusiast,,,France,,Red
+107375,peer_outlier,info,"48 USD is unusual for Chardonnay, Spain",30855,1999.0,48.0,USD,,review,,Wine Enthusiast,,,Spain,Chardonnay,White
+107546,peer_outlier,info,"120 USD is unusual for Ribolla Gialla, Italy",92680,2005.0,120.0,USD,,review,,Wine Enthusiast,,,Italy,Ribolla Gialla,White
+108628,peer_outlier,info,"100 USD is unusual for Barbera, United States",93310,2014.0,100.0,USD,,review,,Wine Enthusiast,,,United States,Barbera,Red
+109295,peer_outlier,info,"1500 USD is unusual for Red, France",36891,2010.0,1500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+109297,peer_outlier,info,"1500 USD is unusual for Red, France",36898,2010.0,1500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+109298,peer_outlier,info,"359 USD is unusual for Red, France",36893,2010.0,359.0,USD,,review,,Wine Enthusiast,,,France,,Red
+109805,peer_outlier,info,"70 USD is unusual for Godello, Spain",93990,2008.0,70.0,USD,,review,,Wine Enthusiast,,,Spain,Godello,White
+110698,peer_outlier,info,"130 USD is unusual for Rosé, United States",85171,2000.0,130.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+111444,peer_outlier,info,"100 USD is unusual for Dolcetto, United States",94944,2014.0,100.0,USD,,review,,Wine Enthusiast,,,United States,Dolcetto,Red
+112070,peer_outlier,info,"175 USD is unusual for Cabernet Sauvignon, Argentina",95302,2011.0,175.0,USD,,review,,Wine Enthusiast,,,Argentina,Cabernet Sauvignon,Red
+112345,peer_outlier,info,"100 USD is unusual for Pinot Noir, Argentina",95458,2007.0,100.0,USD,,review,,Wine Enthusiast,,,Argentina,Pinot Noir,Red
+113622,peer_outlier,info,"350 USD is unusual for Grenache, France",96093,1945.0,350.0,USD,,review,,Wine Enthusiast,,,France,Grenache,Red
+114278,peer_outlier,info,"450 USD is unusual for Merlot, United States",79245,2007.0,450.0,USD,,review,,Wine Enthusiast,,,United States,Merlot,Red
+114282,peer_outlier,info,"450 USD is unusual for Cabernet Franc, United States",96424,2008.0,450.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Franc,Red
+114283,peer_outlier,info,"450 USD is unusual for Cabernet Franc, United States",96424,2007.0,450.0,USD,,review,,Wine Enthusiast,,,United States,Cabernet Franc,Red
+116102,peer_outlier,info,"2013 USD is unusual for Chardonnay, United States",39167,2013.0,2013.0,USD,,review,,Wine Enthusiast,,,United States,Chardonnay,Rosé
+116604,peer_outlier,info,"79 USD is unusual for Chardonnay, Spain",97637,2010.0,79.0,USD,,review,,Wine Enthusiast,,,Spain,Chardonnay,White
+117232,peer_outlier,info,"45 USD is unusual for Godello, Spain",97988,2011.0,45.0,USD,,review,,Wine Enthusiast,,,Spain,Godello,White
+117850,peer_outlier,info,"75 USD is unusual for Sauvignon Blanc, New Zealand",61302,2013.0,75.0,USD,,review,,Wine Enthusiast,,,New Zealand,Sauvignon Blanc,White
+117882,peer_outlier,info,"235 USD is unusual for Carmenère, Chile",57066,2010.0,235.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+117886,peer_outlier,info,"360 USD is unusual for Red, France",36893,2009.0,360.0,USD,,review,,Wine Enthusiast,,,France,,Red
+117890,peer_outlier,info,"360 USD is unusual for Red, France",28829,2009.0,360.0,USD,,review,,Wine Enthusiast,,,France,,Red
+118206,peer_outlier,info,"530 USD is unusual for Red, France",93683,2014.0,530.0,USD,,review,,Wine Enthusiast,,,France,,Red
+118210,peer_outlier,info,"450 USD is unusual for Red, France",24397,2014.0,450.0,USD,,review,,Wine Enthusiast,,,France,,Red
+119363,peer_outlier,info,"850 USD is unusual for Red, France",93683,2007.0,850.0,USD,,review,,Wine Enthusiast,,,France,,Red
+119367,peer_outlier,info,"500 USD is unusual for Red, France",92250,2007.0,500.0,USD,,review,,Wine Enthusiast,,,France,,Red
+119368,peer_outlier,info,"450 USD is unusual for Red, France",24411,2007.0,450.0,USD,,review,,Wine Enthusiast,,,France,,Red
+119369,peer_outlier,info,"500 USD is unusual for Red, United States",61818,2006.0,500.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+120454,peer_outlier,info,"495 USD is unusual for Nebbiolo, Italy",67763,2009.0,495.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+120467,peer_outlier,info,"495 USD is unusual for Nebbiolo, Italy",79239,2009.0,495.0,USD,,review,,Wine Enthusiast,,,Italy,Nebbiolo,Red
+121109,peer_outlier,info,"75 USD is unusual for Albariño, Spain",48478,2007.0,75.0,USD,,review,,Wine Enthusiast,,,Spain,Albariño,White
+121237,peer_outlier,info,"149 USD is unusual for Carmenère, Chile",100035,2009.0,149.0,USD,,review,,Wine Enthusiast,,,Chile,Carmenère,Red
+121702,peer_outlier,info,"62 USD is unusual for Godello, Spain",93990,2007.0,62.0,USD,,review,,Wine Enthusiast,,,Spain,Godello,White
+121801,peer_outlier,info,"75 USD is unusual for Alvarinho, Portugal",47295,2015.0,75.0,USD,,review,,Wine Enthusiast,,,Portugal,Alvarinho,White
+122938,peer_outlier,info,"450 USD is unusual for Merlot, United States",79245,2008.0,450.0,USD,,review,,Wine Enthusiast,,,United States,Merlot,Red
+123465,peer_outlier,info,"140 USD is unusual for Claret, United States",71816,2013.0,140.0,USD,,review,,Wine Enthusiast,,,United States,Claret,
+10824,duplicate,info,same price recorded more than once,16119,2017.0,35000.0,KRW,,catalog,,Wine Information (Kaggle),,,,Merlot,Red
+32895,duplicate,info,same price recorded more than once,39042,2010.0,20.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+40087,duplicate,info,same price recorded more than once,44924,2011.0,15.0,USD,,review,,Wine Enthusiast,,,Italy,Viognier,White
+49480,duplicate,info,same price recorded more than once,44621,,8.0,USD,,review,,Wine Enthusiast,,,,Muscat,
+67840,duplicate,info,same price recorded more than once,45101,,26.0,USD,,review,,Wine Enthusiast,,,Italy,Glera,White
+75835,duplicate,info,same price recorded more than once,28237,2012.0,34.0,USD,,review,,Wine Enthusiast,,,United States,Pinot Noir,Red
+84264,duplicate,info,same price recorded more than once,66982,,23.0,USD,,review,,Wine Enthusiast,,,United States,,Rosé
+95281,duplicate,info,same price recorded more than once,33119,,25.0,USD,,review,,Wine Enthusiast,,,France,Pinot Noir,Rosé
+95619,duplicate,info,same price recorded more than once,43155,,18.0,USD,,review,,Wine Enthusiast,,,Italy,Glera,White
+96134,duplicate,info,same price recorded more than once,39722,2008.0,49.0,USD,,review,,Wine Enthusiast,,,United States,,Red
+100677,duplicate,info,same price recorded more than once,74100,2013.0,10.0,USD,,review,,Wine Enthusiast,,,France,Gamay,Red
+103443,duplicate,info,same price recorded more than once,79755,,18.0,USD,,review,,Wine Enthusiast,,,Italy,Glera,White
+107753,duplicate,info,same price recorded more than once,58155,,12.0,USD,,review,,Wine Enthusiast,,,,,
