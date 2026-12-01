@@ -104,7 +104,6 @@ button[data-go]:where(:not(.w-btn, .w-cta, .w-tile)) { background: none; border:
 .w-pick-name:hover { text-decoration: underline; }
 .w-meta { color: var(--color-olive); font-weight: 500; }
 .w-shares { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--color-olive); font-size: var(--fs-caption) !important; line-height: var(--lh-caption) !important; }
-.w-answer details summary { cursor: pointer; }
 #sidebar { flex: 0 0 420px !important; min-width: 0 !important; gap: 20px; padding: 28px; border-radius: var(--radius-lg); background: var(--color-stone); }
 #side-html .html-container > div { display: flex; flex-direction: column; gap: 20px; }
 .w-side-img { height: 240px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-thumb); background: var(--color-ivory); overflow: hidden; }

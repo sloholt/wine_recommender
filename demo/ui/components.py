@@ -10,8 +10,8 @@ from pathlib import Path
 
 from wine_recommender.recommend.cards import display_name
 
-APP_NAME = "appname."
-TAGLINE = "A matter of taste."
+APP_NAME = "Vinspired"
+TAGLINE = "Your perfect wine pairing"
 ASSETS = Path(__file__).parent / "assets"
 BOTTLES = {"Red": "bottle-red", "White": "bottle-white", "Rosé": "bottle-rose"}
 CHIPS = ("Under $25", "Cheaper", "A white instead", "Something sparkling")
@@ -179,7 +179,7 @@ def _limit(result: dict) -> str:
     return " and ".join(f"{word} ${f[key]:,.2f}".removesuffix(".00") for word, key in (("under", "max_usd"), ("over", "min_usd")) if f.get(key) is not None)
 
 
-def answer(result: dict, found, turn: int, agent_text: str = "") -> str:
+def answer(result: dict, found, turn: int) -> str:
     """An assistant reply built from recommender data. ``found``: the wine identified this turn, or None."""
     picks, notes = result.get("recommendations") or [], []
     title = "Updated picks"
@@ -202,8 +202,6 @@ def answer(result: dict, found, turn: int, agent_text: str = "") -> str:
     if result.get("price_note"):
         notes.append(f"Limit: {limit}. {result['price_note']}" if limit else result["price_note"])
     extra = "".join(f'<p class="caption">{esc(n)}</p>' for n in notes)
-    if agent_text:
-        extra += f'<details class="caption"><summary>The assistant\'s full answer</summary>{"<br>".join(esc(x) for x in agent_text.splitlines())}</details>'
     cards = "".join(pick_card(p, f"{turn}-{i}") for i, p in enumerate(picks))
     out = f'<div class="w-answer"><div class="w-found"><p class="w-found-title">{esc(title)}</p><p>{esc(line)}</p></div>{cards}{extra}</div>'
     return " ".join(out.split("\n"))
