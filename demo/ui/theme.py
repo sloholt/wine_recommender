@@ -41,9 +41,27 @@ SCRIPT = """
 
 
 def head() -> str:
-    """Put in <head> rather than in css=: Gradio rewrites css= selectors, which breaks :root and @import."""
-    css = "\n".join(p.read_text(encoding="utf-8") for p in (GLOBAL_CSS, HERE / "gradio_overrides.css"))
-    return f"<style>{css}</style><script>{SCRIPT}</script>"
+    """Inject custom CSS, JavaScript, and favicon into the head."""
+    css = "\n".join(
+        p.read_text(encoding="utf-8")
+        for p in (GLOBAL_CSS, HERE / "gradio_overrides.css")
+    )
+
+    return f"""
+        <style>{css}</style>
+        <script>{SCRIPT}</script>
+
+        <script>
+            document.querySelectorAll('link[rel*="icon"]')
+                .forEach(el => el.remove());
+
+            const favicon = document.createElement('link');
+            favicon.rel = 'icon';
+            favicon.type = 'image/png';
+            favicon.href = '/favicon.ico?v=2';
+            document.head.appendChild(favicon);
+        </script>
+    """
 
 
 def _scale(token: str) -> gr.themes.Color:
@@ -52,19 +70,37 @@ def _scale(token: str) -> gr.themes.Color:
 
 def theme() -> gr.themes.Base:
     t = gr.themes.Base(
-        primary_hue=_scale("--color-plum"), secondary_hue=_scale("--color-olive"), neutral_hue=_scale("--color-stone"),
-        font=["var(--font-body)"], font_mono=["var(--font-mono)"],
+        primary_hue=_scale("--color-plum"),
+        secondary_hue=_scale("--color-olive"),
+        neutral_hue=_scale("--color-stone"),
+        font=["var(--font-body)"],
+        font_mono=["var(--font-mono)"],
     ).set(
-        body_background_fill="var(--color-ivory)", body_text_color="var(--color-charcoal)",
-        body_text_color_subdued="var(--color-olive)", background_fill_primary="var(--color-ivory)",
-        background_fill_secondary="var(--color-stone)", block_background_fill="transparent",
-        block_border_width="0px", block_shadow="none", block_radius="var(--radius-lg)", block_padding="0px",
-        button_large_radius="var(--radius-md)", button_medium_radius="var(--radius-md)", button_small_radius="var(--radius-md)",
-        button_primary_background_fill="var(--color-plum)", button_primary_background_fill_hover="var(--color-plum-hover)",
-        button_primary_text_color="var(--color-ivory)", button_secondary_background_fill="var(--color-olive)",
-        button_secondary_background_fill_hover="var(--color-olive-hover)", button_secondary_text_color="var(--color-ivory)",
-        button_secondary_text_color_hover="var(--color-ivory)", input_background_fill="transparent", input_border_width="0px",
+        body_background_fill="var(--color-ivory)",
+        body_text_color="var(--color-charcoal)",
+        body_text_color_subdued="var(--color-olive)",
+        background_fill_primary="var(--color-ivory)",
+        background_fill_secondary="var(--color-stone)",
+        block_background_fill="transparent",
+        block_border_width="0px",
+        block_shadow="none",
+        block_radius="var(--radius-lg)",
+        block_padding="0px",
+        button_large_radius="var(--radius-md)",
+        button_medium_radius="var(--radius-md)",
+        button_small_radius="var(--radius-md)",
+        button_primary_background_fill="var(--color-plum)",
+        button_primary_background_fill_hover="var(--color-plum-hover)",
+        button_primary_text_color="var(--color-ivory)",
+        button_secondary_background_fill="var(--color-olive)",
+        button_secondary_background_fill_hover="var(--color-olive-hover)",
+        button_secondary_text_color="var(--color-ivory)",
+        button_secondary_text_color_hover="var(--color-ivory)",
+        input_background_fill="transparent",
+        input_border_width="0px",
     )
-    for name in [n for n in vars(t) if n.endswith("_dark")]:  # the design has no dark mode
+    for name in [
+        n for n in vars(t) if n.endswith("_dark")
+    ]:  # the design has no dark mode
         setattr(t, name, getattr(t, name[: -len("_dark")], getattr(t, name)))
     return t

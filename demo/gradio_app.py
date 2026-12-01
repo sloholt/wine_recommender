@@ -512,6 +512,7 @@ def main(argv=None):
         theme=theme.theme(),
         head=theme.head(),
         footer_links=[],
+        favicon_path=Path(__file__).parent / "ui" / "assets" / "favicon.png",
     )
     return 0
 
